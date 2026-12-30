@@ -28,6 +28,23 @@
 <footer><div class="wrap"><p>模擬影像由程式計算，非真實病人影像；數值為教學近似，臨床參數請以機型與院內規範為準。</p><p>姊妹站：<a href="https://cxrfile39-cell.github.io/pulseq-manual/">Pulseq 互動手冊</a></p><p>製作者：JHC · Claude Opus 5.6<span id="views" hidden>　瀏覽人次 <b id="viewn"></b></span></p></div></footer>
 <div id="pop" role="dialog" aria-label="名詞解釋" hidden></div>
 <script src="physics.js"></script><script src="content.js"></script><script src="labs.js"></script><script src="app.js"></script>
-<script data-goatcounter="https://cxrfile2.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://cxrfile2.goatcounter.com/count" data-goatcounter-settings='{"allow_frame":true}' async src="https://gc.zgo.at/count.js"></script>
+<div class="gc-today-line" data-gc-today-box hidden>今日本頁瀏覽人次 <b data-gc-today>…</b></div>
+<style>.gc-today-line{margin:18px auto 28px;padding:0 16px;text-align:center;font-size:13px;opacity:.75}.gc-today-line[hidden]{display:none}.gc-today-line b{font-variant-numeric:tabular-nums}</style>
+<script>
+/* 今日本頁瀏覽人次：GoatCounter 本頁路徑、台北今天起算（數字最多延遲約 4 小時） */
+(function(){
+  var day=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+  fetch("https://cxrfile2.goatcounter.com/counter/"+encodeURIComponent(location.pathname)+".json?start="+day)
+    .then(function(r){ return r.status===404 ? {count:"0"} : (r.ok ? r.json() : null); })
+    .then(function(j){
+      if(!j || j.count==null) return;
+      var n=String(j.count).trim();
+      document.querySelectorAll("[data-gc-today]").forEach(function(e){ e.textContent=n; });
+      document.querySelectorAll("[data-gc-today-text]").forEach(function(e){ e.textContent="今日本頁瀏覽人次 "+n; });
+      document.querySelectorAll("[data-gc-today-box]").forEach(function(e){ e.hidden=false; });
+    }).catch(function(){});
+})();
+</script>
 </body>
 </html>
