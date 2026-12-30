@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>MRI 原理互動教室</title>
+<meta name="claude:search" content="Interactive MRI physics course in Traditional Chinese. Thirteen chapters with live simulators: Larmor precession, RF flip angle, T1 and T2 relaxation, spin echo, TR/TE/TI contrast on a simulated brain, gradients, k-space, pulse sequence diagrams, fat suppression, diffusion, artifacts, SNR trade-offs and safety, plus a quiz and glossary. White page with deep blue buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12356b">
+<meta name="description" content="用可以操作的模擬器學 MRI 原理：13 章、測驗與名詞表。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="wrap hd">
+ <a class="brand" href="#home"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><rect x="2" y="4" width="44" height="40" rx="11" fill="#12356b"/><circle cx="24" cy="23" r="14" fill="#fff"/><circle cx="24" cy="23" r="10.5" fill="#0b1c38"/><path d="M12 37h24v4H12z" fill="#8fb2e8"/><path d="M24 30V15m0 0-4 5m4-5 4 5" stroke="#ff6b57" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>MRI 原理互動教室</b><small>Interactive MRI Physics</small></span></a>
+ <button type="button" id="dark" class="ghost" aria-pressed="false">深色</button>
+</div></header>
+<div class="wrap body">
+ <nav id="nav" aria-label="章節"><div class="tools"><a class="pri" href="#quiz">開始測驗</a><a class="ghost" href="#glossary">名詞表</a></div><button type="button" id="fold" aria-expanded="true" aria-controls="list">選擇章節</button><div id="list"></div></nav>
+ <main id="main" tabindex="-1"></main>
+</div>
+<footer><div class="wrap"><p>模擬影像由程式計算，非真實病人影像；數值為教學近似，臨床參數請以機型與院內規範為準。</p><p>製作者：JHC · Claude Opus 5.6</p></div></footer>
+<script src="physics.js"></script><script src="content.js"></script><script src="labs.js"></script><script src="app.js"></script>
+</body>
+</html>
