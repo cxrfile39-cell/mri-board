@@ -10,6 +10,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="app.css">
+<link rel="canonical" href="https://cxrfile39-cell.github.io/mri-board/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="MRI 原理互動教室">
+<meta property="og:title" content="MRI 原理互動教室"><meta property="og:description" content="可以操作的 MRI 原理教室：調 TR／TE 看影像對比、玩 k 空間、逐步看脈衝序列、猜假影。13 章、測驗與名詞表。"><meta property="og:url" content="https://cxrfile39-cell.github.io/mri-board/">
+<meta property="og:image" content="https://cxrfile39-cell.github.io/mri-board/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MRI 原理互動教室封面：模擬腦部影像與脈衝序列">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cxrfile39-cell.github.io/mri-board/og.jpg">
 </head>
 <body>
 <header class="top"><div class="wrap hd">
@@ -17,10 +22,12 @@
  <button type="button" id="dark" class="ghost" aria-pressed="false">深色</button>
 </div></header>
 <div class="wrap body">
- <nav id="nav" aria-label="章節"><div class="tools"><a class="pri" href="#quiz">開始測驗</a><a class="ghost" href="#glossary">名詞表</a></div><button type="button" id="fold" aria-expanded="true" aria-controls="list">選擇章節</button><div id="list"></div></nav>
+ <nav id="nav" aria-label="章節"><div class="tools"><a class="pri" href="#quiz">開始測驗</a><a class="ghost" href="#glossary">名詞表</a></div><a class="sis" href="https://cxrfile39-cell.github.io/pulseq-manual/">Pulseq 互動手冊：自己寫序列</a><button type="button" id="fold" aria-expanded="true" aria-controls="list">選擇章節</button><div id="list"></div></nav>
  <main id="main" tabindex="-1"></main>
 </div>
-<footer><div class="wrap"><p>模擬影像由程式計算，非真實病人影像；數值為教學近似，臨床參數請以機型與院內規範為準。</p><p>製作者：JHC · Claude Opus 5.6</p></div></footer>
+<footer><div class="wrap"><p>模擬影像由程式計算，非真實病人影像；數值為教學近似，臨床參數請以機型與院內規範為準。</p><p>姊妹站：<a href="https://cxrfile39-cell.github.io/pulseq-manual/">Pulseq 互動手冊</a></p><p>製作者：JHC · Claude Opus 5.6<span id="views" hidden>　瀏覽人次 <b id="viewn"></b></span></p></div></footer>
+<div id="pop" role="dialog" aria-label="名詞解釋" hidden></div>
 <script src="physics.js"></script><script src="content.js"></script><script src="labs.js"></script><script src="app.js"></script>
+<script data-goatcounter="https://cxrfile2.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -51,3 +51,6 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 @media(max-width:619px){.stage>.two:not(.eq),.stage>.two:has(.note){display:contents}.two>.mr.big{order:0}.two>.bars{order:1}.two>.note{order:3}.stage .mr.big,.stage>.two:has(.note) .mr{width:100%;max-width:none}.stage .mr.big canvas,.stage>.two:has(.note) .mr canvas{width:min(100%,38vh);margin:auto}}
 @media(max-width:999px) and (min-height:600px){.stage>.cv:first-child,.stage>.mr:first-child,.stage>.two:first-child,.stage>.two>.mr:first-child{position:sticky;top:0;z-index:2;background:var(--card)}.stage>.mr:first-child,.stage>.two>.mr:first-child{background:#000}.stage>.two.eq .mr{position:static}}
 @media(max-width:619px) and (min-height:600px){.stage>.two:has(.note) .mr:first-child{position:sticky;top:0;z-index:2}}
+.sis{display:flex;align-items:center;min-height:44px;margin-top:4px}.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:-6px}.share span{font-size:15px;color:var(--mu)}
+.term{background:none;border:0;border-bottom:1.5px dotted var(--sp);padding:0;cursor:help;line-height:inherit}.term:hover{color:var(--sp)}
+#pop{position:absolute;z-index:9;background:var(--card);border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px rgb(0 0 0/.22);font-size:15px}#pop p{margin:2px 0 4px}
