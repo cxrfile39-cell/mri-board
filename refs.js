@@ -25,7 +25,7 @@ const REFS = {
 "2014",
 "34:217-33",
 "https://doi.org/10.1148/rg.341135130",
-"全文"
+"全文節錄"
 ],
 "huang": [
 "Huang 等",
@@ -34,7 +34,7 @@ const REFS = {
 "2015",
 "35:1439-60",
 "https://doi.org/10.1148/rg.2015140289",
-"全文"
+"全文節錄"
 ],
 "hood": [
 "Hood 等",
@@ -61,7 +61,7 @@ const REFS = {
 "2010",
 "12:71",
 "https://doi.org/10.1186/1532-429X-12-71",
-"全文"
+"全文節錄"
 ],
 "chavhan": [
 "Chavhan 等",
@@ -70,7 +70,7 @@ const REFS = {
 "2009",
 "29:1433-49",
 "https://doi.org/10.1148/rg.295095034",
-"全文"
+"全文節錄"
 ],
 "kaufmann": [
 "Kaufmann 等",
@@ -79,7 +79,7 @@ const REFS = {
 "2020",
 "22:757-772",
 "https://doi.org/10.1093/neuonc/noaa030",
-"全文"
+"全文節錄"
 ],
 "bradley": [
 "Bradley",
@@ -106,7 +106,7 @@ const REFS = {
 "2009",
 "8:165-74",
 "https://doi.org/10.1016/S1474-4422(09)70013-4",
-"全文"
+"全文節錄"
 ],
 "haller": [
 "Haller 等",
@@ -124,7 +124,7 @@ const REFS = {
 "2011",
 "197:547-55",
 "https://doi.org/10.2214/AJR.11.7364",
-"全文"
+"全文節錄"
 ],
 "stuckey": [
 "Stuckey 等",
@@ -187,7 +187,7 @@ const REFS = {
 "2017",
 "45:966-987",
 "https://doi.org/10.1002/jmri.25547",
-"全文"
+"全文節錄"
 ],
 "johnson": [
 "Johnson 等",
@@ -403,7 +403,7 @@ const REFS = {
 "2024",
 "71:445-460",
 "https://doi.org/10.1002/jmrs.800",
-"全文"
+"全文節錄"
 ],
 "pedrosa": [
 "Pedrosa 等",
