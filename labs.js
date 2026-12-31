@@ -11,11 +11,11 @@ function loop(fn) { cancelAnimationFrame(raf); let last = 0; const go = t => { c
 function controls(box, st, defs, on) {
   box.innerHTML = defs.map(d => {
     const id = 'c-' + d.k;
-    if (d.type == 'seg') return `<div class="ctl" data-w="${d.k}"><span class="lb" id="${id}-l">${d.n}</span><div class="seg" role="group" aria-labelledby="${id}-l">${d.o.map(o => `<button type="button" data-k="${d.k}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>`;
+    if (d.type == 'seg') return `<div class="ctl" data-w="${d.k}"><span class="lb" id="${id}-l"><span>${d.n}</span></span><div class="seg" role="group" aria-labelledby="${id}-l">${d.o.map(o => `<button type="button" data-k="${d.k}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>`;
     if (d.type == 'tog') return `<label class="ctl tog" data-w="${d.k}"><input type="checkbox" id="${id}"><i></i><span>${d.n}</span></label>`;
     if (d.type == 'btn') return `<button type="button" class="act${d.alt ? ' alt' : ''}" data-b="${d.k}" id="${id}">${d.n}</button>`;
     if (d.type == 'html') return `<div data-w="${d.k}">${d.h}</div>`;
-    return `<div class="ctl" data-w="${d.k}"><label class="lb" for="${id}">${d.n}<output for="${id}"></output></label><input type="range" id="${id}" min="${d.log ? 0 : d.a}" max="${d.log ? 1000 : d.b}" step="${d.log ? 1 : d.s || 1}"></div>`;
+    return `<div class="ctl" data-w="${d.k}"><label class="lb" for="${id}"><span>${d.n}</span><output for="${id}"></output></label><input type="range" id="${id}" min="${d.log ? 0 : d.a}" max="${d.log ? 1000 : d.b}" step="${d.log ? 1 : d.s || 1}"></div>`;
   }).join('');
   const get = d => d.log ? 1000 * Math.log(st[d.k] / d.a) / Math.log(d.b / d.a) : st[d.k];
   const sync = () => defs.forEach(d => {

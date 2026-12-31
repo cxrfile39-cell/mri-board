@@ -64,7 +64,7 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .tb table{font-size:15px}.tb th,.tb td{text-align:left;white-space:normal;padding:8px 10px 8px 0;vertical-align:top;line-height:1.5}.tb td:first-child{font-weight:600}
 @media(min-width:760px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:619px){.tb.cards thead{display:none}.tb.cards tbody,.tb.cards tr{display:grid}.tb.cards tr{padding:10px 0;border-top:1px solid var(--ln);gap:4px}.tb.cards td{border:0;padding:0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}.tb.cards td::before{content:attr(data-l);color:var(--mu);font-weight:400;font-size:14px;line-height:1.6}.tb.cards td:first-child{font-size:16px;color:var(--pri)}
-.tb.fit table{font-size:14.5px}.tb.fit th,.tb.fit td{padding:9px 10px 9px 0}.tb.fit tr>:last-child{padding-right:0}.tb.fit .sh{white-space:nowrap}.tb.fit .sh .en{display:block;white-space:normal}.tb.fit td:first-child{color:var(--pri)}.tb.fit .en{font-size:12.5px}}
+.tb.fit table{font-size:14.5px}.tb.fit th,.tb.fit td{padding:9px 10px 9px 0}.tb.fit tr>:last-child{padding-right:0}.tb.fit .sh{white-space:nowrap}.tb.fit .sh .en{display:block;white-space:normal}.tb.fit td:first-child{color:var(--pri)}.tb.fit .en{font-size:12px}}
 @media(max-width:999px){.home .map{display:none}}
 .nb{white-space:nowrap}
 @media(min-width:1000px){.less .toc{position:static}}
@@ -103,3 +103,6 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .tb.fit table{table-layout:fixed}.tb.fit th{vertical-align:bottom}
 .tb.fit th,.tb.fit td{overflow-wrap:break-word}.tb.fit .en{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}
 @media(max-width:619px){.tb.cards colgroup{display:none}.tb.cards table,.tb.cards tbody{display:block}}
+.mr figcaption .en{color:#a9b8ca}
+@media(max-width:619px){.tb.fit th,.tb.fit td{padding-right:6px}.tb.fit tr>:last-child{padding-right:0}}
+.mr{display:flex;flex-direction:column}.mr figcaption{flex:1}
