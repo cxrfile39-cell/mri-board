@@ -13,9 +13,10 @@ $('#list').addEventListener('click', e => { const b = e.target.closest('[data-p]
 let RL = []; const num = k => { let i = RL.indexOf(k); if (i < 0) i = RL.push(k) - 1; return i + 1; };
 const cite = t => t.replace(/([^\s>^]{1,2})?\s?\^([a-z,]+)\^/g, (m, pre, ks) => `<span class="nb">${pre || ''}<sup>${ks.split(',').map(k => k == 'x' ? '<button type="button" class="ref ed" data-x="1" aria-label="編者整理，無文獻">編</button>' : `<button type="button" class="ref" data-r="${k}" aria-label="文獻 ${num(k)}">${num(k)}</button>`).join('')}</sup></span>`);
 /* 表格：欄少或欄短的在手機維持真正的表格（fit）；太寬的改成逐列卡片（cards），每格都附欄名 */
-const table = ({ t, r }) => { const bare = x => (x || '').replace(/<[^>]+>|\s?\^[a-z,]+\^/g, ''), len = t.map((h, i) => Math.max(bare(h).length, ...r.map(x => bare(x[i]).length))), fit = t.length < 4 || len.reduce((s, n) => s + n) <= 32 || t.length == 4 && len.filter(n => n > 6).length < 3;
+const table = ({ t, r }) => { const bare = x => (x || '').replace(/<[^>]+>|\s?\^[a-z,]+\^/g, ''), len = t.map((h, i) => Math.max(bare(h).length, ...r.map(x => bare(x[i]).length))), fit = t.length < 4 || len.reduce((s, n) => s + n) <= 28 || t.length == 4 && len.filter(n => n > 6).length < 3;
+  const w = len.map((n, i) => i ? n < 5 ? .5 : 1 : n < 9 ? .82 : 1); /* 內容欄等寬，只有第一欄與單詞欄較窄 */
   const rows = r.map(x => { const m = bare(x[0]).length < 5 && x[0].match(/\s?\^[a-z,]+\^/g); return m ? [bare(x[0]), ...x.slice(1, -1), x.at(-1) + ' ' + m.join('')] : x; });
-  return `<div class="tb ${fit ? 'fit' : 'cards'}"><table><thead><tr>${t.map((x, i) => `<th${len[i] < 5 ? ' class="sh"' : ''}>${cite(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x => `<tr>${x.map((c, i) => `<td data-l="${bare(t[i])}"${len[i] < 5 ? ' class="sh"' : ''}><div>${cite(c)}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+  return `<div class="tb ${fit ? 'fit' : 'cards'}"><table>${fit ? `<colgroup>${w.map(n => `<col style="width:${(100 * n / w.reduce((s, y) => s + y)).toFixed(1)}%">`).join('')}</colgroup>` : ''}<thead><tr>${t.map((x, i) => `<th${len[i] < 5 ? ' class="sh"' : ''}>${cite(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x => `<tr>${x.map((c, i) => `<td data-l="${bare(t[i])}"${len[i] < 5 ? ' class="sh"' : ''}><div>${cite(c)}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
 const block = b => typeof b == 'string' ? `<p>${cite(b)}</p>` : b.l ? `<ul>${b.l.map(x => `<li>${cite(x)}</li>`).join('')}</ul>` : table(b);
 const refItem = k => { const r = REFS[k]; return `${r[0]}. <a href="${r[5]}">${r[1]}</a>. ${r[2]}${r[3] ? ' ' + r[3] : ''}${r[4] ? ';' + r[4] : ''}. <span class="mu">（讀到${r[6]}）</span>`; };
 const srefs = () => `<div class="sr"><h3>本段文獻</h3><ol class="rl">${RL.map(k => `<li>${refItem(k)}</li>`).join('')}</ol></div>`;
@@ -47,7 +48,7 @@ function chapter(c) {
   LAB[c.id]($('.stage'), $('.ctrl'), D.lab[c.id] ??= {}); if (link) { applyLink(link); link = null; } $('.rl').innerHTML = RL.map(k => `<li>${refItem(k)}</li>`).join(''); terms(); decorate(); fitTables(); ask($('.q'), qi, null, a => { if (a == QZ[qi][2][0]) { D.seen[c.id] = 2; nav(c.id); } save(); });
 }
 /* 手機上放不下的表格改成逐列卡片；轉橫向時重新判斷 */
-const fitTables = () => main.querySelectorAll('.tb.fit,.tb.was').forEach(t => { t.className = 'tb fit'; if (t.firstChild.offsetWidth > t.clientWidth + 1) t.className = 'tb cards was'; });
+const fitTables = () => main.querySelectorAll('.tb.fit,.tb.was').forEach(t => { t.className = 'tb fit'; if (innerWidth < 620 && [...t.querySelectorAll('th,td>div')].some(e => e.scrollWidth > e.clientWidth + 1)) t.className = 'tb cards was'; });
 let fw = innerWidth; addEventListener('resize', () => { if (innerWidth != fw) { fw = innerWidth; fitTables(); } }); document.fonts?.ready.then(fitTables);
 function decorate() { const sq = new Set(); main.querySelectorAll('.less section').forEach(c => english(c, new Set(), sq)); main.querySelectorAll('.head p, .trio .card:not(:has(.fx)), .pearl').forEach(c => english(c)); main.querySelectorAll('.ctrl .lb, .ctrl .seg button, .ctrl .tog span').forEach(e => english(e)); const s = $('.stage .say'); if (s) { const ob = new MutationObserver(() => { ob.disconnect(); english(s); ob.observe(s, { childList: true }); }); english(s); ob.observe(s, { childList: true }); } }
 function quiz() {
