@@ -108,12 +108,17 @@ function route() { stopLab(); main.className = ''; pop.hidden = true; const id =
 /* 手機：第一次進站展開章節；選了章節後收合，讓模擬器直接出現 */
 const fb = $('#fold'), fold = (shut, auto) => { fb.setAttribute('aria-expanded', !shut); if (!auto) { D.shut = shut; save(); } };
 fb.onclick = () => fold(fb.getAttribute('aria-expanded') == 'true'); fold(innerWidth < 1000 ? D.shut ?? !!location.hash.slice(1) : !!D.shut, 1);
-const db = $('#dark'), dark = on => { document.body.classList.toggle('dk', on); db.setAttribute('aria-pressed', on); db.textContent = on ? '淺色' : '深色'; };
+const db = $('#dark'), dark = on => { document.body.classList.toggle('dk', on); db.setAttribute('aria-pressed', on); db.setAttribute('aria-label', '深色'); };
 dark(!!D.dark); db.onclick = () => { D.dark = !D.dark; dark(D.dark); save(); route(); };
 addEventListener('hashchange', route); route();
 /* 主畫面 App 沒有網址列：提供重新整理鍵；回到前景時比對 sw.js 的版號，有新版就提示 */
 const reload = async () => { $('#rel').disabled = true; try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch (e) {} location.reload(); };
 $('#rel').onclick = $('#upd').onclick = reload;
+/* 分享目前頁面：手機叫出系統分享單，不支援時改為複製網址 */
+let tt; const toast = (m, ms) => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, ms); };
+$('#shr').onclick = async () => { const url = location.origin + location.pathname + location.hash, title = document.title;
+  if (navigator.share) try { await navigator.share({ title, url }); return; } catch (e) { if (e.name == 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('已複製這一頁的網址', 2500); } catch (e) { toast('無法自動複製，請長按選取：' + url, 12000); } };
 let ver = null, vt = 0; const check = async () => { if (document.hidden || Date.now() - vt < 60000) return; vt = Date.now(); try { const v = (await (await fetch('sw.js', { cache: 'no-store' })).text()).match(/mriphysics-v\d+/)?.[0]; if (ver && v && v != ver) $('#upd').hidden = false; ver ||= v; } catch (e) {} };
 check(); addEventListener('visibilitychange', check); addEventListener('pageshow', check);
 /* 瀏覽人次；讀不到就不顯示 */
