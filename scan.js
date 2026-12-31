@@ -47,22 +47,22 @@ const SD = {
 };
 /* 不在廠牌對照表的類型：[名稱, 介紹, 常用來看, 注意, 章節] */
 const SX = {
-loc:['定位影像 Localizer','快速收幾張低解析度影像，用來規劃後面的切片。 ^x^','規劃掃描位置 ^x^','不是診斷用影像，但仍要看一眼有沒有意外發現。 ^x^','gradient'],
-adc:['ADC 圖 Apparent diffusion coefficient map','由兩個以上 b 值的 DWI 計算出來，不是另外掃的序列。愈暗代表擴散愈受限。 ^baliyan^','確認 DWI 亮是真正受限，還是 T2 shine-through ^baliyan^','一定要和 DWI 一起看；血液產物會讓數值不可靠。 ^x^','diffusion'],
-mip:['最大強度投影 MIP','把一疊薄片沿視線取最亮的點疊成一張，是後處理影像，不是另外掃的。 ^x^','一眼看血管或膽道走向 ^x^','會蓋掉小病灶與管腔細節，判讀要回頭看原始薄片。 ^bonneville^','flow'],
-sub:['減影 Subtraction','顯影後減去顯影前，只留下真正顯影的部分。 ^x^','病灶在顯影前就很亮時，確認有沒有顯影 ^x^','兩次之間病人移動，會出現假的邊緣顯影。 ^x^','contrast'],
-mpr:['多平面重組 MPR','由 3D 影像重新切成其他平面，不是另外掃的。 ^spinefse^','換平面看同一個病灶','品質取決於原始 3D 的體素是否接近等向性。 ^x^','gradient'],
-dti:['擴散張量影像 DTI Diffusion tensor imaging','在至少六個方向測擴散，算出纖維走向與 FA（Fractional anisotropy）。 ^hagmann^','白質纖維走向與束描繪 ^hagmann^','纖維束是計算出來的，不等於真正的神經。 ^x^','diffusion'],
-bold:['功能性影像 fMRI（BOLD）','活化腦區氧合血增加，T2* 訊號略為上升，藉此找出負責某功能的位置。 ^chavhan^','術前找語言或運動區 ^x^','訊號變化很小，怕移動；顱底附近有空洞。 ^x^','swi'],
-dsc:['DSC 灌流 Dynamic susceptibility contrast','顯影劑首次通過時 T2* 訊號下降，由下降程度算出 rCBV、rCBF、MTT、Tmax。 ^jahng^','腦腫瘤分級與假性惡化 ^law,essigb^、急性中風低灌流 ^albers^','顯影劑滲漏會讓 rCBV 算錯，要做預先給藥或滲漏校正。 ^boxerman^','perfusion'],
-dce:['DCE 灌流 Dynamic contrast-enhanced','重複收 T1 影像，看顯影劑漏出血管的快慢，算出 Ktrans。 ^essig^','血管通透性 ^essig^、前列腺與乳房病灶 ^prosdce,mann^','不同軟體算出的數值不適合直接比較。 ^x^','perfusion'],
-mrs:['磁振頻譜 MR spectroscopy','不是影像，而是量出組織裡代謝物的波峰，例如 NAA、Cho、Cr、乳酸。 ^horska^','腦腫瘤、膿瘍與代謝疾病 ^oz,horska^','框要避開頭皮脂肪、骨頭與鼻竇，先確認基線與線寬再判讀。 ^cecil^','mrs'],
-map:['定量圖 T1／T2／T2* mapping','每個像素直接給出 T1、T2 或 T2* 的毫秒值，不只是亮暗。 ^messroghli^','心肌纖維化、水腫與鐵沉積 ^messroghli^','數值隨機型與序列改變，要用自己院內的參考值。 ^messroghli^','cardiac'],
-lge:['心肌延遲顯影 LGE Late gadolinium enhancement','打顯影劑至少 10 分鐘後，把正常心肌調成黑色再收；疤痕會亮。 ^kellman,kramer^','心肌梗塞、心肌炎與心肌病 ^mahrholdt,satoh^','TI 選錯，正常心肌不會全黑。 ^kellman^','cardiac'],
+loc:['定位影像（Localizer）','快速收幾張低解析度影像，用來規劃後面的切片。 ^x^','規劃掃描位置 ^x^','不是診斷用影像，但仍要看一眼有沒有意外發現。 ^x^','gradient'],
+adc:['ADC 圖（Apparent diffusion coefficient map）','由兩個以上 b 值的 DWI 計算出來，不是另外掃的序列。愈暗代表擴散愈受限。 ^baliyan^','確認 DWI 亮是真正受限，還是 T2 shine-through ^baliyan^','一定要和 DWI 一起看；血液產物會讓數值不可靠。 ^x^','diffusion'],
+mip:['最大強度投影（MIP）','把一疊薄片沿視線取最亮的點疊成一張，是後處理影像，不是另外掃的。 ^x^','一眼看血管或膽道走向 ^x^','會蓋掉小病灶與管腔細節，判讀要回頭看原始薄片。 ^bonneville^','flow'],
+sub:['減影（Subtraction）','顯影後減去顯影前，只留下真正顯影的部分。 ^x^','病灶在顯影前就很亮時，確認有沒有顯影 ^x^','兩次之間病人移動，會出現假的邊緣顯影。 ^x^','contrast'],
+mpr:['多平面重組（MPR）','由 3D 影像重新切成其他平面，不是另外掃的。 ^spinefse^','換平面看同一個病灶','品質取決於原始 3D 的體素是否接近等向性。 ^x^','gradient'],
+dti:['擴散張量影像（Diffusion tensor imaging，DTI）','在至少六個方向測擴散，算出纖維走向與 FA（Fractional anisotropy）。 ^hagmann^','白質纖維走向與束描繪 ^hagmann^','纖維束是計算出來的，不等於真正的神經。 ^x^','diffusion'],
+bold:['功能性影像（fMRI，BOLD）','活化腦區氧合血增加，T2* 訊號略為上升，藉此找出負責某功能的位置。 ^chavhan^','術前找語言或運動區 ^x^','訊號變化很小，怕移動；顱底附近有空洞。 ^x^','swi'],
+dsc:['DSC 灌流（Dynamic susceptibility contrast）','顯影劑首次通過時 T2* 訊號下降，由下降程度算出 rCBV、rCBF、MTT、Tmax。 ^jahng^','腦腫瘤分級與假性惡化 ^law,essigb^、急性中風低灌流 ^albers^','顯影劑滲漏會讓 rCBV 算錯，要做預先給藥或滲漏校正。 ^boxerman^','perfusion'],
+dce:['DCE 灌流（Dynamic contrast-enhanced）','重複收 T1 影像，看顯影劑漏出血管的快慢，算出 Ktrans。 ^essig^','血管通透性 ^essig^、前列腺與乳房病灶 ^prosdce,mann^','不同軟體算出的數值不適合直接比較。 ^x^','perfusion'],
+mrs:['磁振頻譜（MR spectroscopy）','不是影像，而是量出組織裡代謝物的波峰，例如 NAA、Cho、Cr、乳酸。 ^horska^','腦腫瘤、膿瘍與代謝疾病 ^oz,horska^','框要避開頭皮脂肪、骨頭與鼻竇，先確認基線與線寬再判讀。 ^cecil^','mrs'],
+map:['定量圖（T1／T2／T2* mapping）','每個像素直接給出 T1、T2 或 T2* 的毫秒值，不只是亮暗。 ^messroghli^','心肌纖維化、水腫與鐵沉積 ^messroghli^','數值隨機型與序列改變，要用自己院內的參考值。 ^messroghli^','cardiac'],
+lge:['心肌延遲顯影（Late gadolinium enhancement，LGE）','打顯影劑至少 10 分鐘後，把正常心肌調成黑色再收；疤痕會亮。 ^kellman,kramer^','心肌梗塞、心肌炎與心肌病 ^mahrholdt,satoh^','TI 選錯，正常心肌不會全黑。 ^kellman^','cardiac'],
 star:['T2* 加權 gradient echo','沒有 180° 回聚的 GRE，出血、鐵與鈣化會變黑，而且看起來比實際大。 ^chavhan,greenberg^','微出血與陳舊出血 ^greenberg^','敏感度不如 SWI ^x^；空氣與骨頭旁有黑洞。 ^chavhan^','echo'],
-mrcp:['磁振膽胰管攝影 MRCP','極長 TE 的重 T2 影像，只剩靜止的液體是亮的。 ^chavhanm^','膽管與胰管的結石、狹窄 ^x^','腸液會重疊；小結石要看薄片，不要只看投影。 ^x^','sequence'],
-cema:['顯影血管攝影 CE-MRA Contrast-enhanced MRA','打顯影劑後，趁動脈最亮時收 3D T1。 ^biglands^','頸動脈、主動脈與周邊血管 ^x^','太早或太晚收，血管會有亮邊或靜脈干擾。 ^biglands^','flow'],
-fm:['磁場圖 Field map','量測磁場哪裡不均，用來校正 EPI 變形，不是診斷用影像。 ^x^','校正功能性影像與擴散影像的變形 ^x^','不用判讀，但缺了它後處理可能做不了。 ^x^','gradient'],
+mrcp:['磁振膽胰管攝影（MRCP）','極長 TE 的重 T2 影像，只剩靜止的液體是亮的。 ^chavhanm^','膽管與胰管的結石、狹窄 ^x^','腸液會重疊；小結石要看薄片，不要只看投影。 ^x^','sequence'],
+cema:['顯影血管攝影（Contrast-enhanced MRA，CE-MRA）','打顯影劑後，趁動脈最亮時收 3D T1。 ^biglands^','頸動脈、主動脈與周邊血管 ^x^','太早或太晚收，血管會有亮邊或靜脈干擾。 ^biglands^','flow'],
+fm:['磁場圖（Field map）','量測磁場哪裡不均，用來校正 EPI 變形，不是診斷用影像。 ^x^','校正功能性影像與擴散影像的變形 ^x^','不用判讀，但缺了它後處理可能做不了。 ^x^','gradient'],
 w:['只寫了加權方式','名稱只寫出加權與方向，沒有寫序列種類。T2 與質子密度最常見的是 TSE；T1 可能是 SE、TSE 或 GRE。 ^x^','見下方的加權說明','要知道實際序列，請看機台參數頁或掃描協定。 ^x^','contrast']
 };
 /* 加權：亮暗怎麼看 */
@@ -75,7 +75,7 @@ PD:['質子密度加權','灰質略亮於白質，液體中等亮。加上抑脂
 /* 修飾詞：抑脂與加速，附在主序列後面 */
 const SM = [
 [/\b(?:spair|aspir)\b/,'Adiabatic inversion fat suppression','SPAIR 抑脂'],[/\bspir\b/,'Chemical fat saturation','SPIR 抑脂'],[/\b(?:proset|water ?exc\w*|we|pasta)\b/,'Water excitation','只激發水'],[/\b(?:fs|fatsat|fat ?sat|chem ?sat|h ?sinc|msoft|fatsup)\b/,'Chemical fat saturation','脂肪抑制'],
-[/\b(?:sms|mb\d?|multiband|hyperband)\b/,'','多切片同時激發 SMS'],[/\b(?:cs|hypersense|compressed)\b/,'','壓縮感知'],[/\b(?:grappa|asset|arc|sense|ipat|pat\d?|p[234]|caipi\w*|speeder)\b/,'','平行造影'],[/\b(?:trig|triggered|rt|nav|navi|pace|resp)\b/,'','呼吸觸發或導航'],[/\b(?:bh|breath ?hold)\b/,'','閉氣'],[/\b(?:db|black ?blood|dark ?blood)\b/,'','黑血']
+[/\b(?:sms|mb\d?|multiband|hyperband)\b/,'','多切片同時激發（SMS）'],[/\b(?:cs|hypersense|compressed)\b/,'','壓縮感知'],[/\b(?:grappa|asset|arc|sense|ipat|pat\d?|p[234]|caipi\w*|speeder)\b/,'','平行造影'],[/\b(?:trig|triggered|rt|nav|navi|pace|resp)\b/,'','呼吸觸發或導航'],[/\b(?:bh|breath ?hold)\b/,'','閉氣'],[/\b(?:db|black ?blood|dark ?blood)\b/,'','黑血']
 ];
 /* 主序列規則：由上往下，第一個符合的為準 */
 const SR = [
