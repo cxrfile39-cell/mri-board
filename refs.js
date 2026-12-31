@@ -1,5 +1,590 @@
 /* 內文引用。最後一欄：讀到的範圍 */
 const REFS = {
+"kneethd": [
+"Pass 等",
+"Can a single isotropic 3D fast spin echo sequence replace three-plane standard proton density fat-saturated knee MRI at 1.5 T?",
+"Br J Radiol",
+"2015",
+"88:20150189",
+"https://doi.org/10.1259/bjr.20150189",
+"摘要"
+],
+"hipthd": [
+"Ashikyan 等",
+"3D MRI of the Hip Joint: Technical Considerations, Advantages, Applications, and Current Perspectives",
+"Semin Musculoskelet Radiol",
+"2021",
+"25:488-500",
+"https://doi.org/10.1055/s-0041-1730910",
+"摘要"
+],
+"cistern": [
+"Iwayama 等",
+"High-resolution MR cisternography of the cerebellopontine angle: 2D versus 3D fast spin-echo sequences",
+"AJNR Am J Neuroradiol",
+"1999",
+"20:889-95",
+"https://pubmed.ncbi.nlm.nih.gov/10369362/",
+"摘要"
+],
+"drivet": [
+"Ciftci 等",
+"Driven equilibrium (drive) MR imaging of the cranial nerves V-VIII: comparison with the T2-weighted 3D TSE sequence",
+"Eur J Radiol",
+"2004",
+"51:234-40",
+"https://doi.org/10.1016/j.ejrad.2003.10.019",
+"摘要"
+],
+"tgse": [
+"Sheng 等",
+"Performance of TGSE BLADE DWI compared with RESOLVE DWI in the diagnosis of cholesteatoma",
+"BMC Med Imaging",
+"2020",
+"20:40",
+"https://doi.org/10.1186/s12880-020-00438-7",
+"摘要"
+],
+"grase": [
+"Morimoto-Ishikawa 等",
+"Comparison between gradient and spin-echo (GRASE) and compressed sensing sequences for single breath-hold three-dimensional magnetic resonance cholangiopancreatography in patients with T_1_ hyperintense bile",
+"Eur J Radiol",
+"2022",
+"150:110279",
+"https://doi.org/10.1016/j.ejrad.2022.110279",
+"摘要"
+],
+"vertstir": [
+"Cottier 等",
+"[Comparison of three fat suppression sequences for the detection of vertebral detection. Turbo STIR, phase contrast gradient-echo, and MISTEC-Chopper after gadolinium injection]",
+"J Neuroradiol",
+"1998",
+"25:129-35",
+"https://pubmed.ncbi.nlm.nih.gov/9763788/",
+"摘要"
+],
+"fcddir": [
+"Wong-Kisiel 等",
+"Double Inversion Recovery Magnetic Resonance Imaging in Identifying Focal Cortical Dysplasia",
+"Pediatr Neurol",
+"2016",
+"61:87-93",
+"https://doi.org/10.1016/j.pediatrneurol.2016.04.013",
+"摘要"
+],
+"mtsir": [
+"Kuzniecky 等",
+"Multimodality MRI in mesial temporal sclerosis: relative sensitivity and specificity",
+"Neurology",
+"1997",
+"49:774-8",
+"https://doi.org/10.1212/wnl.49.3.774",
+"摘要"
+],
+"epimri": [
+"Woermann 等",
+"Clinical MRI in children and adults with focal epilepsy: a critical review",
+"Epilepsy Behav",
+"2009",
+"15:40-9",
+"https://doi.org/10.1016/j.yebeh.2009.02.032",
+"摘要"
+],
+"psirinf": [
+"Christophe 等",
+"Mapping of normal brain maturation in infants on phase-sensitive inversion--recovery MR images",
+"Neuroradiology",
+"1990",
+"32:173-8",
+"https://doi.org/10.1007/BF00589106",
+"摘要"
+],
+"adni": [
+"Jack 等",
+"The Alzheimer's Disease Neuroimaging Initiative (ADNI): MRI methods",
+"J Magn Reson Imaging",
+"2008",
+"27:685-91",
+"https://doi.org/10.1002/jmri.21049",
+"摘要"
+],
+"vibeabd": [
+"Rofsky 等",
+"Abdominal MR imaging with a volumetric interpolated breath-hold examination",
+"Radiology",
+"1999",
+"212:876-84",
+"https://doi.org/10.1148/radiology.212.3.r99se34876",
+"摘要"
+],
+"vibeliv": [
+"Lee 等",
+"Hepatic MR imaging with a dynamic contrast-enhanced isotropic volumetric interpolated breath-hold examination: feasibility, reproducibility, and technical quality",
+"Radiology",
+"2000",
+"215:365-72",
+"https://doi.org/10.1148/radiology.215.2.r00ma16365",
+"摘要"
+],
+"vibelung": [
+"Olthof 等",
+"Detection of lung lesions in breath-hold VIBE and free-breathing Spiral VIBE MRI compared to CT",
+"Insights Imaging",
+"2021",
+"12:175",
+"https://doi.org/10.1186/s13244-021-01124-0",
+"摘要"
+],
+"vibeorb": [
+"Bangiyev 等",
+"Evaluation of the orbit using contrast-enhanced radial 3D fat-suppressed T1 weighted gradient echo (Radial-VIBE) sequence",
+"Br J Radiol",
+"2015",
+"88:20140863",
+"https://doi.org/10.1259/bjr.20140863",
+"摘要"
+],
+"vibeneck": [
+"Seo 等",
+"Image Quality of High-Resolution 3-Dimensional Neck MRI Using CAIPIRINHA-VIBE and GRASP-VIBE: An Intraindividual Comparative Study",
+"Invest Radiol",
+"2022",
+"57:711-719",
+"https://doi.org/10.1097/RLI.0000000000000886",
+"摘要"
+],
+"multiart": [
+"Hong 等",
+"Modified CAIPIRINHA-VIBE without view-sharing on gadoxetic acid-enhanced multi-arterial phase MR imaging for diagnosing hepatocellular carcinoma: comparison with the CAIPIRINHA-Dixon-TWIST-VIBE",
+"Eur Radiol",
+"2019",
+"29:3574-3583",
+"https://doi.org/10.1007/s00330-019-06095-x",
+"摘要"
+],
+"prosdce": [
+"Ream 等",
+"Dynamic contrast-enhanced MRI of the prostate: An intraindividual assessment of the effect of temporal resolution on qualitative detection and quantitative analysis of histopathologically proven prostate cancer",
+"J Magn Reson Imaging",
+"2017",
+"45:1464-1475",
+"https://doi.org/10.1002/jmri.25451",
+"摘要"
+],
+"ufbreast": [
+"Kataoka 等",
+"Ultrafast Dynamic Contrast-enhanced MRI of the Breast: How Is It Used?",
+"Magn Reson Med Sci",
+"2022",
+"21:83-94",
+"https://doi.org/10.2463/mrms.rev.2021-0157",
+"摘要"
+],
+"bssfpab": [
+"Schieda 等",
+"Practical applications of balanced steady-state free-precession (bSSFP) imaging in the abdomen and pelvis",
+"J Magn Reson Imaging",
+"2017",
+"45:11-20",
+"https://doi.org/10.1002/jmri.25336",
+"摘要"
+],
+"fetal": [
+"Saleem",
+"Fetal MRI: An approach to practice: A review",
+"J Adv Res",
+"2014",
+"5:507-23",
+"https://doi.org/10.1016/j.jare.2013.06.001",
+"摘要"
+],
+"cvtswi": [
+"Idbaih 等",
+"MRI of clot in cerebral venous thrombosis: high diagnostic value of susceptibility-weighted images",
+"Stroke",
+"2006",
+"37:991-5",
+"https://doi.org/10.1161/01.STR.0000206282.85610.ae",
+"摘要"
+],
+"ccmswi": [
+"de Souza 等",
+"Susceptibility-weighted imaging for the evaluation of patients with familial cerebral cavernous malformations: a comparison with t2-weighted fast spin-echo and gradient-echo sequences",
+"AJNR Am J Neuroradiol",
+"2008",
+"29:154-8",
+"https://doi.org/10.3174/ajnr.A0748",
+"摘要"
+],
+"calcswi": [
+"Zhu 等",
+"Magnetic resonance susceptibility weighted imaging in detecting intracranial calcification and hemorrhage",
+"Chin Med J (Engl)",
+"2008",
+"121:2021-5",
+"https://pubmed.ncbi.nlm.nih.gov/19080268/",
+"摘要"
+],
+"skullrs": [
+"Wei 等",
+"Detection of brain lesions at the skull base using diffusion-weighted imaging with readout-segmented echo-planar imaging and generalized autocalibrating partially parallel acquisitions",
+"Neurol India",
+"2011",
+"59:839-43",
+"https://doi.org/10.4103/0028-3886.91361",
+"摘要"
+],
+"prosrs": [
+"Barth 等",
+"Diffusion-Weighted Imaging of the Prostate: Image Quality and Geometric Distortion of Readout-Segmented Versus Selective-Excitation Accelerated Acquisitions",
+"Invest Radiol",
+"2015",
+"50:785-91",
+"https://doi.org/10.1097/RLI.0000000000000184",
+"摘要"
+],
+"cordfov": [
+"Zaharchuk 等",
+"Reduced field-of-view diffusion imaging of the human spinal cord: comparison with conventional single-shot echo-planar imaging",
+"AJNR Am J Neuroradiol",
+"2011",
+"32:813-20",
+"https://doi.org/10.3174/ajnr.A2418",
+"摘要"
+],
+"pancfov": [
+"Tanabe 等",
+"Reduced Field-of-View Diffusion-Weighted Magnetic Resonance Imaging of the Pancreas With Tilted Excitation Plane: A Preliminary Study",
+"J Magn Reson Imaging",
+"2021",
+"54:715-720",
+"https://doi.org/10.1002/jmri.27590",
+"摘要"
+],
+"endofov": [
+"Ota 等",
+"Preoperative staging of endometrial cancer using reduced field-of-view diffusion-weighted imaging: a preliminary study",
+"Eur Radiol",
+"2017",
+"27:5225-5235",
+"https://doi.org/10.1007/s00330-017-4922-9",
+"摘要"
+],
+"wbbone": [
+"Stecco 等",
+"Whole-Body MRI with Diffusion-Weighted Imaging in Bone Metastases: A Narrative Review",
+"Diagnostics (Basel)",
+"2018",
+"8",
+"https://doi.org/10.3390/diagnostics8030045",
+"摘要"
+],
+"wbmyel": [
+"Rossi 等",
+"Qualitative and Quantitative Inter-Observer Agreement of Multiparametric Whole-Body MRI in Staging and Follow-Up of Myeloma Patients",
+"Diagnostics (Basel)",
+"2025",
+"15",
+"https://doi.org/10.3390/diagnostics15212715",
+"摘要"
+],
+"csfpc": [
+"Korbecki 等",
+"Imaging of cerebrospinal fluid flow: fundamentals, techniques, and clinical applications of phase-contrast magnetic resonance imaging",
+"Pol J Radiol",
+"2019",
+"84:e240-e250",
+"https://doi.org/10.5114/pjr.2019.86881",
+"摘要"
+],
+"carotof": [
+"Platzek 等",
+"Carotid Artery Stenosis: Comparison of 3D Time-of-Flight MR Angiography and Contrast-Enhanced MR Angiography at 3T",
+"Radiol Res Pract",
+"2014",
+"2014:508715",
+"https://doi.org/10.1155/2014/508715",
+"摘要"
+],
+"aneumra": [
+"Sailer 等",
+"Diagnosing intracranial aneurysms with MR angiography: systematic review and meta-analysis",
+"Stroke",
+"2014",
+"45:119-26",
+"https://doi.org/10.1161/STROKEAHA.113.003133",
+"摘要"
+],
+"davftr": [
+"Farb 等",
+"Cranial dural arteriovenous fistula: diagnosis and classification with time-resolved MR angiography at 3T",
+"AJNR Am J Neuroradiol",
+"2009",
+"30:1546-51",
+"https://doi.org/10.3174/ajnr.A1646",
+"摘要"
+],
+"legtr": [
+"Krause 等",
+"Time-resolved contrast-enhanced magnetic resonance angiography of the lower extremity",
+"Angiology",
+"2004",
+"55:119-25",
+"https://doi.org/10.1177/000331970405500202",
+"摘要"
+],
+"dialtr": [
+"Zhang 等",
+"Time-resolved 3D MR angiography with parallel imaging for evaluation of hemodialysis fistulas and grafts: initial experience",
+"AJR Am J Roentgenol",
+"2006",
+"186:1436-42",
+"https://doi.org/10.2214/AJR.05.1351",
+"摘要"
+],
+"legfse": [
+"Knobloch 等",
+"Non-contrast-enhanced MR-angiography (MRA) of lower extremity peripheral arterial disease at 3 tesla: Examination time and diagnostic performance of 2D quiescent-interval single-shot MRA vs. 3D fast spin-Echo MRA",
+"Magn Reson Imaging",
+"2021",
+"76:17-25",
+"https://doi.org/10.1016/j.mri.2020.10.016",
+"摘要"
+],
+"aslepi": [
+"Xu 等",
+"Arterial spin labeling perfusion MRI applications in drug-resistant epilepsy and epileptic emergency",
+"Acta Epileptol",
+"2023",
+"5:23",
+"https://doi.org/10.1186/s42494-023-00134-3",
+"摘要"
+],
+"asldem": [
+"Haidar 等",
+"Arterial spin labeling (ASL-MRI) versus fluorodeoxyglucose-PET (FDG-PET) in diagnosing dementia: a systematic review and meta-analysis",
+"BMC Neurol",
+"2023",
+"23:385",
+"https://doi.org/10.1186/s12883-023-03432-y",
+"摘要"
+],
+"spairbr": [
+"Brandão 等",
+"Fat suppression techniques (STIR vs. SPAIR) on diffusion-weighted imaging of breast lesions at 3.0 T: preliminary experience",
+"Radiol Med",
+"2015",
+"120:705-13",
+"https://doi.org/10.1007/s11547-015-0508-2",
+"摘要"
+],
+"spairab": [
+"Lauenstein 等",
+"Evaluation of optimized inversion-recovery fat-suppression techniques for T2-weighted abdominal MR imaging",
+"J Magn Reson Imaging",
+"2008",
+"27:1448-54",
+"https://doi.org/10.1002/jmri.21350",
+"摘要"
+],
+"dixonms": [
+"Omoumi 等",
+"How I Do It: Using the Dixon Method and Fat-Water Imaging in Musculoskeletal MRI",
+"Radiology",
+"2026",
+"318:e250374",
+"https://doi.org/10.1148/radiol.250374",
+"摘要"
+],
+"dixonbr": [
+"Kalovidouri 等",
+"Fat suppression techniques for breast MRI: Dixon versus spectral fat saturation for 3D T1-weighted at 3 T",
+"Radiol Med",
+"2017",
+"122:731-742",
+"https://doi.org/10.1007/s11547-017-0782-2",
+"摘要"
+],
+"mrefail": [
+"Wagner 等",
+"Technical Failure of MR Elastography Examinations of the Liver: Experience from a Large Single-Center Study",
+"Radiology",
+"2017",
+"284:401-412",
+"https://doi.org/10.1148/radiol.2016160863",
+"摘要"
+],
+"bladesh": [
+"Lavdas 等",
+"Elimination of motion and pulsation artifacts using BLADE sequences in shoulder MR imaging",
+"Skeletal Radiol",
+"2015",
+"44:1619-26",
+"https://doi.org/10.1007/s00256-015-2232-3",
+"摘要"
+],
+"bladeliv": [
+"Rosenkrantz 等",
+"Breath-hold T2-weighted MRI of the liver at 3T using the BLADE technique: impact upon image quality and lesion detection",
+"Clin Radiol",
+"2011",
+"66:426-33",
+"https://doi.org/10.1016/j.crad.2010.10.018",
+"摘要"
+],
+"ztebone": [
+"Sandberg 等",
+"Zero echo time pediatric musculoskeletal magnetic resonance imaging: initial experience",
+"Pediatr Radiol",
+"2021",
+"51:2549-2560",
+"https://doi.org/10.1007/s00247-021-05125-5",
+"摘要"
+],
+"ztelung": [
+"Bae 等",
+"Comparison of lung imaging using three-dimensional ultrashort echo time and zero echo time sequences: preliminary study",
+"Eur Radiol",
+"2019",
+"29:2253-2262",
+"https://doi.org/10.1007/s00330-018-5889-x",
+"摘要"
+],
+"cstof": [
+"Fushimi 等",
+"Compressed Sensing 3-Dimensional Time-of-Flight Magnetic Resonance Angiography for Cerebral Aneurysms: Optimization and Evaluation",
+"Invest Radiol",
+"2016",
+"51:228-35",
+"https://doi.org/10.1097/RLI.0000000000000226",
+"摘要"
+],
+"cscine": [
+"Kido 等",
+"Compressed sensing real-time cine cardiovascular magnetic resonance: accurate assessment of left ventricular function in a single-breath-hold",
+"J Cardiovasc Magn Reson",
+"2016",
+"18:50",
+"https://doi.org/10.1186/s12968-016-0271-0",
+"摘要"
+],
+"csliver": [
+"Deng 等",
+"Preliminary study on the feasibility of united compressed sensing with radial acquisition as a routine method for liver dynamic contrast-enhanced examination in elderly patients with malignancy",
+"Insights Imaging",
+"2025",
+"16:65",
+"https://doi.org/10.1186/s13244-025-01936-4",
+"摘要"
+],
+"enterog": [
+"Chatterji 等",
+"State of the Art MR Enterography Technique",
+"Top Magn Reson Imaging",
+"2021",
+"30:3-11",
+"https://doi.org/10.1097/RMR.0000000000000263",
+"摘要"
+],
+"trigem": [
+"Latorre 等",
+"Diagnosis and treatment of trigeminal neuralgia: Consensus statement from the Spanish Society of Neurology's Headache Study Group",
+"Neurologia (Engl Ed)",
+"2023",
+"38 Suppl 1:S37-S52",
+"https://doi.org/10.1016/j.nrleng.2023.04.005",
+"摘要"
+],
+"menfse": [
+"Cheung 等",
+"Meniscal tears of the knee: accuracy of detection with fast spin-echo MR imaging and arthroscopic correlation in 293 patients",
+"Radiology",
+"1997",
+"203:508-12",
+"https://doi.org/10.1148/radiology.203.2.9114113",
+"摘要"
+],
+"spinefse": [
+"Maldjian 等",
+"Volume (three-dimensional) fast spin-echo imaging of the lumbar spine",
+"Acad Radiol",
+"1999",
+"6:339-42",
+"https://doi.org/10.1016/s1076-6332(99)80228-1",
+"摘要"
+],
+"cervfse": [
+"Maldjian 等",
+"Volume fast spin-echo imaging of the cervical spine",
+"Acad Radiol",
+"1999",
+"6:84-8",
+"https://doi.org/10.1016/S1076-6332(99)80486-3",
+"摘要"
+],
+"cervgre": [
+"Tsuruda 等",
+"Effects of magnetic susceptibility artifacts and motion in evaluating the cervical neural foramina on 3DFT gradient-echo MR imaging",
+"AJNR Am J Neuroradiol",
+"1991",
+"12:237-41",
+"https://pubmed.ncbi.nlm.nih.gov/1902019/",
+"摘要"
+],
+"ssfseped": [
+"Forbes 等",
+"Brain imaging in the unsedated pediatric patient: comparison of periodically rotated overlapping parallel lines with enhanced reconstruction and single-shot fast spin-echo sequences",
+"AJNR Am J Neuroradiol",
+"2003",
+"24:794-8",
+"https://pubmed.ncbi.nlm.nih.gov/12748073/",
+"摘要"
+],
+"hastechild": [
+"Sugahara 等",
+"Comparison of HASTE and segmented-HASTE sequences with a T2-weighted fast spin-echo sequence in the screening evaluation of the brain",
+"AJR Am J Roentgenol",
+"1997",
+"169:1401-10",
+"https://doi.org/10.2214/ajr.169.5.9353469",
+"摘要"
+],
+"pcmrv": [
+"Ozturk 等",
+"Dural venous sinus thrombosis: The combination of noncontrast CT, MRI and PC-MR venography to enhance accuracy",
+"Neuroradiol J",
+"2018",
+"31:473-481",
+"https://doi.org/10.1177/1971400918781969",
+"摘要"
+],
+"marrow": [
+"Alyas 等",
+"MR imaging evaluation of the bone marrow and marrow infiltrative disorders of the lumbar spine",
+"Magn Reson Imaging Clin N Am",
+"2007",
+"15:199-219, vi",
+"https://doi.org/10.1016/j.mric.2007.03.002",
+"摘要"
+],
+"wblymph": [
+"Gu 等",
+"Whole-body diffusion-weighted imaging: the added value to whole-body MRI at initial diagnosis of lymphoma",
+"AJR Am J Roentgenol",
+"2011",
+"197:W384-91",
+"https://doi.org/10.2214/AJR.10.5692",
+"摘要"
+],
+"choldwi": [
+"Benson 等",
+"Non-EPI versus Multishot EPI DWI in Cholesteatoma Detection: Correlation with Operative Findings",
+"AJNR Am J Neuroradiol",
+"2021",
+"42:573-577",
+"https://doi.org/10.3174/ajnr.A6911",
+"摘要"
+],
 "melhem": [
 "Melhem 等",
 "Comparison of 2D- and 3DFT multiple overlapping thin-slab acquisition TOF MR angiography in carotid disease",
@@ -1098,6 +1683,15 @@ const REFS = {
 "https://doi.org/10.1148/radiol.241405",
 "摘要"
 ],
+"steckner": [
+"Steckner 等",
+"Transitioning from 0.5 to 0.9 mT: Protecting against inadvertent activation of magnet mode in active implants",
+"Magn Reson Med",
+"2024",
+"92:2237-2245",
+"https://doi.org/10.1002/mrm.30153",
+"摘要"
+],
 "nazarian": [
 "Nazarian 等",
 "Safety of Magnetic Resonance Imaging in Patients with Cardiac Devices",
@@ -1132,15 +1726,6 @@ const REFS = {
 "2016",
 "316:952-61",
 "https://doi.org/10.1001/jama.2016.12126",
-"摘要"
-],
-"steckner": [
-"Steckner 等",
-"Transitioning from 0.5 to 0.9 mT: Protecting against inadvertent activation of magnet mode in active implants",
-"Magn Reson Med",
-"2024",
-"92:2237-2245",
-"https://doi.org/10.1002/mrm.30153",
 "摘要"
 ],
 "rooney": [
