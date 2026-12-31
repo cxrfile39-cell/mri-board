@@ -117,13 +117,26 @@ function applyLink(q) { const C = $('.ctrl'), ks = [...q.keys()].filter(k => /^[
 addEventListener('click', async e => { if (e.target.id != 'copy') return; const u = makeLink(); try { await navigator.clipboard.writeText(u); $('#cmsg').textContent = '已複製，貼給別人就會看到同樣的設定。'; } catch (x) { $('#cmsg').textContent = '請長按下方網址複製。'; const i = $('#curl'); i.hidden = false; i.value = u; i.select(); } });
 let link = location.search.length > 1 ? new URLSearchParams(location.search) : null; if (link) history.replaceState(null, '', location.pathname + location.hash);
 let first = true;
-function route() { stopLab(); main.className = ''; main.onclick = null; pop.hidden = true; const id = location.hash.slice(1), c = byId(id); nav(c ? id : ''); c ? chapter(c) : id == 'quiz' ? quiz() : id == 'vendors' ? vendors() : id == 'tree' ? treePage({ $, main, cite, srefs, terms, english, byId, newRefs: () => RL = [] }) : id == 'scan' ? scanPage({ $, main, cite, srefs, terms, english, byId, newRefs: () => RL = [] }) : id.startsWith('glossary-') ? glossary(id.slice(9)) : id == 'glossary' ? glossary() : home(); save(); document.title = (c ? c.t + '｜' : '') + 'MRI 原理互動教室'; if (!first) { if (innerWidth < 1000) fold(!!c || id == 'quiz' || id == 'vendors' || id == 'scan' || id == 'tree' || id.startsWith('glossary'), 1); scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false; }
+function route() { stopLab(); delete main.dataset.n; main.className = ''; main.onclick = null; pop.hidden = true; const id = location.hash.slice(1), c = byId(id); nav(c ? id : ''); c ? chapter(c) : id == 'quiz' ? quiz() : id == 'vendors' ? vendors() : id == 'tree' ? treePage({ $, main, cite, srefs, terms, english, byId, newRefs: () => RL = [] }) : id == 'scan' ? scanPage({ $, main, cite, srefs, terms, english, byId, newRefs: () => RL = [] }) : id.startsWith('glossary-') ? glossary(id.slice(9)) : id == 'glossary' ? glossary() : home(); save(); document.title = (c ? c.t + '｜' : '') + 'MRI 原理互動教室'; if (!first) { if (innerWidth < 1000) fold(!!c || id == 'quiz' || id == 'vendors' || id == 'scan' || id == 'tree' || id.startsWith('glossary'), 1); scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false; }
 /* 手機：第一次進站展開章節；選了章節後收合，讓模擬器直接出現 */
 const fb = $('#fold'), fold = (shut, auto) => { fb.setAttribute('aria-expanded', !shut); if (!auto) { D.shut = shut; save(); } };
 fb.onclick = () => fold(fb.getAttribute('aria-expanded') == 'true'); fold(innerWidth < 1000 ? D.shut ?? !!location.hash.slice(1) : !!D.shut, 1);
 const db = $('#dark'), dark = on => { document.body.classList.toggle('dk', on); db.setAttribute('aria-pressed', on); db.setAttribute('aria-label', '深色'); };
-dark(!!D.dark); db.onclick = () => { D.dark = !D.dark; dark(D.dark); save(); route(); };
-addEventListener('hashchange', route); route();
+dark(!!D.dark); db.onclick = () => { D.dark = !D.dark; dark(D.dark); save(); const y = scrollY; if (KEEP.test(at)) return; route(); scrollTo(0, y); };
+/* 上一步：主畫面 App 沒有返回鍵。換頁或頁內跳轉前記下位置，返回時回到原處；瀏覽器的返回鍵也走同一套。
+   對照表、關係圖、名詞表、截圖解讀連內容一起留著（搜尋字、辨識結果、展開的項目），其他頁重畫即可 */
+const KEEP = /^#(?:vendors|tree|scan|glossary)/, pos = new Map(), bk = $('#back'); let at = location.hash, ci = history.state?.i || 0, ly = 0, tap = null;
+history.scrollRestoration = 'manual'; history.replaceState({ i: ci }, ''); bk.hidden = !ci;
+addEventListener('scroll', () => { ly = scrollY; }, { passive: true });
+const mark = keep => { const q = { y: tap ?? ly, n: main.dataset.n || '', f: fb.getAttribute('aria-expanded') }; if (keep) { q.els = [...main.childNodes]; q.cls = main.className; q.on = main.onclick; q.t = document.title; const old = [...pos].filter(p => p[1].els); if (old.length > 7) delete old[0][1].els; } pos.set(ci, q); tap = null; };
+const goto = i => { ci = i; bk.hidden = !ci; };
+const back = q => { if (!q) return; fb.setAttribute('aria-expanded', q.f); scrollTo(0, q.y); };
+addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), j = e.target.closest('[data-s],[data-go]'); if (a) tap = scrollY; else if (j) { tap = scrollY; mark(); goto(ci + 1); history.pushState({ i: ci }, ''); } }, true);
+addEventListener('hashchange', () => { const i = history.state?.i, old = i != null; mark(KEEP.test(at)); at = location.hash; if (!old) { goto(ci + 1); for (const k of pos.keys()) if (k >= ci) pos.delete(k); history.replaceState({ i: ci }, ''); route(); return; }
+  goto(i); const q = pos.get(i); if (q?.els) { stopLab(); pop.hidden = true; nav(''); main.className = q.cls; main.replaceChildren(...q.els); main.onclick = q.on; main.dataset.n = q.n; document.title = q.t; } else route(); back(q); });
+addEventListener('popstate', () => { const i = history.state?.i; if (i == null || location.hash != at || i == ci) return; mark(); goto(i); const q = pos.get(i); pop.hidden = true; if (at == '#tree' && q && q.n != (main.dataset.n || '')) treePage.show(q.n || null); back(q); });
+bk.onclick = () => history.back();
+route();
 /* 主畫面 App 沒有網址列：提供重新整理鍵；回到前景時比對 sw.js 的版號，有新版就提示 */
 const reload = async () => { $('#rel').disabled = true; try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch (e) {} location.reload(); };
 $('#rel').onclick = $('#upd').onclick = reload;
