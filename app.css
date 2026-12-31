@@ -91,3 +91,4 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .tabs button{white-space:nowrap;padding:5px 2px}
 .sr{border-top:1px solid var(--ln);padding-top:12px;margin-top:4px}.sr h3{font-size:15px;color:var(--mu)}.sr .rl{margin-top:6px;font-size:14.5px}.how ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:5px}.vr h3 sup{font-weight:400}
 #pop .ps{font-size:14px;color:var(--mu)}
+.ref.ed{background:none;border:1px solid var(--ln2);color:var(--mu)}

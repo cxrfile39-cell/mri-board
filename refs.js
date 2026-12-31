@@ -1,5 +1,347 @@
 /* 內文引用。最後一欄：讀到的範圍 */
 const REFS = {
+"melhem": [
+"Melhem 等",
+"Comparison of 2D- and 3DFT multiple overlapping thin-slab acquisition TOF MR angiography in carotid disease",
+"J Neuroimaging",
+"1998",
+"8:3-7",
+"https://doi.org/10.1111/jon1998813",
+"摘要"
+],
+"kimd": [
+"Kim 等",
+"Simultaneous 3D-TOF angiography and 4D-flow MRI with enhanced flow signal using multiple overlapping thin slab acquisition and magnetization transfer",
+"Magn Reson Med",
+"2022",
+"87:1401-1417",
+"https://doi.org/10.1002/mrm.29060",
+"摘要"
+],
+"biglands": [
+"Biglands 等",
+"Cardiovascular magnetic resonance physics for clinicians: Part II",
+"J Cardiovasc Magn Reson",
+"2012",
+"14:66",
+"https://doi.org/10.1186/1532-429X-14-66",
+"全文節錄"
+],
+"merkle": [
+"Merkle 等",
+"Dual gradient-echo in-phase and opposed-phase hepatic MR imaging: a useful tool for evaluating more than fatty infiltration or fatty sparing",
+"Radiographics",
+"2006",
+"26:1409-18",
+"https://doi.org/10.1148/rg.265055711",
+"摘要"
+],
+"bonneville": [
+"Bonneville",
+"Imaging of cerebral venous thrombosis",
+"Diagn Interv Imaging",
+"2014",
+"95:1145-50",
+"https://doi.org/10.1016/j.diii.2014.10.006",
+"摘要"
+],
+"israel": [
+"Israel 等",
+"The use of opposed-phase chemical shift MRI in the diagnosis of renal angiomyolipomas",
+"AJR Am J Roentgenol",
+"2005",
+"184:1868-72",
+"https://doi.org/10.2214/ajr.184.6.01841868",
+"摘要"
+],
+"kanal": [
+"Expert Panel on MR Safety 等",
+"ACR guidance document on MR safe practices: 2013",
+"J Magn Reson Imaging",
+"2013",
+"37:501-30",
+"https://doi.org/10.1002/jmri.24011",
+"全文節錄"
+],
+"grover": [
+"Grover 等",
+"Magnetic Resonance Imaging: Principles and Techniques: Lessons for Clinicians",
+"J Clin Exp Hepatol",
+"2015",
+"5:246-55",
+"https://doi.org/10.1016/j.jceh.2015.08.001",
+"全文節錄"
+],
+"sammet": [
+"Sammet",
+"Magnetic resonance safety",
+"Abdom Radiol (NY)",
+"2016",
+"41:444-51",
+"https://doi.org/10.1007/s00261-016-0680-4",
+"全文節錄"
+],
+"rapidgre": [
+"Hargreaves",
+"Rapid gradient-echo imaging",
+"J Magn Reson Imaging",
+"2012",
+"36:1300-13",
+"https://doi.org/10.1002/jmri.23742",
+"全文節錄"
+],
+"edlow": [
+"Edlow 等",
+"Diagnosis of DWI-negative acute ischemic stroke: A meta-analysis",
+"Neurology",
+"2017",
+"89:256-262",
+"https://doi.org/10.1212/WNL.0000000000004120",
+"摘要"
+],
+"changk": [
+"Chang 等",
+"Imaging the effects of oxygen saturation changes in voluntary apnea and hyperventilation on susceptibility-weighted imaging",
+"AJNR Am J Neuroradiol",
+"2014",
+"35:1091-5",
+"https://doi.org/10.3174/ajnr.A3818",
+"摘要"
+],
+"gabr": [
+"Gabr 等",
+"Sensitive Detection of Infratentorial and Upper Cervical Cord Lesions in Multiple Sclerosis with Combined 3D FLAIR and T2-Weighted (FLAIR3) Imaging",
+"AJNR Am J Neuroradiol",
+"2020",
+"41:2062-2067",
+"https://doi.org/10.3174/ajnr.A6797",
+"摘要"
+],
+"russo": [
+"Russo 等",
+"Arterial spin labeling MRI applied to migraine: current insights and future perspectives",
+"J Headache Pain",
+"2023",
+"24:71",
+"https://doi.org/10.1186/s10194-023-01597-y",
+"摘要"
+],
+"schertz": [
+"Schertz 等",
+"Specificities of arterial spin labeling (ASL) abnormalities in acute seizure",
+"J Neuroradiol",
+"2020",
+"47:20-26",
+"https://doi.org/10.1016/j.neurad.2018.11.003",
+"摘要"
+],
+"jan": [
+"Jan 等",
+"MR diffusion imaging and MR spectroscopy of maple syrup urine disease during acute metabolic decompensation",
+"Neuroradiology",
+"2003",
+"45:393-9",
+"https://doi.org/10.1007/s00234-003-0955-7",
+"摘要"
+],
+"lind": [
+"Lin 等",
+"Proton MR spectroscopy in the diagnostic evaluation of suspected mitochondrial disease",
+"AJNR Am J Neuroradiol",
+"2003",
+"24:33-41",
+"https://pubmed.ncbi.nlm.nih.gov/12533324/",
+"摘要"
+],
+"ayanzen": [
+"Ayanzen 等",
+"Cerebral MR venography: normal anatomy and potential diagnostic pitfalls",
+"AJNR Am J Neuroradiol",
+"2000",
+"21:74-8",
+"https://pubmed.ncbi.nlm.nih.gov/10669228/",
+"摘要"
+],
+"widjaja": [
+"Widjaja 等",
+"2D time-of-flight MR venography in neonates: anatomy and pitfalls",
+"AJNR Am J Neuroradiol",
+"2006",
+"27:1913-8",
+"https://pubmed.ncbi.nlm.nih.gov/17032865/",
+"摘要"
+],
+"poser": [
+"Poser 等",
+"Pulse sequences and parallel imaging for high spatiotemporal resolution MRI at ultra-high field",
+"Neuroimage",
+"2018",
+"168:101-118",
+"https://doi.org/10.1016/j.neuroimage.2017.04.006",
+"全文節錄"
+],
+"deshmane": [
+"Deshmane 等",
+"Parallel MR imaging",
+"J Magn Reson Imaging",
+"2012",
+"36:55-72",
+"https://doi.org/10.1002/jmri.23639",
+"全文節錄"
+],
+"baliyan": [
+"Baliyan 等",
+"Diffusion weighted imaging: Technique and applications",
+"World J Radiol",
+"2016",
+"8:785-798",
+"https://doi.org/10.4329/wjr.v8.i9.785",
+"全文節錄"
+],
+"jahng": [
+"Jahng 等",
+"Perfusion magnetic resonance imaging: a comprehensive update on principles and techniques",
+"Korean J Radiol",
+"2014",
+"15:554-77",
+"https://doi.org/10.3348/kjr.2014.15.5.554",
+"全文節錄"
+],
+"horska": [
+"Horská 等",
+"Imaging of brain tumors: MR spectroscopy and metabolic imaging",
+"Neuroimaging Clin N Am",
+"2010",
+"20:293-310",
+"https://doi.org/10.1016/j.nic.2010.04.003",
+"全文節錄"
+],
+"ginat": [
+"Ginat 等",
+"Intracranial lesions with high signal intensity on T1-weighted MR images: differential diagnosis",
+"Radiographics",
+"2012",
+"32:499-516",
+"https://doi.org/10.1148/rg.322105761",
+"摘要"
+],
+"satoh": [
+"Satoh 等",
+"Distribution of late gadolinium enhancement in various types of cardiomyopathies: Significance in differential diagnosis, clinical features and prognosis",
+"World J Cardiol",
+"2014",
+"6:585-601",
+"https://doi.org/10.4330/wjc.v6.i7.585",
+"全文節錄"
+],
+"ferreiraa": [
+"Ferreira 等",
+"Cardiovascular magnetic resonance artefacts",
+"J Cardiovasc Magn Reson",
+"2013",
+"15:41",
+"https://doi.org/10.1186/1532-429X-15-41",
+"全文節錄"
+],
+"cassidy": [
+"Cassidy 等",
+"Fatty liver disease: MR imaging techniques for the detection and quantification of liver steatosis",
+"Radiographics",
+"2009",
+"29:231-60",
+"https://doi.org/10.1148/rg.291075123",
+"摘要"
+],
+"morelli": [
+"Morelli 等",
+"An image-based approach to understanding the physics of MR artifacts",
+"Radiographics",
+"2011",
+"31:849-66",
+"https://doi.org/10.1148/rg.313105115",
+"摘要"
+],
+"halefoglu": [
+"Halefoglu 等",
+"Susceptibility weighted imaging: Clinical applications and future directions",
+"World J Radiol",
+"2018",
+"10:30-45",
+"https://doi.org/10.4329/wjr.v10.i4.30",
+"全文節錄"
+],
+"cecil": [
+"Cecil",
+"Proton magnetic resonance spectroscopy: technique for the neuroradiologist",
+"Neuroimaging Clin N Am",
+"2013",
+"23:381-92",
+"https://doi.org/10.1016/j.nic.2012.10.003",
+"全文節錄"
+],
+"singh": [
+"Singh 等",
+"Artifacts in musculoskeletal MR imaging",
+"Semin Musculoskelet Radiol",
+"2014",
+"18:12-22",
+"https://doi.org/10.1055/s-0034-1365831",
+"摘要"
+],
+"harvey": [
+"Harvey 等",
+"Breast MR imaging artifacts: how to recognize and fix them",
+"Radiographics",
+"2007",
+"27 Suppl 1:S131-45",
+"https://doi.org/10.1148/rg.27si075514",
+"摘要"
+],
+"peh": [
+"Peh 等",
+"Artifacts in musculoskeletal magnetic resonance imaging: identification and correction",
+"Skeletal Radiol",
+"2001",
+"30:179-91",
+"https://doi.org/10.1007/s002560100341",
+"摘要"
+],
+"krupa": [
+"Krupa 等",
+"Artifacts in magnetic resonance imaging",
+"Pol J Radiol",
+"2015",
+"80:93-106",
+"https://doi.org/10.12659/PJR.892628",
+"全文節錄"
+],
+"seo": [
+"Seo 等",
+"Characterization of lipid-poor adrenal adenoma: chemical-shift MRI and washout CT",
+"AJR Am J Roentgenol",
+"2014",
+"202:1043-50",
+"https://doi.org/10.2214/AJR.13.11389",
+"摘要"
+],
+"adam": [
+"Adam 等",
+"Chemical Shift MR Imaging of the Adrenal Gland: Principles, Pitfalls, and Applications",
+"Radiographics",
+"2016",
+"36:414-32",
+"https://doi.org/10.1148/rg.2016150139",
+"摘要"
+],
+"schieda": [
+"Schieda 等",
+"Pitfalls of adrenal imaging with chemical shift MRI",
+"Clin Radiol",
+"2014",
+"69:1186-97",
+"https://doi.org/10.1016/j.crad.2014.06.020",
+"摘要"
+],
 "dathe": [
 "Dathe 等",
 "Exact algebraization of the signal equation of spoiled gradient echo MRI",
@@ -16,15 +358,6 @@ const REFS = {
 "2011",
 "34:702-9",
 "https://doi.org/10.1002/jmri.22664",
-"摘要"
-],
-"melhem": [
-"Melhem 等",
-"Comparison of 2D- and 3DFT multiple overlapping thin-slab acquisition TOF MR angiography in carotid disease",
-"J Neuroimaging",
-"1998",
-"8:3-7",
-"https://doi.org/10.1111/jon1998813",
 "摘要"
 ],
 "quench": [
@@ -881,6 +1214,42 @@ const REFS = {
 "",
 "https://mrimaster.com/mri-acronyms/",
 "對照表"
+],
+"nacif": [
+"Nacif 等",
+"Cardiac magnetic resonance imaging and its electrocardiographs (ECG): tips and tricks",
+"Int J Cardiovasc Imaging",
+"2012",
+"28:1465-75",
+"https://doi.org/10.1007/s10554-011-9957-4",
+"全文節錄"
+],
+"crosstalk": [
+"Elster",
+"MRI Questions：Cross-talk",
+"教學網站",
+"",
+"",
+"https://mriquestions.com/cross-talk.html",
+"網頁"
+],
+"pedir": [
+"Elster",
+"MRI Questions：Choosing phase- and frequency-encode directions",
+"教學網站",
+"",
+"",
+"https://mriquestions.com/choosing-pefe-direction.html",
+"網頁"
+],
+"sar": [
+"Elster",
+"MRI Questions：How to reduce SAR",
+"教學網站",
+"",
+"",
+"https://mriquestions.com/how-to-reduce-sar.html",
+"網頁摘錄"
 ],
 "choi": [
 "Choi 等",
