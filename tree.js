@@ -1,7 +1,7 @@
 /* 序列關係圖：家族樹、組合表、附加脈衝或梯度。節點沿用廠牌對照（VEN）與截圖解讀（scan.js）的介紹與文獻，這裡只寫「和上一層差在哪裡」 */
 window.treePage = (() => {
 /* 編號:[上一層, 顯示名稱, 和上一層的差別, 時序圖, 資料來源（VEN 列名或 SX 代號；陣列＝自寫 [全名, 介紹, 常用來看, 注意, 章節]）]
-   時序圖記號：數字＝脈衝角度、a＝小角度、i＝180° 反轉、e＝回波、E＝EPI 連續回波、d＝擴散梯度、v＝流速編碼梯度、f＝抑脂脈衝、s＝飽和血液以外的組織、x＝打散、r＝保留、-＝等待（可加字）、...＝後面還有；開頭 * ＝和上一層不同 */
+   時序圖記號：數字＝脈衝角度、a＝小角度、i＝180° 反轉、e＝回波、E＝EPI 連續回波、d＝擴散梯度、v＝流速編碼梯度、f＝fat suppression 脈衝、s＝飽和血液以外的組織、x＝打散、r＝保留、-＝等待（可加字）、...＝後面還有；開頭 * ＝和上一層不同 */
 const TN = {
 se:['','Spin echo (SE)','90° 激發後，加一個 180° 回聚脈衝','90 *180 e','Spin echo (SE)'],
 tse:['se','Turbo spin echo (TSE)','一次激發，連續收好幾條線','90 180 e *180 *e *180 *e','Turbo / fast spin echo (TSE / FSE)'],
@@ -24,7 +24,7 @@ gre:['','Gradient echo (GRE)','不用 180°，只靠梯度反向做出回波','*
 spo:['gre','Spoiled GRE','每次收完，打散剩下的橫向磁化','a e *x a e *x','2D spoiled GRE'],
 ugr:['spo','TurboFLASH / TFE','TR 壓到最短，很快收完一張','*a e x *a e x *a e x','Ultrafast GRE'],
 mpr:['ugr','MPRAGE / BRAVO','前面加反轉，再快速收 3D','*i *-TI a e a e a e ...','Magnetization-prepared 3D T1 GRE'],
-vib:['spo','VIBE / LAVA / THRIVE','收 3D，並加上抑脂','*f a e x a e x ...','3D fat-suppressed spoiled GRE'],
+vib:['spo','VIBE / LAVA / THRIVE','收 3D，並加上 fat suppression','*f a e x a e x ...','3D fat-suppressed spoiled GRE'],
 dix:['spo','Dixon 3D GRE','每次多收幾個 TE，分開水與脂肪','a e *e x a e *e x','Dixon 3D GRE'],
 tof:['spo','Time of flight (TOF)','靜止組織被反覆激發而變暗，新流入的血較亮','a e x a e x a e x','Time of flight (TOF)'],
 pc:['spo','Phase contrast (PC)','加一對流速編碼梯度','a *v e x a *v e x','Phase contrast (PC)'],
@@ -44,7 +44,7 @@ bol:['gep','BOLD fMRI','不打藥，看血氧變化','a E a E a E','bold'],
 /* 組合表：直的是回波怎麼來，橫的是一次激發收多少 */
 const TM = [['單條',['se','mse'],['spo','bss','tof','swi']],['多條',['tse','t3d','rsl'],[]],['整張',['sst','sep','dwi'],['gep','dsc','bol']]];
 /* 附加脈衝或梯度 */
-const TP = [['反轉脈衝','讓某種組織走到零點，或加強 T1 對比',['stir','fla','dir','psi','mpr']],['抑脂脈衝','收訊號前先消掉脂肪',['vib']],['擴散梯度','讓自由移動的水失去訊號',['dwi','rsl','rfv']],['流速編碼梯度','把流速變成相位',['pc']]];
+const TP = [['反轉脈衝','讓某種組織走到零點，或加強 T1 對比',['stir','fla','dir','psi','mpr']],['Fat suppression 脈衝','收訊號前先消掉脂肪',['vib']],['擴散梯度','讓自由移動的水失去訊號',['dwi','rsl','rfv']],['流速編碼梯度','把流速變成相位',['pc']]];
 const kids = k => Object.keys(TN).filter(x => TN[x][0] == k), path = k => k ? [...path(TN[k][0]), k] : [];
 
 /* 時序圖：上排脈衝與梯度、下方回波；只示意先後，不照比例 */
@@ -58,7 +58,7 @@ function glyph(s) {
     else if (/^-?\d+$/.test(t)) bar(t + '°', { 90: 26, '-90': 26, 180: 48, 120: 36, 60: 20, 80: 26 }[t]);
     else if (t == 'a') bar('α', 14, 8);
     else if (t == 'i') bar('反轉', 48, 13), x += 2;
-    else if (t == 'f') bar('抑脂', 26, 13), x += 2;
+    else if (t == 'f') bar('FS', 26, 13), x += 2;
     else if (t == 'e') wave(3, 26, 14);
     else if (t == 'E') { for (let i = 0; i < 6; i++) { wave(1.5, 11, 12); x -= 3; } o += tx('EPI', x - 24, Y + 16, h); x += 8; }
     else if (t == 'd' || t == 'v') { o += `<path${c} d="M${x + 2} ${Y}l4-22h14l4 22z"/>` + tx(t == 'd' ? '擴散' : '流速', x + 13, Y + 16, h); x += 30; }
@@ -75,7 +75,7 @@ return app => { const { $, main, cite, srefs, terms, english, byId, newRefs } = 
   newRefs();
   main.innerHTML = `<div class="head"><h1>序列關係圖</h1><p>序列名稱很多，但都是同一套零件的不同組合。先看是哪一家，再看多加了什麼。</p></div>
   <nav class="vt" aria-label="序列頁面"><a href="#vendors">名稱對照表</a><a href="#tree" aria-current="page">關係圖</a></nav>
-  <section class="card"><h2>一個序列＝三個零件</h2><div class="eq"><div><small>另外加什麼</small><b>附加脈衝或梯度</b><span>反轉、抑脂、擴散梯度，也可以不加</span></div><i aria-hidden="true">＋</i><div><small>怎麼做出訊號</small><b>回波方式</b><span>Spin echo 或 gradient echo</span></div><i aria-hidden="true">＋</i><div><small>一次收多少</small><b>讀取方式</b><span>一條線、好幾條，或整張</span></div></div><p class="mu">${cite('例：反轉（等腦脊髓液歸零）＋ spin echo ＋ 一次收好幾條＝ FLAIR。 ^x^')}</p></section>
+  <section class="card"><h2>一個序列＝三個零件</h2><div class="eq"><div><small>另外加什麼</small><b>附加脈衝或梯度</b><span>反轉、fat suppression、擴散梯度，也可以不加</span></div><i aria-hidden="true">＋</i><div><small>怎麼做出訊號</small><b>回波方式</b><span>Spin echo 或 gradient echo</span></div><i aria-hidden="true">＋</i><div><small>一次收多少</small><b>讀取方式</b><span>一條線、好幾條，或整張</span></div></div><p class="mu">${cite('例：反轉（等腦脊髓液歸零）＋ spin echo ＋ 一次收好幾條＝ FLAIR。 ^x^')}</p></section>
   <section class="card" id="fam"><h2>家族樹</h2><p class="mu">每往下一層，就是多改一個地方。點名稱看脈衝圖與用途。</p><div class="seg ft" role="group" aria-label="選擇家族"><button type="button" data-f="0">Spin echo</button><button type="button" data-f="1">Gradient echo</button></div><div class="fam"><div class="t1"><h3>有 180° 回聚：spin echo 家族</h3><ul class="tr">${node('se')}</ul></div><div class="t2"><h3>沒有 180°：gradient echo 家族</h3><ul class="tr">${node('gre')}</ul></div></div></section>
   <section class="card"><h2>依「回波方式」與「一次收多少」分類</h2><p class="mu">愈往下愈快，但愈容易模糊或變形。${cite(' ^x^')}</p><div class="mx"><div class="mh"></div><div class="mh a">Spin echo</div><div class="mh b">Gradient echo</div>${TM.map(([t, a, b]) => `<div class="ml">${t}</div><div class="a">${a.map(chip).join('')}</div><div class="b">${b.map(chip).join('') || '<span>分段 EPI（multishot EPI）</span>'}</div>`).join('')}</div><p class="mu" style="margin-top:10px">${cite('這是常見做法；同一個名稱在不同機器、不同設定下，一次收的量可能不同。 ^x^')}</p></section>
   <section class="card"><h2>依「附加脈衝或梯度」分類</h2><div class="pp">${TP.map(([t, d, ks]) => `<div><h3>${t}</h3><p>${cite(d + ' ^x^')}</p><div class="cs">${ks.map(chip).join('')}</div></div>`).join('')}</div></section>
@@ -84,7 +84,7 @@ return app => { const { $, main, cite, srefs, terms, english, byId, newRefs } = 
   const show = (k, go) => { const same = k == null; main.querySelectorAll('.nx').forEach(e => e.innerHTML = ''); cur = k; if (k) fam = +(path(k)[0] == 'gre'); $('.fam').classList.toggle('g', !!fam); main.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f == fam)); const P = same ? [] : path(k);
     main.querySelectorAll('.nd').forEach(b => { b.classList.toggle('on', P.includes(b.dataset.n)); b.classList.toggle('me', b.dataset.n == k); b.setAttribute('aria-expanded', b.dataset.n == k); }); if (same) return;
     newRefs(); const [up, , , g, R] = TN[k], [n, d, u, c, ch, src] = Array.isArray(R) ? [...R, ''] : scanPage.sinfo(R), row = VEN.flatMap(v => v[1]).find(r => r[0] == R), v = row ? VENDORS.map((x, i) => row[4 + i] ? `<div><dt>${x}</dt><dd>${row[4 + i]}</dd></div>` : '').join('') : '', box = $('#n-' + k);
-    box.innerHTML = `<div class="nc">${glyph(g)}<p class="lg">${!g.includes('*') ? '時序和上一層大致相同，差別不在脈衝順序。' : up ? '橘色：和上一層不同的地方。' : '橘色：這一家的特徵。'}${/(^|[ *])a/.test(g) ? 'α＝小角度激發。' : ''}</p><div class="nt"><p>${cite(d)}</p><p><b>常用來看</b>${cite(u)}</p>${c ? `<p><b>注意</b>${cite(c)}</p>` : ''}</div>${v ? `<h4>各廠牌名稱${src ? cite(' ^' + src + '^') : ''}</h4><dl class="vn">${v}</dl>${VALT[R] ? `<p class="mu">其他寫法：${cite(VALT[R] + ' ^imaios^')}</p>` : ''}` : ''}<details><summary>本段文獻</summary>${srefs()}</details><a class="more" href="#${ch}">詳見：${byId(ch).t} ›</a></div>`;
+    box.innerHTML = `<div class="nc">${glyph(g)}<p class="lg">${!g.includes('*') ? '時序和上一層大致相同，差別不在脈衝順序。' : up ? '橘色：和上一層不同的地方。' : '橘色：這一家的特徵。'}${/(^|[ *])a/.test(g) ? 'α＝小角度激發。' : ''}${/f /.test(g) ? 'FS＝fat suppression。' : ''}</p><div class="nt"><p>${cite(d)}</p><p><b>常用來看</b>${cite(u)}</p>${c ? `<p><b>注意</b>${cite(c)}</p>` : ''}</div>${v ? `<h4>各廠牌名稱${src ? cite(' ^' + src + '^') : ''}</h4><dl class="vn">${v}</dl>${VALT[R] ? `<p class="mu">其他寫法：${cite(VALT[R] + ' ^imaios^')}</p>` : ''}` : ''}<details><summary>本段文獻</summary>${srefs()}</details><a class="more" href="#${ch}">詳見：${byId(ch).t} ›</a></div>`;
     terms([$('.nt', box)]); const a = new Set(), b = new Set(); box.querySelectorAll('.nt p').forEach(p => english(p, a, b));
     if (go) { const b = $(`.nd[data-n="${k}"]`); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } };
   main.onclick = e => { const n = e.target.closest('.nd'), g = e.target.closest('[data-go]'); const F = e.target.closest('[data-f]'); if (F) { fam = +F.dataset.f; show(null); } else if (g) show(g.dataset.go, 1); else if (n) { const y = n.getBoundingClientRect().top; show(n.dataset.n == cur ? null : n.dataset.n); scrollBy(0, n.getBoundingClientRect().top - y); } };

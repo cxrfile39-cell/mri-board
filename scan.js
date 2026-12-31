@@ -25,10 +25,10 @@ const SD = {
 'True (real) inversion recovery':'反轉回復後保留訊號的正負號，T1 對比更強。 ^kellman^',
 '2D spoiled GRE':'每次收完就把剩餘的橫向磁化打散，很快就能收一張 T1 影像。 ^ridgway,rapidgre^',
 'Magnetization-prepared 3D T1 GRE':'先反轉再快速收集整塊 3D，腦部薄片 T1，灰白質對比好。 ^kaufmann,adni^',
-'3D fat-suppressed spoiled GRE':'一次閉氣收完整塊的抑脂 T1，用來做多期動態顯影。 ^vibeliv,vibeabd^',
+'3D fat-suppressed spoiled GRE':'一次閉氣收完整塊的 fat-suppressed T1，用來做多期動態顯影。 ^vibeliv,vibeabd^',
 'Free-breathing radial 3D T1 GRE':'以放射狀取樣收集的 3D T1，不必閉氣；移動只會變成條紋或輕微模糊。 ^fujinaga,feng^',
 'High temporal resolution dynamic 3D':'共用外圍 k 空間，幾秒就更新一次的 3D T1，可拍到多個動脈期。 ^multiart^',
-'Dynamic 3D breast GRE':'兩側乳房同時收的抑脂 3D T1，注射前後重複收，看病灶顯影快慢。 ^mann^',
+'Dynamic 3D breast GRE':'兩側乳房同時收的 fat-suppressed 3D T1，注射前後重複收，看病灶顯影快慢。 ^mann^',
 'Balanced steady-state free precession (bSSFP)':'TR 很短，並把剩餘磁化留下來重複用，液體和血液都很亮。 ^ridgway^',
 'Dual-excitation bSSFP':'收兩組 bSSFP 再合併，去掉黑色條帶；重 T2、薄片，神經在亮的腦脊髓液中是黑線。 ^sheth^',
 'Double-echo steady state (DESS)':'一次激發收兩種回波再合併，關節液亮，可同時看軟骨。 ^eckstein,x^',
@@ -68,7 +68,7 @@ syn:['合成影像（Synthetic MRI）','一次掃描量出 T1、T2 與質子密�
 cest:['CEST／APT 影像','先飽和可以和水交換的質子，再看水訊號下降多少，間接反映蛋白質等物質。 ^x^','腦腫瘤 ^x^','對磁場不均與移動敏感 ^x^','mrs'],
 nm:['神經黑色素影像（Neuromelanin MRI）','利用磁化轉移與 T1 效應，讓黑質與藍斑核變亮。 ^x^','巴金森氏症 ^x^','各機構做法不同，沒有統一判讀標準 ^x^','relax'],
 phs:['強度與相位影像（Magnitude / phase）','同一次掃描分開輸出的兩種影像：一張是訊號大小，一張是相位。 ^x^','SWI 用相位分辨鈣與血 ^haller,haacke^','相位影像的正負號，各廠牌可能相反。 ^x^','swi'],
-phase:['顯影後各期（Dynamic phases）','名稱只寫出顯影後的時間點，多半是抑脂 3D T1，例如 VIBE、LAVA 或 THRIVE。 ^x^','比較病灶在動脈期、門脈期與延遲期的顯影 ^vibeliv^','實際序列要看機台參數 ^x^','sequence'],
+phase:['顯影後各期（Dynamic phases）','名稱只寫出顯影後的時間點，多半是 fat-suppressed 3D T1，例如 VIBE、LAVA 或 THRIVE。 ^x^','比較病灶在動脈期、門脈期與延遲期的顯影 ^vibeliv^','實際序列要看機台參數 ^x^','sequence'],
 rep:['報告或畫面擷取','這不是序列，而是機器或工作站存下來的報告、圖表或擷取畫面。 ^x^','查閱用 ^x^','','artifact'],
 loc:['定位影像（Localizer）','快速收幾張低解析度影像，用來規劃後面的切片。 ^x^','規劃掃描位置 ^x^','不是診斷用影像，但仍要看一眼有沒有意外發現。 ^x^','gradient'],
 adc:['ADC 圖（Apparent diffusion coefficient map）','由兩個以上 b 值的 DWI 計算出來，不是另外掃的序列。愈暗代表擴散愈受限。 ^baliyan^','確認 DWI 亮是真正受限，還是 T2 shine-through ^baliyan^','一定要和 DWI 一起看；血液產物會讓數值不可靠。 ^x^','diffusion'],
@@ -92,12 +92,12 @@ w:['只寫了加權方式','名稱只寫出加權與方向，沒有寫序列種�
 const SW = {
 T1:['T1 加權','亮：脂肪、含釓顯影劑、亞急性出血。暗：水、腦脊髓液、多數病灶。 ^ridgway,ginat^'],
 T2:['T2 加權','亮：水、水腫、多數病灶。暗：纖維、皮質骨、含鐵病灶。 ^ridgway,pooley^'],
-PD:['質子密度加權','灰質略亮於白質，液體中等亮。加上抑脂時，水腫與軟骨、半月板病灶較明顯。 ^ridgway,grande^'],
+PD:['質子密度加權','灰質略亮於白質，液體中等亮。加上 fat suppression 時，水腫與軟骨、半月板病灶較明顯。 ^ridgway,grande^'],
 'T2*':['T2* 加權','出血、鐵、鈣化與空氣旁都暗。 ^chavhan^']
 };
-/* 修飾詞：抑脂與加速，附在主序列後面 */
+/* 修飾詞：fat suppression 與加速，附在主序列後面 */
 const SM = [
-[/\b(?:spair|aspir)\b/,'Adiabatic inversion fat suppression','SPAIR 抑脂'],[/\bspir\b/,'Chemical fat saturation','SPIR 抑脂'],[/\b(?:proset|water ?exc\w*|we|pasta)\b/,'Water excitation','只激發水'],[/\b(?:fs|fatsat|fat ?sat|chem ?sat|h ?sinc|msoft|fatsup)\b/,'Chemical fat saturation','脂肪抑制'],
+[/\b(?:spair|aspir)\b/,'Adiabatic inversion fat suppression','SPAIR fat suppression'],[/\bspir\b/,'Chemical fat saturation','SPIR fat suppression'],[/\b(?:proset|water ?exc\w*|we|pasta)\b/,'Water excitation','只激發水'],[/\b(?:fs|fatsat|fat ?sat|chem ?sat|h ?sinc|msoft|fatsup)\b/,'Chemical fat saturation','Fat suppression'],
 [/\b(?:sms|mb\d?|multiband|hyperband)\b/,'','多切片同時激發（SMS）'],[/\b(?:cs|hypersense|compressed)\b/,'','壓縮感知'],[/\b(?:grappa|asset|arc|sense|ipat|pat\d?|p[234]|caipi\w*|speeder)\b/,'','平行造影'],[/\b(?:trig|triggered|rt|nav|navi|pace|resp)\b/,'','呼吸觸發或導航'],[/\b(?:bh|breath ?hold)\b/,'','閉氣'],[/\b(?:db|black ?blood|dark ?blood)\b/,'','黑血']
 ];
 /* 主序列規則：由上往下，第一個符合的為準 */
@@ -159,11 +159,11 @@ const nk = x => x.toLowerCase().replace(/[^a-z0-9*]+/g, ' ').trim(), DIC = new M
 const DLONG = [...DIC.keys()].filter(n => n.length > 3 || n == 'wats').sort((a, b) => b.length - a.length), inDic = n => DIC.get(DLONG.find(d => (' ' + n + ' ').includes(' ' + d + ' ')));
 const KNOWN = new Set([...DIC.keys()].join(' ').split(' ').concat('track field fields images image reference dynamic arterial portal venous delay delayed phase blood black perfusion weighted mapping results screen report processed calibration head neck spine brain knee liver'.split(' ')));
 /* 一行文字 → 序列；認不出來回傳 null */
-function readLine(raw) { const { s, P } = clean(raw); if (!s) return null; const raw1 = nk(raw), exact = DIC.get(raw1), hit = SR.find(r => r[0].test(s)); let w = /\bt2\*/.test(s) ? 'T2*' : /\bt1\w?\b/.test(s) ? 'T1' : /\bt2\w?\b/.test(s) ? 'T2' : /\bpdw?\b/.test(s) ? 'PD' : ''; let k = exact || hit?.[1]; if (!k || k == 'phase') { const d = inDic(raw1) || inDic(s); /* 只有抑脂或加速名稱、但寫了加權的，仍以加權為主 */ if (d && !(w && /fat sat|fat supp|Water exc|Parallel|multislice|Compressed/.test(d))) k = d; }
+function readLine(raw) { const { s, P } = clean(raw); if (!s) return null; const raw1 = nk(raw), exact = DIC.get(raw1), hit = SR.find(r => r[0].test(s)); let w = /\bt2\*/.test(s) ? 'T2*' : /\bt1\w?\b/.test(s) ? 'T1' : /\bt2\w?\b/.test(s) ? 'T2' : /\bpdw?\b/.test(s) ? 'PD' : ''; let k = exact || hit?.[1]; if (!k || k == 'phase') { const d = inDic(raw1) || inDic(s); /* 只有 fat suppression 或加速名稱、但寫了加權的，仍以加權為主 */ if (d && !(w && /fat sat|fat supp|Water exc|Parallel|multislice|Compressed/.test(d))) k = d; }
   const plane = /\b(?:tra|ax|axial|axi|trans\w*)\b/.test(s) ? '軸向' : /\b(?:sag|sagittal|sagital)\b/.test(s) ? '矢狀' : /\b(?:cor|coronal)\b/.test(s) ? '冠狀' : /\b(?:obl\w*)\b/.test(s) ? '斜切' : '';
   if (k == 'Spin echo (SE)' && !w && !exact && (/\d/.test(s) || !/\b(?:tra|ax|axial|sag\w*|cor\w*)\b/.test(s))) k = ''; if (k == 'gre' && w == 'T1') k = '2D spoiled GRE'; if (!k) { if (!w || !plane && !/\b(?:w|fs|post|t[12]w|pdw)\b/.test(s) && s.split(' ').length > 3) return null; k = 'w'; }
   if (/flair|tirm|stir/.test(s) && w == 'T2') w = ''; if (/^(loc|adc|mrs|map|fm|mip|mpr|sub|Suscept|Dual-exc|Balanced|Double-echo|EPI diff|Segmented|Reduced|Whole|Time of|Phase)/.test(k)) w = ''; if (k == 'Multi-echo combined T2* GRE') w = 'T2*';
-  const post = /\b(?:post|gd|km|ce|gad\w*|contrast|enh\w*)\b/.test(s) && !/\b(?:non|no|without|wo)\b/.test(s) && !['dce', 'cema'].includes(k), pre = /\bpre\b/.test(s), b = [...s.matchAll(/\bb ?=? ?(\d{1,4})\b/g)].map(m => m[1]), mods = SM.filter(m => m[0].test(s) && m[1] != k); if (mods.filter(m => /抑/.test(m[2])).length > 1) mods.splice(mods.findIndex(m => m[2] == '脂肪抑制'), 1);
+  const post = /\b(?:post|gd|km|ce|gad\w*|contrast|enh\w*)\b/.test(s) && !/\b(?:non|no|without|wo)\b/.test(s) && !['dce', 'cema'].includes(k), pre = /\bpre\b/.test(s), b = [...s.matchAll(/\bb ?=? ?(\d{1,4})\b/g)].map(m => m[1]), mods = SM.filter(m => m[0].test(s) && m[1] != k); if (mods.filter(m => /suppression/i.test(m[2])).length > 1) mods.splice(mods.findIndex(m => m[2] == 'Fat suppression'), 1);
   return { raw: raw.trim(), k, w, tags: [w && SW[w][0], plane, /\b(?:3d|\w*3d)\b/.test(s) && '3D', post ? '顯影後' : pre ? '顯影前' : '', b.length && 'b = ' + b.join('、'), ...mods.map(m => m[2]), P.length && P.map(p => p.join(' ')).join('、')].filter(Boolean), mods: mods.map(m => m[1]).filter(Boolean) }; }
 const readText = t => { const out = [], miss = []; for (const l of t.split(/\n/)) { if (l.trim().length < 2) continue; const parts = l.split(/\s{3,}|\t|[;；、]/).filter(x => x.trim().length > 1), R = parts.map(readLine), ok = R.filter(Boolean); if (ok.length) out.push(...ok); else if (/[a-z]{2}/i.test(l)) miss.push(l.trim()); } return { out, miss }; };
 /* 影像前處理：放大、轉灰階，再做兩個版本，辨識後合併。[0] 整張統一調整，適合照片；[1] 逐區去底色，抓得到反白的選取列 */
@@ -203,7 +203,7 @@ function scanOut(box, L, miss, pic) {
   if (!L.length) { box.innerHTML = `<section class="card"><h2>沒有認出序列名稱</h2><p>請確認截圖裡有序列名稱的文字，而且字夠清楚。只有影像、沒有文字的截圖無法判斷。</p>${pic ? '' : missed}</section>`; return; }
   box.innerHTML = `<section class="card"><h2>認出 ${L.length} 個序列</h2><p class="mu">名稱由程式比對，請和原圖核對；看錯的字可以在上面修改後再解讀。</p><div class="slist">${L.map(x => `<button type="button" data-s="k${[...G.keys()].indexOf(x.k)}"><code>${esc(x.raw)}</code><b>${sinfo(x.k)[0]}</b>${x.tags.length ? `<small>${x.tags.join('・')}</small>` : ''}</button>`).join('')}</div>${missed}<button type="button" class="ghost" id="scp">複製結果</button></section>
   ${[...G].map(([k, xs], i) => { const [n, d, u, c, ch, src] = sinfo(k); return `<section class="card sq" id="k${i}"><h2>${n}${src ? cite(' ^' + src + '^') : ''}</h2><p class="snm">${xs.map(x => `<code>${esc(x.raw)}</code>`).join('')}</p><p>${cite(d)}</p><p><b>常用來看</b>${cite(u)}</p>${c ? `<p><b>注意</b>${cite(c)}</p>` : ''}${[...new Set(xs.map(x => x.w).filter(Boolean))].map(w => `<p><b>${SW[w][0]}</b>${cite(SW[w][1])}</p>`).join('')}<a class="more" href="#${ch}">詳見：${byId(ch).t} ›</a></section>`; }).join('')}
-  ${[...new Set(L.flatMap(x => x.mods))].filter(k => !G.has(k)).map(k => { const [n, d, , c] = sinfo(k); return `<section class="card sq"><h2>${n}</h2><p class="mu">搭配使用的抑脂方式，不是獨立序列。</p><p>${cite(d)}</p><p><b>注意</b>${cite(c)}</p></section>`; }).join('')}<section class="card">${srefs()}<p class="mu" style="margin-top:12px">標「編」的是編者整理，還沒有找到文獻。各廠牌與各院命名不同，請以機台參數為準。</p></section>`;
+  ${[...new Set(L.flatMap(x => x.mods))].filter(k => !G.has(k)).map(k => { const [n, d, , c] = sinfo(k); return `<section class="card sq"><h2>${n}</h2><p class="mu">搭配使用的 fat suppression 方式，不是獨立序列。</p><p>${cite(d)}</p><p><b>注意</b>${cite(c)}</p></section>`; }).join('')}<section class="card">${srefs()}<p class="mu" style="margin-top:12px">標「編」的是編者整理，還沒有找到文獻。各廠牌與各院命名不同，請以機台參數為準。</p></section>`;
   box.querySelectorAll('.sq').forEach(s => { terms([s]); const u = new Set(), q = new Set(); s.querySelectorAll('p:not(.snm)').forEach(p => english(p, u, q)); });
   $('#scp').onclick = async e => { const t = L.map(x => { const [n, d, u] = sinfo(x.k); return `${x.raw}\n${n}${x.tags.length ? '（' + x.tags.join('、') + '）' : ''}\n${strip(d)}\n常用來看：${strip(u)}`; }).join('\n\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = '已複製'; } catch { e.target.textContent = '無法複製'; } setTimeout(() => e.target.isConnected && (e.target.textContent = '複製結果'), 2000); };
 }

@@ -8,14 +8,14 @@ const VEN = [
 ['Spin echo family', [
 ['Spin echo (SE)', '脊椎骨髓 T1 ^marrow^、腦部顯影後 T1 ^kaufmann^', '對比單純、磁化率影響小 ^chavhan^；慢，現多由 TSE 取代 ^ridgway^', 'echo', 'SE', 'SE', 'SE', 'SE', 'SE'],
 ['Multi-echo spin echo', '一次得到 PD 與 T2、測量 T2 值 ^x^', '每個 TE 各成一張影像；TSE 則是把多個回波合成一張 ^x^', 'echo', 'Multi echo', 'SE', 'Multi SE', 'Multi echo', 'SE'],
-['Turbo / fast spin echo (TSE / FSE)', '全身 T2、PD：腰椎 ^spinefse^與頸椎 ^cervfse^、半月板 ^menfse^、韌帶與肌肉骨骼水腫 ^grande^', '脂肪偏亮 ^henkelman^，找骨髓水腫要加抑脂', 'sequence', 'TSE', 'FSE', 'TSE', 'FSE（FastSE）', 'FSE（FastSE）'],
+['Turbo / fast spin echo (TSE / FSE)', '全身 T2、PD：腰椎 ^spinefse^與頸椎 ^cervfse^、半月板 ^menfse^、韌帶與肌肉骨骼水腫 ^grande^', '脂肪偏亮 ^henkelman^，找骨髓水腫要加 fat suppression', 'sequence', 'TSE', 'FSE', 'TSE', 'FSE（FastSE）', 'FSE（FastSE）'],
 ['Single-shot TSE', 'MRCP ^chavhanm^、胎兒 ^levine^、腸道 ^enterog^、躁動或未鎮靜的兒童 ^ssfseped,hastechild^', '單張很快；邊緣較糊，小病灶可能漏掉 ^hastechild^', 'sequence', 'HASTE', 'SSFSE', 'SSh-TSE', 'FASE', 'Single-Shot FSE'],
 ['Volumetric (3D) TSE', '內耳與小腦橋腦角 ^cistern^、3D FLAIR ^wattjes^、血管壁 ^mandell^、3D MRCP ^feng^、髖關節 ^hipthd^', '薄片可任意重組 ^spinefse^；1.5T 膝關節單用 3D 看半月板與軟骨，準確度較 2D 低 ^kneethd^', 'sequence', 'SPACE', 'CUBE', 'VISTA', 'FASE3D／mVox', 'isoFSE'],
 ['Driven-equilibrium TSE', '腦脊髓液包圍的顱神經、其他充滿液體的構造 ^drivet^', '掃描時間較短，腦脊髓液流動假影較少 ^drivet^', 'sequence', 'RESTORE', 'FRFSE', 'DRIVE', 'T2 Plus FSE', 'Driven Equilibrium'],
 ['Turbo gradient spin echo (TGSE / GRASE)', '膽脂瘤 DWI ^tgse^、單次閉氣 3D MRCP ^grase^、ASL 讀取 ^alsop^', 'DWI 變形少，但整體訊號偏低 ^tgse^', 'sequence', 'TGSE', '', 'GRASE', 'Hybrid EPI', '']]],
 ['Inversion recovery family', [
 ['Inversion recovery (IR)', '依 TI 分成 STIR、FLAIR 等 ^x^', '每次都要等 TI，所以比較慢 ^x^', 'contrast', 'IR／TIR', 'IR／FSE-IR', 'IR-TSE', 'IR／Fast IR', 'IR／FIR'],
-['Short-tau inversion recovery (STIR)', '骨髓水腫、臂神經叢、大視野 ^grande^、脊椎轉移 ^vertstir^、金屬旁 ^hargreaves^', '抑脂均勻；不能用於顯影後 ^grande^', 'contrast', 'STIR／TIRM', 'STIR', 'STIR', 'FastSTIR', 'STIR'],
+['Short-tau inversion recovery (STIR)', '骨髓水腫、臂神經叢、大視野 ^grande^、脊椎轉移 ^vertstir^、金屬旁 ^hargreaves^', 'Fat suppression 均勻；不能用於顯影後 ^grande^', 'contrast', 'STIR／TIRM', 'STIR', 'STIR', 'FastSTIR', 'STIR'],
 ['Fluid-attenuated inversion recovery (FLAIR)', '多發性硬化的腦室旁與皮質病灶 ^wattjes^、蛛網膜下腔異常 ^stuckey^、癲癇 ^epimri^', '腦脊髓液黑 ^kaufmann^；腦溝變亮不一定是出血 ^stuckey^', 'contrast', 'FLAIR／TIRM Dark Fluid', 'FLAIR', 'FLAIR', 'FastFLAIR', 'FLAIR'],
 ['Double inversion recovery (DIR)', '皮質與近皮質的脫髓鞘病灶 ^favaretto^、局部皮質發育不良 ^fcddir^', '同時抑制腦脊髓液與白質；訊號低。單用仍會漏掉多數皮質病灶，搭配 PSIR 較好 ^favaretto^', 'contrast', 'DIR SPACE', 'CUBE DIR', 'Dual IR-TSE', 'Double IR', ''],
 ['True (real) inversion recovery', '海馬迴硬化 ^mtsir^、嬰兒髓鞘化 ^psirinf^、灰白質界線 ^x^', '保留訊號正負號 ^kellman^，T1 對比強 ^x^', 'contrast', 'True IR', '', 'Real IR', 'Real IR', 'Real IR']]],
@@ -26,7 +26,7 @@ const VEN = [
 ['3D fat-suppressed spoiled GRE', '肝動態顯影 ^vibeliv^、其他腹部器官 ^vibeabd^、乳房 ^dixonbr^、肺結節 ^vibelung^、骨盆 ^x^', '一次閉氣掃完；動脈期時機最重要 ^vibeliv^。肺結節仍以 CT 較準 ^vibelung^', 'sequence', 'VIBE', 'LAVA', 'THRIVE', 'Quick 3D', 'TIGRE'],
 ['Free-breathing radial 3D T1 GRE', '無法閉氣者 ^fujinaga^、小兒腹部 ^shin^、頸部 ^vibeneck^與眼眶 ^vibeorb^顯影', '移動變成條紋而非鬼影 ^feng^', 'artifact', 'StarVIBE', '', '3D VANE XD', '', ''],
 ['High temporal resolution dynamic 3D', '肝動脈多期 ^multiart^、前列腺 ^prosdce^與乳房 ^ufbreast^的動態顯影', '共用外圍 k 空間以加快速度；共用時移動假影可能較多 ^multiart^', 'kspace', 'TWIST-VIBE', 'DISCO', '4D THRIVE', '', ''],
-['Dynamic 3D breast GRE', '乳癌偵測與範圍 ^mann^、乳房切除後追蹤 ^x^', '抑脂不均會誤判顯影 ^harvey^', 'fat', 'VIEWS', 'VIBRANT', 'BLISS', 'RADIANCE', 'TIGRE']]],
+['Dynamic 3D breast GRE', '乳癌偵測與範圍 ^mann^、乳房切除後追蹤 ^x^', 'Fat suppression 不均會誤判顯影 ^harvey^', 'fat', 'VIEWS', 'VIBRANT', 'BLISS', 'RADIANCE', 'TIGRE']]],
 ['Gradient echo: steady state & T2*', [
 ['Steady-state GRE (FISP / GRASS)', '早期的快速 GRE；現在較少單獨使用 ^x^', '液體偏亮 ^x^；和 TrueFISP 不同，只有部分梯度歸零 ^x^', 'sequence', 'FISP', 'GRASS', 'FFE', 'SSFP', 'Rephased SARGE'],
 ['Time-reversed SSFP (PSIF)', '重 T2 對比；腦脊髓液流動 ^x^', '對流動與移動很敏感 ^x^；GE 把它叫 SSFP，不要和 bSSFP 混淆 ^siemens^', 'sequence', 'PSIF', 'SSFP', 'T2-FFE', '', 'TRSG'],
