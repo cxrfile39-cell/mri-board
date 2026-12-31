@@ -12,7 +12,11 @@ $('#list').addEventListener('click', e => { const b = e.target.closest('[data-p]
 /* 正文與引用：編號依出現順序 */
 let RL = []; const num = k => { let i = RL.indexOf(k); if (i < 0) i = RL.push(k) - 1; return i + 1; };
 const cite = t => t.replace(/([^\s>^]{1,2})?\s?\^([a-z,]+)\^/g, (m, pre, ks) => `<span class="nb">${pre || ''}<sup>${ks.split(',').map(k => k == 'x' ? '<button type="button" class="ref ed" data-x="1" aria-label="編者整理，無文獻">編</button>' : `<button type="button" class="ref" data-r="${k}" aria-label="文獻 ${num(k)}">${num(k)}</button>`).join('')}</sup></span>`);
-const block = b => typeof b == 'string' ? `<p>${cite(b)}</p>` : b.l ? `<ul>${b.l.map(x => `<li>${cite(x)}</li>`).join('')}</ul>` : `<div class="tb"><table><thead><tr>${b.t.map(x => `<th>${cite(x)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map((x, i) => `<td data-l="${b.t[i].replace(/\s?\^.*?\^/g, '')}"><div>${cite(x)}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/* 表格：欄少或欄短的在手機維持真正的表格（fit）；太寬的改成逐列卡片（cards），每格都附欄名 */
+const table = ({ t, r }) => { const bare = x => (x || '').replace(/<[^>]+>|\s?\^[a-z,]+\^/g, ''), len = t.map((h, i) => Math.max(bare(h).length, ...r.map(x => bare(x[i]).length))), fit = t.length < 4 || len.reduce((s, n) => s + n) <= 32 || t.length == 4 && len.filter(n => n > 6).length < 3;
+  const rows = r.map(x => { const m = bare(x[0]).length < 5 && x[0].match(/\s?\^[a-z,]+\^/g); return m ? [bare(x[0]), ...x.slice(1, -1), x.at(-1) + ' ' + m.join('')] : x; });
+  return `<div class="tb ${fit ? 'fit' : 'cards'}"><table><thead><tr>${t.map((x, i) => `<th${len[i] < 5 ? ' class="sh"' : ''}>${cite(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x => `<tr>${x.map((c, i) => `<td data-l="${bare(t[i])}"${len[i] < 5 ? ' class="sh"' : ''}><div>${cite(c)}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+const block = b => typeof b == 'string' ? `<p>${cite(b)}</p>` : b.l ? `<ul>${b.l.map(x => `<li>${cite(x)}</li>`).join('')}</ul>` : table(b);
 const refItem = k => { const r = REFS[k]; return `${r[0]}. <a href="${r[5]}">${r[1]}</a>. ${r[2]}${r[3] ? ' ' + r[3] : ''}${r[4] ? ';' + r[4] : ''}. <span class="mu">（讀到${r[6]}）</span>`; };
 const srefs = () => `<div class="sr"><h3>本段文獻</h3><ol class="rl">${RL.map(k => `<li>${refItem(k)}</li>`).join('')}</ol></div>`;
 /* 選項順序依題目固定打散，重新整理不會改變 */
@@ -40,8 +44,11 @@ function chapter(c) {
   <section class="card"><h2>案例</h2><div class="q" style="margin-top:8px"></div></section>
   <section class="card" id="refs"><h2>參考文獻</h2><p class="mu" style="margin-top:4px">標「編」的句子是編者整理的通則或計算，全部或部分沒有文獻依據。「讀到摘要」表示只依摘要整理，細節請看原文。</p><ol class="rl"></ol></section>
   <div class="end">${p ? `<a class="ghost" href="#${p.id}">上一章：${p.t}</a>` : '<span></span>'}${n ? `<a class="pri" href="#${n.id}">下一章：${n.t}</a>` : '<a class="pri" href="#quiz">開始測驗</a>'}</div>`;
-  LAB[c.id]($('.stage'), $('.ctrl'), D.lab[c.id] ??= {}); if (link) { applyLink(link); link = null; } $('.rl').innerHTML = RL.map(k => `<li>${refItem(k)}</li>`).join(''); terms(); decorate(); ask($('.q'), qi, null, a => { if (a == QZ[qi][2][0]) { D.seen[c.id] = 2; nav(c.id); } save(); });
+  LAB[c.id]($('.stage'), $('.ctrl'), D.lab[c.id] ??= {}); if (link) { applyLink(link); link = null; } $('.rl').innerHTML = RL.map(k => `<li>${refItem(k)}</li>`).join(''); terms(); decorate(); fitTables(); ask($('.q'), qi, null, a => { if (a == QZ[qi][2][0]) { D.seen[c.id] = 2; nav(c.id); } save(); });
 }
+/* 手機上放不下的表格改成逐列卡片；轉橫向時重新判斷 */
+const fitTables = () => main.querySelectorAll('.tb.fit,.tb.was').forEach(t => { t.className = 'tb fit'; if (t.firstChild.offsetWidth > t.clientWidth + 1) t.className = 'tb cards was'; });
+let fw = innerWidth; addEventListener('resize', () => { if (innerWidth != fw) { fw = innerWidth; fitTables(); } }); document.fonts?.ready.then(fitTables);
 function decorate() { const sq = new Set(); main.querySelectorAll('.less section').forEach(c => english(c, new Set(), sq)); main.querySelectorAll('.head p, .trio .card:not(:has(.fx)), .pearl').forEach(c => english(c)); main.querySelectorAll('.ctrl .lb, .ctrl .seg button, .ctrl .tog span').forEach(e => english(e)); const s = $('.stage .say'); if (s) { const ob = new MutationObserver(() => { ob.disconnect(); english(s); ob.observe(s, { childList: true }); }); english(s); ob.observe(s, { childList: true }); } }
 function quiz() {
   const A = D.quiz, paint = () => { const n = Object.keys(A).length, ok = Object.entries(A).filter(([i, a]) => a == QZ[i][2][0]).length; $('.sc').innerHTML = `已答 ${n}／${QZ.length}，答對 ${ok} 題`; if (n == QZ.length) { D.best = Math.max(D.best, ok); const w = CH.filter(c => QZ.some((q, i) => q[0] == c.id && A[i] != q[2][0])); $('.res').innerHTML = w.length ? `<section class="card"><h2>建議複習</h2><div class="row">${w.map(c => `<a class="ghost" href="#${c.id}">${c.t}</a>`).join('')}</div></section>` : '<section class="card"><p class="good">全部答對！</p></section>'; } else $('.res').innerHTML = ''; save(); };

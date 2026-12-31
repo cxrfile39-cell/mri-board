@@ -63,7 +63,8 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .rl{margin:10px 0 0;padding-left:1.7em;display:grid;gap:8px;font-size:15px}.rl a,#pop a{overflow-wrap:anywhere}
 .tb table{font-size:15px}.tb th,.tb td{text-align:left;white-space:normal;padding:8px 10px 8px 0;vertical-align:top;line-height:1.5}.tb td:first-child{font-weight:600}
 @media(min-width:760px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:619px){.tb thead{display:none}.tb tbody,.tb tr{display:grid}.tb tr{padding:10px 0;border-top:1px solid var(--ln);gap:3px}.tb td{border:0;padding:0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px}.tb td::before{content:attr(data-l);color:var(--mu);font-weight:400;font-size:14px}.tb td:first-child{display:block;font-size:16px;color:var(--pri)}.tb td:first-child::before{content:none}}
+@media(max-width:619px){.tb.cards thead{display:none}.tb.cards tbody,.tb.cards tr{display:grid}.tb.cards tr{padding:10px 0;border-top:1px solid var(--ln);gap:4px}.tb.cards td{border:0;padding:0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}.tb.cards td::before{content:attr(data-l);color:var(--mu);font-weight:400;font-size:14px;line-height:1.6}.tb.cards td:first-child{font-size:16px;color:var(--pri)}
+.tb.fit table{font-size:14.5px}.tb.fit th,.tb.fit td{padding:9px 10px 9px 0;min-width:4.4em}.tb.fit tr>:last-child{padding-right:0}.tb.fit .sh{min-width:2.4em;white-space:nowrap}.tb.fit .sh .en{display:block;white-space:normal}.tb.fit td:first-child{color:var(--pri)}.tb.fit .en{font-size:12.5px}}
 @media(max-width:999px){.home .map{display:none}}
 .nb{white-space:nowrap}
 @media(min-width:1000px){.less .toc{position:static}}
@@ -98,3 +99,4 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .sst{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;scroll-margin-top:8px}.sst[hidden],.dirs[hidden]{display:none}.sst p{margin:0;font-weight:700;color:var(--sp)}.sst button{flex:none}.send{text-align:center;color:var(--mu);font-size:15px;margin:4px 0}
 .vr .more{justify-self:start;font-size:15px;padding:4px 0}
 @media(max-width:380px){.brand b{font-size:16px;white-space:normal;word-break:keep-all}.brand span{min-width:0}.brand{min-width:0}}
+@media(max-width:619px){.tb.fit .sh sup{display:block}.tb.fit th,.tb.fit td{min-width:3.3em;padding-right:8px}.tb.fit .sh{min-width:2.2em}.tb.cards td>div{min-width:0;overflow-wrap:anywhere}}
