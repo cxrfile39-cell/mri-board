@@ -96,3 +96,4 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .gl dl>div{padding:16px 0;scroll-margin-top:12px}.gl dl>div,.gl dl>div.hit{gap:6px 16px}
 .gj{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.gj button{font:inherit;font-size:15px;min-height:40px;padding:4px 12px;border:1px solid var(--ln2);border-radius:8px;background:none;color:var(--sp);cursor:pointer}
 .sst{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;scroll-margin-top:8px}.sst[hidden],.dirs[hidden]{display:none}.sst p{margin:0;font-weight:700;color:var(--sp)}.sst button{flex:none}.send{text-align:center;color:var(--mu);font-size:15px;margin:4px 0}
+.vr .more{justify-self:start;font-size:15px;padding:4px 0}
