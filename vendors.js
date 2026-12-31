@@ -14,7 +14,7 @@ const VEN = [
 ['Short-tau inversion recovery (STIR)', '骨髓水腫、臂神經叢、大視野 ^grande^、脊椎轉移 ^vertstir^、金屬旁 ^hargreaves^', '抑脂均勻；不能用於顯影後 ^grande^', 'contrast', 'STIR／TIRM', 'STIR', 'STIR', 'FastSTIR', 'STIR'],
 ['Fluid-attenuated inversion recovery (FLAIR)', '多發性硬化的腦室旁與皮質病灶 ^wattjes^、蛛網膜下腔異常 ^stuckey^、癲癇 ^epimri^', '腦脊髓液黑 ^kaufmann^；腦溝變亮不一定是出血 ^stuckey^', 'contrast', 'FLAIR／TIRM Dark Fluid', 'FLAIR', 'FLAIR', 'FastFLAIR', 'FLAIR'],
 ['Double inversion recovery (DIR)', '皮質與近皮質的脫髓鞘病灶 ^favaretto^、局部皮質發育不良 ^fcddir^', '同時抑制腦脊髓液與白質；訊號低。單用仍會漏掉多數皮質病灶，搭配 PSIR 較好 ^favaretto^', 'contrast', 'DIR SPACE', 'CUBE DIR', 'Dual IR-TSE', '', ''],
-['True (real) inversion recovery', '海馬迴硬化 ^mtsir^、嬰兒髓鞘化 ^psirinf^、灰白質界線 ^x^', '保留訊號正負號 ^kellman^，T1 對比強', 'contrast', 'True IR', '', 'Real IR', 'Real IR', 'Real IR']]],
+['True (real) inversion recovery', '海馬迴硬化 ^mtsir^、嬰兒髓鞘化 ^psirinf^、灰白質界線 ^x^', '保留訊號正負號 ^kellman^，T1 對比強 ^x^', 'contrast', 'True IR', '', 'Real IR', 'Real IR', 'Real IR']]],
 ['Gradient echo: T1 & anatomy', [
 ['2D spoiled GRE', '腹部同／反相位 ^merkle,adam^、快速 T1 與動態顯影 ^rapidgre^', 'T1 加權，液體黑 ^ridgway^', 'sequence', 'FLASH', 'SPGR', 'T1-FFE', 'T1-FFE', 'RF Spoiled SARGE'],
 ['Magnetization-prepared 3D T1 GRE', '腦部薄片解剖與萎縮測量 ^adni^、癲癇 ^epimri,fcddir^、顯影後腦轉移 ^kaufmann^', '灰白質對比好；血管也亮，小轉移要和血管區分 ^kaufmann^', 'contrast', 'MPRAGE', 'BRAVO', '3D TFE', 'FastFE 3D', 'MPRAGE'],
@@ -32,13 +32,13 @@ const VEN = [
 ['EPI diffusion-weighted imaging (DWI)', '急性中風 ^thomalla^、膿瘍 ^xu^、淋巴瘤 ^wblymph^、各部位腫瘤 ^baliyan^', '一定配 ADC 圖 ^baliyan^；顱底與腸氣旁變形 ^lebihan^', 'diffusion', 'DWI', 'DWI', 'DWI', 'DWI', 'DWI'],
 ['Segmented / low-distortion DWI', '乳房 ^song^、顱底 ^skullrs^、膽脂瘤 ^choldwi^、前列腺 ^prosrs^', '變形少，時間較長 ^prosrs^', 'diffusion', 'RESOLVE', 'MUSE／PROPELLER DWI', 'Segmented EPI DWI', 'FASE DWI', 'RADAR DWI'],
 ['Reduced-FOV DWI', '前列腺 ^hu^、脊髓 ^cordfov^、胰臟 ^pancfov^、子宮內膜癌 ^endofov^', '只激發目標區，解析度高 ^cordfov^', 'diffusion', 'ZOOMit', 'FOCUS', 'Zoom Diffusion', '', ''],
-['Whole-body DWI', '淋巴瘤 ^toledano^、骨髓瘤 ^wbmyel^、骨轉移 ^wbbone^的分期與追蹤', '反白顯示像 PET；正常淋巴結、脾也亮 ^chavhanp^', 'diffusion', 'REVEAL', 'eDWI', 'DWIBS', 'Body Vision', '']]],
+['Whole-body DWI', '淋巴瘤 ^toledano^、骨髓瘤 ^wbmyel^、骨轉移 ^wbbone^的分期與追蹤', '反白顯示像 PET ^x^；正常淋巴結、脾也亮 ^chavhanp^', 'diffusion', 'REVEAL', 'eDWI', 'DWIBS', 'Body Vision', '']]],
 ['Angiography & perfusion', [
 ['Time of flight (TOF)', '顱內動脈瘤 ^aneumra^與狹窄 ^miyazaki^、頸動脈 ^carotof^', '依賴流入 ^miyazaki^，慢流會消失；頸動脈狹窄容易高估 ^carotof^；亮血栓像血流 ^bonneville^', 'flow', 'TOF', 'TOF／Inhance Inflow', 'TOF', 'TOF', 'TOF'],
 ['Phase contrast (PC)', '靜脈竇 ^pcmrv^、流速與流量 ^nayak^、腦脊髓液流動 ^csfpc^', 'VENC 用不反折的最低值 ^kramer^', 'flow', 'PC', 'PC／Inhance Velocity', 'PC', 'PS（Phase Shift）', 'PC'],
-['Time-resolved contrast-enhanced MRA', '頭頸動靜脈畸形 ^razek^、硬腦膜廔管 ^davftr^、顱內病灶的血流時序 ^zou^、下肢動脈 ^legtr^、透析通路 ^dialtr^', '不必抓時機；犧牲部分空間解析度 ^x^', 'flow', 'TWIST', 'TRICKS', '4D-TRAK', 'DRKS', 'TRAQ'],
+['Time-resolved contrast-enhanced MRA', '頭頸動靜脈畸形 ^razek^、硬腦膜廔管 ^davftr^、顱內病灶的血流時序 ^zou^、下肢動脈 ^legtr^、透析通路 ^dialtr^', '不必抓時機 ^x^；犧牲部分空間解析度 ^x^', 'flow', 'TWIST', 'TRICKS', '4D-TRAK', 'DRKS', 'TRAQ'],
 ['Non-contrast MRA, TSE-based', '下肢動脈 ^legfse^；不適合打顯影劑者 ^miyazaki^', '靠收縮與舒張期相減 ^miyazaki^；一項 3T 研究中，下肢診斷表現不如 QISS ^legfse^', 'flow', 'NATIVE-SPACE', 'Inhance DeltaFlow', 'TRANCE', 'FBI', ''],
-['Non-contrast MRA, bSSFP-based', '腎動脈、肝動脈與門靜脈 ^miyazaki^', '呼吸觸發；依賴流入', 'flow', 'NATIVE-TrueFISP', 'Inhance Inflow IR', 'B-TRANCE', 'Time-SLIP', 'VASC'],
+['Non-contrast MRA, bSSFP-based', '腎動脈、肝動脈與門靜脈 ^miyazaki^', '呼吸觸發；依賴流入 ^x^', 'flow', 'NATIVE-TrueFISP', 'Inhance Inflow IR', 'B-TRANCE', 'Time-SLIP', 'VASC'],
 ['Arterial spin labeling (ASL)', '中風與側枝循環、動靜脈分流 ^alsop^、癲癇 ^aslepi^、失智 ^asldem^', '血管亮點代表到得晚 ^alsop,amuk^', 'perfusion', 'ASL', 'ASL', 'ASL', 'ASL', 'ASL']]],
 ['Fat suppression & quantification', [
 ['Chemical fat saturation', '顯影後 T1、膝踝 PD ^grande^', '怕磁場不均 ^grande^', 'fat', 'FatSat', 'ChemSat／FatSat', 'SPIR', 'MSOFT', 'H-Sinc'],
