@@ -1824,7 +1824,7 @@ const REFS = {
 "教學網站",
 "",
 "",
-"https://mriquestions.com/choosing-pefe-direction.html",
+"https://mriquestions.com/pefe-direction-choice.html",
 "網頁"
 ],
 "sar": [
