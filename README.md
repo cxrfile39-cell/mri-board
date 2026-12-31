@@ -4,6 +4,7 @@
 
 - `physics.js`：物理與影像計算（假體、訊號公式、FFT、Bloch、假影、序列軌跡），可用 node 單獨測試
 - `cites.js`：補充引用（x＝編者整理，頁面顯示「編」）
+- `gloss.js`：名詞表內文（定義、白話、用在哪裡）與入門基本詞
 - `terms.js`：名詞英文（新增名詞時，GL 與 GEN 都要加）
 - `labs2.js`、`physics2.js`：進階檢查與平行造影
 - `vendors.js`：各廠牌序列名稱對照
