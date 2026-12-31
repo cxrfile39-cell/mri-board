@@ -5,7 +5,7 @@ const VEN = [
 ['自旋回波家族', [
 ['自旋回波 SE', '骨髓與腦部 T1、顯影後 T1', '對比單純、磁化率影響小；慢，現多由 TSE 取代', 'echo', 'SE', 'SE', 'SE', 'SE', 'SE'],
 ['快速自旋回波 TSE／FSE', '全身 T2、PD：水腫、腫瘤、韌帶、半月板、椎間盤', '脂肪偏亮，找骨髓水腫要加抑脂', 'sequence', 'TSE', 'FSE', 'TSE', 'FSE（FastSE）', 'FSE（FastSE）'],
-['單次激發 TSE', 'MRCP、胎兒、腸道、無法閉氣或躁動的病人', '單張不到一秒；邊緣較糊、小病灶對比差', 'sequence', 'HASTE', 'SSFSE（Single-Shot FSE）', 'SSh-TSE', 'FASE', 'Single-Shot FSE'],
+['單次激發 TSE', 'MRCP、胎兒、腸道、無法閉氣或躁動的病人', '單張不到一秒；邊緣較糊、小病灶對比差', 'sequence', 'HASTE', 'SSFSE', 'SSh-TSE', 'FASE', 'Single-Shot FSE'],
 ['3D TSE（可變翻轉角）', '內耳與顱神經、3D FLAIR、血管壁、3D MRCP、關節', '薄片可任意重組；血管呈黑色，可看管壁', 'sequence', 'SPACE', 'CUBE', 'VISTA', 'FASE3D／mVox', 'isoFSE'],
 ['TSE 加 90° 回復脈衝', '脊椎、內耳、關節液：在較短 TR 讓液體更亮', '腦脊髓液亮而時間短', 'sequence', 'RESTORE', 'FRFSE', 'DRIVE', 'T2 Plus FSE', 'Driven Equilibrium'],
 ['TGSE／GRASE', '不易變形的 DWI（膽脂瘤）、3D MRCP、ASL 讀取', '介於 TSE 與 EPI 之間', 'sequence', 'TGSE', '', 'GRASE', 'Hybrid EPI', '']]],
