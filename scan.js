@@ -4,21 +4,21 @@ window.scanPage = (() => {
 const SD = {
 'Parallel imaging, image domain':'加速技術，不是獨立序列：少收一些線，再用各線圈的靈敏度把折疊的影像解開。 ^huang^',
 'Parallel imaging, k-space domain':'加速技術，不是獨立序列：少收一些線，再由鄰近的線推算補回 k 空間。 ^deshmane^',
-'Simultaneous multislice (SMS)':'加速技術，不是獨立序列：一次激發好幾片，再用線圈靈敏度分開。 ^barth^',
+'Simultaneous multislice (SMS)':'加速技術，不是獨立序列：一次 excite 好幾片，再用線圈靈敏度分開。 ^barth^',
 'Compressed sensing':'加速技術，不是獨立序列：隨機少收資料，再用反覆運算還原。 ^feng^',
-'Multi-echo spin echo':'一次激發後加好幾個 180°，每個回波各成一張不同 TE 的影像。 ^x^',
-'Inversion recovery (IR)':'先把磁化量整個倒過來（inversion），等一段 TI 再激發。等多久，決定哪一種組織剛好走到零點而沒有訊號。 ^x^',
+'Multi-echo spin echo':'一次 excitation 後加好幾個 180°，每個 echo 各成一張不同 TE 的影像。 ^x^',
+'Inversion recovery (IR)':'先把磁化量整個倒過來（inversion），等一段 TI 再 excite。等多久，決定哪一種組織剛好走到零點而沒有訊號。 ^x^',
 'Ultrafast GRE':'TR 與 TE 都壓到很短的 spoiled GRE，很快收完一張。 ^x^',
-'Steady-state GRE (FISP / GRASS)':'不打散剩下的橫向磁化，留到下一次激發繼續用。 ^x^',
-'Time-reversed SSFP (PSIF)':'只收下一次激發前重新聚起來的回波，對比偏 T2。 ^x^',
-'Spin-echo EPI':'90° 與 180° 之後，用 EPI 一次激發收完整張。 ^x^',
-'Gradient-echo EPI':'一次激發後，讀取梯度來回切換，很快收完整張 T2* 影像。 ^paschal^ 速度快，能一直重複收，看訊號隨時間變化。 ^x^',
-'Spin echo (SE)':'90° 激發後加一個 180° refocusing pulse，每次只收一條線。慢，但對磁場不均最不敏感。 ^ridgway,chavhan^',
-'Turbo / fast spin echo (TSE / FSE)':'一次激發後用多個 180° pulse 連續收好幾條線，比傳統 spin echo 快很多，是 T2 影像的主力。 ^ridgway^',
-'Single-shot TSE':'一次激發就收完整張影像，不怕病人動，代價是邊緣較糊。 ^chavhanm,hastechild^',
-'Volumetric (3D) TSE':'整塊立體收集的 TSE，回聚角會變動，可重組成任意平面。 ^spinefse,poser^',
+'Steady-state GRE (FISP / GRASS)':'不打散剩下的橫向磁化，留到下一次 excitation 繼續用。 ^x^',
+'Time-reversed SSFP (PSIF)':'只收下一次 excitation 前重新聚起來的 echo，對比偏 T2。 ^x^',
+'Spin-echo EPI':'90° 與 180° 之後，用 EPI 一次 excitation 收完整張。 ^x^',
+'Gradient-echo EPI':'一次 excitation 後，readout gradient 來回切換，很快收完整張 T2* 影像。 ^paschal^ 速度快，能一直重複收，看訊號隨時間變化。 ^x^',
+'Spin echo (SE)':'90° excitation 後加一個 180° refocusing pulse，每次只收一條線。慢，但對磁場不均最不敏感。 ^ridgway,chavhan^',
+'Turbo / fast spin echo (TSE / FSE)':'一次 excitation 後用多個 180° pulse 連續收好幾條線，比傳統 spin echo 快很多，是 T2 影像的主力。 ^ridgway^',
+'Single-shot TSE':'一次 excitation 就收完整張影像，不怕病人動，代價是邊緣較糊。 ^chavhanm,hastechild^',
+'Volumetric (3D) TSE':'整塊立體收集的 TSE，refocusing angle 會變動，可重組成任意平面。 ^spinefse,poser^',
 'Driven-equilibrium TSE':'TSE 收完後再用 pulse 把磁化量推回縱向，TR 不必很長，液體仍然很亮。 ^drivet^',
-'Turbo gradient spin echo (TGSE / GRASE)':'在 TSE 的回波之間再插入梯度回波，收得更快。 ^x^ 用在 DWI 時變形比 EPI 少。 ^tgse^',
+'Turbo gradient spin echo (TGSE / GRASE)':'在 TSE 的 echo 之間再插入 gradient echo，收得更快。 ^x^ 用在 DWI 時變形比 EPI 少。 ^tgse^',
 'Short-tau inversion recovery (STIR)':'先做 inversion，再等脂肪走到零點時收訊號，所以脂肪黑、水腫很亮。 ^grande^',
 'Fluid-attenuated inversion recovery (FLAIR)':'先做 inversion，再等腦脊髓液走到零點時收訊號；看起來像 T2，但腦脊髓液是黑的。 ^kaufmann^',
 'Double inversion recovery (DIR)':'用兩次 inversion 同時壓掉腦脊髓液與白質，皮質病灶因此突出。 ^favaretto^',
@@ -31,12 +31,12 @@ const SD = {
 'Dynamic 3D breast GRE':'兩側乳房同時收的 fat-suppressed 3D T1，注射前後重複收，看病灶顯影快慢。 ^mann^',
 'Balanced steady-state free precession (bSSFP)':'TR 很短，並把剩餘磁化留下來重複用，液體和血液都很亮。 ^ridgway^',
 'Dual-excitation bSSFP':'收兩組 bSSFP 再合併，去掉黑色條帶；重 T2、薄片，神經在亮的腦脊髓液中是黑線。 ^sheth^',
-'Double-echo steady state (DESS)':'一次激發收兩種回波再合併，關節液亮，可同時看軟骨。 ^eckstein,x^',
-'Multi-echo combined T2* GRE':'收好幾個梯度回波再加總，讓脊髓灰白質分得更清楚。 ^whitem,asiri^',
+'Double-echo steady state (DESS)':'一次 excitation 收兩種 echo 再合併，關節液亮，可同時看軟骨。 ^eckstein,x^',
+'Multi-echo combined T2* GRE':'收好幾個 gradient echo 再加總，讓脊髓灰白質分得更清楚。 ^whitem,asiri^',
 'Susceptibility-weighted imaging (SWI)':'同時利用強度與相位的 3D GRE，出血、鐵、鈣化與靜脈都變黑。 ^haacke^',
-'EPI diffusion-weighted imaging (DWI)':'用擴散梯度讓自由移動的水失去訊號；擴散受限的地方仍然亮。 ^baliyan^',
+'EPI diffusion-weighted imaging (DWI)':'用 diffusion gradient 讓自由移動的水失去訊號；擴散受限的地方仍然亮。 ^baliyan^',
 'Segmented / low-distortion DWI':'把 EPI 分成幾段收，或改用非 EPI 方式，顱底與腸氣旁變形較少。 ^skullrs,prosrs^',
-'Reduced-FOV DWI':'只激發要看的小範圍再做 DWI，解析度較高、變形較少。 ^cordfov,pancfov^',
+'Reduced-FOV DWI':'只 excite 要看的小範圍再做 DWI，解析度較高、變形較少。 ^cordfov,pancfov^',
 'Whole-body DWI':'抑制背景的大範圍 DWI，常反白顯示，用來找全身病灶。 ^toledano,chavhanp^',
 'Time of flight (TOF)':'不打顯影劑的血管攝影：背景組織被飽和，新流入的血液很亮。 ^miyazaki,ridgway^',
 'Phase contrast (PC)':'利用流動造成的相位差來顯示血管，也能測流速與方向。 ^nayak^',
@@ -46,7 +46,7 @@ const SD = {
 'Arterial spin labeling (ASL)':'在頸部標記動脈血的水當示蹤劑，不打藥就得到腦血流量。 ^alsop^',
 'Chemical fat saturation':'先用只對準脂肪頻率的 pulse 把脂肪打掉。怕磁場不均。 ^grande^',
 'Adiabatic inversion fat suppression':'用 adiabatic pulse 只對脂肪做 inversion，較不怕 B₁ 不均。 ^grande^',
-'Water excitation':'只激發水，不激發脂肪。 ^grande^',
+'Water excitation':'只 excite 水，不 excite 脂肪。 ^grande^',
 'Dixon TSE':'在不同 TE 收 TSE，算出水、脂肪、同相位、反相位四組影像。 ^ma,grande^',
 'Dixon 3D GRE':'在不同 TE 收 3D T1，一次得到水、脂肪、同相位、反相位影像。 ^ma,merkle^',
 'Liver fat and iron quantification':'收多個 TE，算出脂肪百分比與 R2*（反映鐵）。 ^yokoo,chavhan^',
@@ -54,11 +54,11 @@ const SD = {
 'Rotating-blade k-space':'k 空間以葉片狀旋轉收集，中央重複取樣，可校正病人移動。 ^pipe^',
 'Metal artifact reduction, in-plane':'以高頻寬加 VAT（View angle tilting）修正平面內的金屬變形。 ^hargreaves^',
 'Metal artifact reduction, through-plane':'連同切片方向的金屬變形一起修正，時間較長。 ^hargreaves^',
-'Ultrashort / zero TE silent 3D':'激發後幾乎立刻收訊號，骨頭與肺等短 T2 組織也看得到，噪音較低。 ^ztelung,ztebone^'
+'Ultrashort / zero TE silent 3D':'Excitation 後幾乎立刻收訊號，骨頭與肺等短 T2 組織也看得到，噪音較低。 ^ztelung,ztebone^'
 };
 /* 不在廠牌對照表的類型：[名稱, 介紹, 常用來看, 注意, 章節] */
 const SX = {
-gre:['Gradient echo（GRE）','用小角度激發，再用梯度反向做出回波，沒有 180° 回聚。比 spin echo 快，但較怕磁場不均，容易顯出出血。 ^ridgway,chavhan^','名稱沒有寫是哪一種 GRE，用途要看加權與 TE ^x^','金屬、空氣旁會變黑 ^x^','echo'],
+gre:['Gradient echo（GRE）','用小角度 excitation，再用 gradient 反向做出 echo，沒有 180° refocusing。比 spin echo 快，但較怕磁場不均，容易顯出出血。 ^ridgway,chavhan^','名稱沒有寫是哪一種 GRE，用途要看加權與 TE ^x^','金屬、空氣旁會變黑 ^x^','echo'],
 cal:['校正掃描（Calibration / reference scan）','先量各線圈的靈敏度或磁場，給後面的平行造影與勻場使用。 ^x^','平行造影重建 ^x^','不用判讀；校正後病人移動，後面的影像會有假影，要重做。 ^huang,yanasak^','parallel'],
 bol2:['顯影劑時機（Bolus timing）','快速重複收同一個位置，看顯影劑何時到達，再啟動正式掃描。 ^x^','抓動脈期 ^x^','不是診斷用影像 ^x^','flow'],
 fa:['FA 圖（Fractional anisotropy map）','由擴散張量影像算出來的圖。愈亮，代表水愈偏向單一方向移動。彩色圖再加上走向。 ^hagmann,x^','白質纖維走向 ^hagmann^','不是另外掃的序列 ^x^','diffusion'],
@@ -82,7 +82,7 @@ dce:['DCE 灌流（Dynamic contrast-enhanced）','重複收 T1 影像，看顯�
 mrs:['磁振頻譜（MR spectroscopy）','不是影像，而是量出組織裡代謝物的波峰，例如 NAA、Cho、Cr、乳酸。 ^horska^','腦腫瘤、膿瘍與代謝疾病 ^oz,horska^','框要避開頭皮脂肪、骨頭與鼻竇，先確認基線與線寬再判讀。 ^cecil^','mrs'],
 map:['定量圖（T1／T2／T2* mapping）','每個像素直接給出 T1、T2 或 T2* 的毫秒值，不只是亮暗。 ^messroghli^','心肌纖維化、水腫與鐵沉積 ^messroghli^','數值隨機型與序列改變，要用自己院內的參考值。 ^messroghli^','cardiac'],
 lge:['心肌延遲顯影（Late gadolinium enhancement，LGE）','打顯影劑至少 10 分鐘後，把正常心肌調成黑色再收；疤痕會亮。 ^kellman,kramer^','心肌梗塞、心肌炎與心肌病 ^mahrholdt,satoh^','TI 選錯，正常心肌不會全黑。 ^kellman^','cardiac'],
-star:['T2* 加權 gradient echo','沒有 180° 回聚的 GRE，出血、鐵與鈣化會變黑，而且看起來比實際大。 ^chavhan,greenberg^','微出血與陳舊出血 ^greenberg^','敏感度不如 SWI ^x^；空氣與骨頭旁有黑洞。 ^chavhan^','echo'],
+star:['T2* 加權 gradient echo','沒有 180° refocusing 的 GRE，出血、鐵與鈣化會變黑，而且看起來比實際大。 ^chavhan,greenberg^','微出血與陳舊出血 ^greenberg^','敏感度不如 SWI ^x^；空氣與骨頭旁有黑洞。 ^chavhan^','echo'],
 mrcp:['磁振膽胰管攝影（MRCP）','極長 TE 的重 T2 影像，只剩靜止的液體是亮的。 ^chavhanm^','膽管與胰管的結石、狹窄 ^x^','腸液會重疊；小結石要看薄片，不要只看投影。 ^x^','sequence'],
 cema:['顯影血管攝影（Contrast-enhanced MRA，CE-MRA）','打顯影劑後，趁動脈最亮時收 3D T1。 ^biglands^','頸動脈、主動脈與周邊血管 ^x^','太早或太晚收，血管會有亮邊或靜脈干擾。 ^biglands^','flow'],
 fm:['磁場圖（Field map）','量測磁場哪裡不均，用來校正 EPI 變形，不是診斷用影像。 ^x^','校正功能性影像與擴散影像的變形 ^x^','不用判讀，但缺了它後處理可能做不了。 ^x^','gradient'],
@@ -97,8 +97,8 @@ PD:['質子密度加權','灰質略亮於白質，液體中等亮。加上 fat s
 };
 /* 修飾詞：fat suppression 與加速，附在主序列後面 */
 const SM = [
-[/\b(?:spair|aspir)\b/,'Adiabatic inversion fat suppression','SPAIR fat suppression'],[/\bspir\b/,'Chemical fat saturation','SPIR fat suppression'],[/\b(?:proset|water ?exc\w*|we|pasta)\b/,'Water excitation','只激發水'],[/\b(?:fs|fatsat|fat ?sat|chem ?sat|h ?sinc|msoft|fatsup)\b/,'Chemical fat saturation','Fat suppression'],
-[/\b(?:sms|mb\d?|multiband|hyperband)\b/,'','多切片同時激發（SMS）'],[/\b(?:cs|hypersense|compressed)\b/,'','壓縮感知'],[/\b(?:grappa|asset|arc|sense|ipat|pat\d?|p[234]|caipi\w*|speeder)\b/,'','平行造影'],[/\b(?:trig|triggered|rt|nav|navi|pace|resp)\b/,'','呼吸觸發或導航'],[/\b(?:bh|breath ?hold)\b/,'','閉氣'],[/\b(?:db|black ?blood|dark ?blood)\b/,'','黑血']
+[/\b(?:spair|aspir)\b/,'Adiabatic inversion fat suppression','SPAIR fat suppression'],[/\bspir\b/,'Chemical fat saturation','SPIR fat suppression'],[/\b(?:proset|water ?exc\w*|we|pasta)\b/,'Water excitation','只 excite 水'],[/\b(?:fs|fatsat|fat ?sat|chem ?sat|h ?sinc|msoft|fatsup)\b/,'Chemical fat saturation','Fat suppression'],
+[/\b(?:sms|mb\d?|multiband|hyperband)\b/,'','Simultaneous multislice（SMS）'],[/\b(?:cs|hypersense|compressed)\b/,'','壓縮感知'],[/\b(?:grappa|asset|arc|sense|ipat|pat\d?|p[234]|caipi\w*|speeder)\b/,'','平行造影'],[/\b(?:trig|triggered|rt|nav|navi|pace|resp)\b/,'','呼吸觸發或導航'],[/\b(?:bh|breath ?hold)\b/,'','閉氣'],[/\b(?:db|black ?blood|dark ?blood)\b/,'','黑血']
 ];
 /* 主序列規則：由上往下，第一個符合的為準 */
 const SR = [

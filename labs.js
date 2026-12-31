@@ -85,7 +85,7 @@ LAB.larmor = (S, C, st) => {
   const go = () => loop(dt => { ph += dt / 1000 * NUC[st.nuc].g / GAMMA * st.b0 * 1.1; c.paint(); }); st.pre = st.b0; sync(); info(); if (st.run) go();
 };
 
-/* ================= 2 RF 激發 ================= */
+/* ================= 2 RF excitation ================= */
 LAB.rf = (S, C, st) => {
   st.b1 ??= 5.9; st.dur ??= 1; st.df ??= 0; st.lab ??= false; st.t ??= 1;
   const view = { a: -.6, e: .32 }, P = ball(view), F = document.createElement('div');
@@ -109,15 +109,15 @@ LAB.relax = (S, C, st) => {
   const b0 = () => +st.b0, c = cv(S, w => w < 600 ? 1.25 : .5, (g, W, H) => {
     const nar = W < 600, w = nar ? W : W / 2, h = nar ? H / 2 : H, on = st.on;
     const q = i => PH.relax(i, b0());
-    plot(g, 0, 0, w, h, { x: [0, 4000], y: [0, 1], xl: '激發後時間（ms）', yl: 'T1 恢復：Mz / M₀', s: on.map(i => ({ c: TIS[i].c, p: line(0, 4000, 120, t => 1 - Math.exp(-t / q(i).T1)) })), v: [{ x: st.t1, n: f0(st.t1) + ' ms' }], dot: on.map(i => ({ x: st.t1, y: 1 - Math.exp(-st.t1 / q(i).T1), c: TIS[i].c })) });
-    plot(g, nar ? 0 : w, nar ? h : 0, w, h, { x: [0, 300], y: [0, 1], xl: '激發後時間（ms）', yl: 'T2 衰減：Mxy / M₀', s: on.map(i => ({ c: TIS[i].c, p: line(0, 300, 120, t => Math.exp(-t / q(i).T2)) })), v: [{ x: st.t2, n: f0(st.t2) + ' ms' }], dot: on.map(i => ({ x: st.t2, y: Math.exp(-st.t2 / q(i).T2), c: TIS[i].c })) });
+    plot(g, 0, 0, w, h, { x: [0, 4000], y: [0, 1], xl: 'Excitation 後時間（ms）', yl: 'T1 恢復：Mz / M₀', s: on.map(i => ({ c: TIS[i].c, p: line(0, 4000, 120, t => 1 - Math.exp(-t / q(i).T1)) })), v: [{ x: st.t1, n: f0(st.t1) + ' ms' }], dot: on.map(i => ({ x: st.t1, y: 1 - Math.exp(-st.t1 / q(i).T1), c: TIS[i].c })) });
+    plot(g, nar ? 0 : w, nar ? h : 0, w, h, { x: [0, 300], y: [0, 1], xl: 'Excitation 後時間（ms）', yl: 'T2 衰減：Mxy / M₀', s: on.map(i => ({ c: TIS[i].c, p: line(0, 300, 120, t => Math.exp(-t / q(i).T2)) })), v: [{ x: st.t2, n: f0(st.t2) + ' ms' }], dot: on.map(i => ({ x: st.t2, y: Math.exp(-st.t2 / q(i).T2), c: TIS[i].c })) });
   }, 'T1 恢復曲線與 T2 衰減曲線');
   const tb = sub(S, 'scroll'), info = () => tb.innerHTML = `<table><thead><tr><th>組織<th>T1<th>T2<th>Mz<th>Mxy</tr></thead><tbody>${st.on.map(i => { const r = PH.relax(i, b0()); return `<tr><td><i class="dot" style="background:${TIS[i].c}"></i>${TIS[i].n}<td>${r.T1}<td>${r.T2}<td>${f0((1 - Math.exp(-st.t1 / r.T1)) * 100)}%<td>${f0(Math.exp(-st.t2 / r.T2) * 100)}%</tr>`; }).join('')}</tbody></table>`;
   controls(C, st, [{ k: 't1', n: '看 T1 恢復的時間點', a: 0, b: 4000, s: 20, u: 'ms' }, { k: 't2', n: '看 T2 衰減的時間點', a: 0, b: 300, s: 2, u: 'ms' }, { k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[1.5, '1.5T'], [3, '3T']] }, { k: 'chips', type: 'html', h: `<span class="lb">顯示組織</span><div class="chips">${all.map(i => `<button type="button" data-i="${i}"><i style="background:${TIS[i].c}"></i>${TIS[i].n}</button>`).join('')}</div>` }], () => { info(); c.paint(); });
   const ch = $('.chips', C), sy = () => ch.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', st.on.includes(+b.dataset.i))); ch.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; st.on = st.on.includes(i) ? (st.on.length > 1 ? st.on.filter(x => x != i) : st.on) : [...st.on, i].sort((a, b) => a - b); sy(); info(); c.paint(); saveLab(); }); sy(); info();
 };
 
-/* ================= 4 自旋回波 ================= */
+/* ================= 4 spin echo ================= */
 LAB.echo = (S, C, st) => {
   st.T2 ??= 90; st.T2i ??= 20; st.TE ??= 60; st.on180 ??= true; st.ne ??= 1; st.t ??= 24;
   const n = 48, off = Array.from({ length: n }, (_, i) => Math.tan(Math.PI * ((i + .5) / n - .5))), tmax = 200;
@@ -132,9 +132,9 @@ LAB.echo = (S, C, st) => {
     const o = plot(g, nar ? 0 : W * .38, nar ? H * .5 : 0, nar ? W : W * .62, nar ? H * .5 : H, { x: [0, tmax], y: [0, 1], xl: '90° 之後的時間（ms）', yl: '訊號強度', s: [{ c: css('--mu'), d: 1, w: 1.6, p: line(0, tmax, 100, t => Math.exp(-t / st.T2)) }, { c: css('--ac'), p: line(0, tmax, 400, sig) }], v: mk.filter(m => m.x <= tmax), dot: [{ x: st.t, y: s, c: css('--ac') }] });
     txt(g, 'T2 包絡線', o.sx(tmax) - 4, o.sy(Math.exp(-tmax / st.T2)) - 12, css('--mu'), 'right');
     facts(F, [['目前時間', f0(st.t) + ' ms'], ['訊號', f0(s * 100) + '%'], ['T2*（1/T2* = 1/T2 + 1/T2′）', f0(1 / (1 / st.T2 + 1 / st.T2i), 1) + ' ms']]);
-  }, '自旋散相與回聚，以及訊號隨時間的變化'); F.className = 'facts'; S.append(F);
+  }, '自旋散相與 refocusing，以及訊號隨時間的變化'); F.className = 'facts'; S.append(F);
   const play = () => { st.t = 0; loop(dt => { st.t = Math.min(tmax, st.t + dt * .035); sync(); c.paint(); return st.t < tmax; }); };
-  const sync = controls(C, st, [{ k: 'play', type: 'btn', n: '▶ 從 90° 開始播放', go: play }, { k: 't', n: '時間', a: 0, b: tmax, s: 1, u: 'ms' }, { k: 'on180', type: 'tog', n: '加上 180° refocusing pulse' }, { k: 'TE', n: 'TE（回波間隔）', a: 20, b: 100, s: 2, u: 'ms', show: s => s.on180 }, { k: 'ne', n: '180° 的次數', a: 1, b: 5, s: 1, u: '次', show: s => s.on180 }, { k: 'T2', n: '組織 T2', a: 30, b: 400, s: 5, u: 'ms' }, { k: 'T2i', n: '磁場不均造成的 T2′', a: 5, b: 100, s: 1, u: 'ms' }], k => { if (k == 't') stopLab(); c.paint(); });
+  const sync = controls(C, st, [{ k: 'play', type: 'btn', n: '▶ 從 90° 開始播放', go: play }, { k: 't', n: '時間', a: 0, b: tmax, s: 1, u: 'ms' }, { k: 'on180', type: 'tog', n: '加上 180° refocusing pulse' }, { k: 'TE', n: 'TE（echo spacing）', a: 20, b: 100, s: 2, u: 'ms', show: s => s.on180 }, { k: 'ne', n: '180° 的次數', a: 1, b: 5, s: 1, u: '次', show: s => s.on180 }, { k: 'T2', n: '組織 T2', a: 30, b: 400, s: 5, u: 'ms' }, { k: 'T2i', n: '磁場不均造成的 T2′', a: 5, b: 100, s: 1, u: 'ms' }], k => { if (k == 't') stopLab(); c.paint(); });
 };
 
 /* ================= 5 影像對比（首頁也用） ================= */
@@ -164,7 +164,7 @@ LAB.contrast = (S, C, st, home) => {
   draw();
 };
 
-/* ================= 6 梯度與定位 ================= */
+/* ================= 6 gradient 與定位 ================= */
 LAB.gradient = (S, C, st) => {
   Object.entries({ m: 'slice', gz: 10, bw: 1500, pos: 0, gx: 5, a: -60, b: 50 }).forEach(([k, v]) => st[k] ??= v);
   const F = document.createElement('div'), c = cv(S, w => w < 600 ? 1.15 : .56, (g, W, H) => {
@@ -187,8 +187,8 @@ LAB.gradient = (S, C, st) => {
       p1(h * 1.72, css('--ink'), t => s(t) * h * .24, 0, 4, '線圈收到的混合訊號（時間 0–4 ms）'); const lw = 120 / G * 6; p1(h * 2.86, css('--sp'), v => (1 / (1 + ((v - st.a) / lw) ** 2) + .6 / (1 + ((v - st.b) / lw) ** 2)) * h * .42, -120, 120, '傅立葉轉換後的頻譜＝沿 x 的投影');
       facts(F, [['左管頻率', f0(G * st.a / 1000, 1) + ' kHz'], ['右管頻率', f0(G * st.b / 1000, 1) + ' kHz'], ['頻率差', f0(Math.abs(G * (st.b - st.a)) / 1000, 1) + ' kHz']]);
     }
-  }, '梯度磁場把位置轉成頻率'); F.className = 'facts'; S.append(F); const sl = s => s.m == 'slice', fr = s => s.m != 'slice';
-  controls(C, st, [{ k: 'm', type: 'seg', n: '看哪一種', o: [['slice', '選層'], ['freq', '頻率編碼']] }, { k: 'gz', n: '選層梯度強度', a: 2, b: 40, s: 1, u: 'mT/m', show: sl }, { k: 'bw', n: 'RF 頻寬', a: 500, b: 6000, s: 100, u: 'Hz', show: sl }, { k: 'pos', n: '切片位置', a: -100, b: 100, s: 1, u: 'mm', show: sl }, { k: 'gx', n: '讀取梯度強度', a: 1, b: 20, s: .5, d: 1, u: 'mT/m', show: fr }, { k: 'a', n: '藍色水管位置', a: -100, b: 100, s: 1, u: 'mm', show: fr }, { k: 'b', n: '紅色水管位置', a: -100, b: 100, s: 1, u: 'mm', show: fr }], () => c.paint());
+  }, 'Gradient 磁場把位置轉成頻率'); F.className = 'facts'; S.append(F); const sl = s => s.m == 'slice', fr = s => s.m != 'slice';
+  controls(C, st, [{ k: 'm', type: 'seg', n: '看哪一種', o: [['slice', '選層'], ['freq', '頻率編碼']] }, { k: 'gz', n: 'Slice-select gradient 強度', a: 2, b: 40, s: 1, u: 'mT/m', show: sl }, { k: 'bw', n: 'RF 頻寬', a: 500, b: 6000, s: 100, u: 'Hz', show: sl }, { k: 'pos', n: '切片位置', a: -100, b: 100, s: 1, u: 'mm', show: sl }, { k: 'gx', n: 'Readout gradient 強度', a: 1, b: 20, s: .5, d: 1, u: 'mT/m', show: fr }, { k: 'a', n: '藍色水管位置', a: -100, b: 100, s: 1, u: 'mm', show: fr }, { k: 'b', n: '紅色水管位置', a: -100, b: 100, s: 1, u: 'mm', show: fr }], () => c.paint());
 };
 
 /* ================= 7 k 空間 ================= */
@@ -235,7 +235,7 @@ LAB.sequence = (S, C, st) => {
     txt(g, 'k 空間走到哪裡', kx, ky - kr * 1.15 - 14, css('--mu'), 'center'); g.fillStyle = css('--bg'); g.strokeStyle = css('--ln2'); g.lineWidth = 1.2; g.beginPath(); g.rect(kx - kr * 1.15, ky - kr * 1.15, kr * 2.3, kr * 2.3); g.fill(); g.stroke(); g.beginPath(); g.moveTo(kx - kr * 1.15, ky); g.lineTo(kx + kr * 1.15, ky); g.moveTo(kx, ky - kr * 1.15); g.lineTo(kx, ky + kr * 1.15); g.stroke();
     if (!['EPI', 'DWI'].includes(st.s)) { g.strokeStyle = css('--sp'); g.globalAlpha = .5; g.lineWidth = 2; for (let m = 0; m < st.n; m++) for (const e of st.s == 'TSE' ? [0, 1, 2, 3] : [0]) { const v = KY((((m + e * 2) % PH.NP) - 3.5) / 3.5); if (st.s == 'TSE' && m > 1) break; g.beginPath(); g.moveTo(KX(-1), v); g.lineTo(KX(1), v); g.stroke(); } g.globalAlpha = 1; }
     let pr, last; for (const p of Q.tr) { if (p[0] > T) break; if (p[0] < Q.t90) continue; if (pr) { g.strokeStyle = p[3] ? css('--ac') : css('--mu'); g.lineWidth = p[3] ? 3.5 : 1.3; const jump = Math.hypot(p[1] - pr[1], p[2] - pr[2]) > .5; g.setLineDash(jump ? [4, 4] : []); g.beginPath(); g.moveTo(KX(pr[1]), KY(pr[2])); g.lineTo(KX(p[1]), KY(p[2])); g.stroke(); } pr = last = p; } g.setLineDash([]); if (last) { g.fillStyle = css('--ac'); g.beginPath(); g.arc(KX(last[1]), KY(last[2]), 6, 0, 7); g.fill(); }
-    const now = [...Q.rf.filter(r => T >= r.t - r.w && T <= r.t + r.w).map(r => r.note), ...Q.g.filter(q => T >= q.a && T <= q.b).map(q => q.note)]; say.textContent = [...new Set(now)].join('；') || (T < Q.t90 ? '等待 TI：Mz 正在恢復' : '等待：自旋持續散相或回聚');
+    const now = [...Q.rf.filter(r => T >= r.t - r.w && T <= r.t + r.w).map(r => r.note), ...Q.g.filter(q => T >= q.a && T <= q.b).map(q => q.note)]; say.textContent = [...new Set(now)].join('；') || (T < Q.t90 ? '等待 TI：Mz 正在恢復' : '等待：自旋持續散相或 refocus');
   }, 'Pulse sequence 時序圖與 k 空間軌跡'); S.append(say);
   const sync = controls(C, st, [{ k: 's', type: 'seg', n: '序列', o: Object.entries(SN) }, { k: 'play', type: 'btn', n: '▶ 播放一個 TR', go: () => { st.t = 0; loop(dt => { st.t = Math.min(100, st.t + dt * .011); sync(); c.paint(); return st.t < 100; }); } }, { k: 'next', type: 'btn', alt: 1, n: '下一個 TR', go: () => { stopLab(); st.n = (st.n + 1) % (st.s == 'TSE' ? 2 : 8); } }, { k: 't', n: '時間（拖曳逐步看）', a: 0, b: 100, s: .5, f: v => f0(v) + '%' }, { k: 'n', n: '第幾個 TR（相位編碼）', a: 0, b: 7, s: 1, f: (v, s) => s.s == 'TSE' ? `第 ${v % 2 + 1}／2 個` : `第 ${v + 1}／8 個`, show: s => !['EPI', 'DWI'].includes(s.s) }], k => { if (k == 't' || k == 's') stopLab(); if (st.s == 'TSE') st.n %= 2; sync(); c.paint(); });
   if (st.s == 'TSE') st.n %= 2;
@@ -273,7 +273,7 @@ LAB.diffusion = (S, C, st) => {
 /* ================= 11 假影 ================= */
 const ART = {
   wrap: { n: '折疊（wrap-around）', l: 'FOV 比例（相位方向）', a: .4, b: 1, s: .02, v: .48, f: v => f0(v * 100) + '%', fx: '開啟相位方向過取樣', d: 'FOV 比身體小，FOV 外的組織相位多轉一圈，被當成另一側的位置。', r: '加大 FOV、相位方向過取樣、對調相位與頻率方向、放飽和帶、表面線圈。', dir: '主要在相位方向；3D 掃描在選層方向也會有' },
-  motion: { n: '移動鬼影（ghosting）', l: '移動幅度', a: 0, b: 8, s: .5, v: 3, d1: 1, u: '格', fx: '閉氣或呼吸觸發', d: '每條相位編碼線在不同時間收集。週期性移動讓各線相位不一致，影像出現等距鬼影。', r: '閉氣、呼吸或心電觸發、導航回波、PROPELLER／BLADE、放射狀取樣、飽和前腹壁脂肪或血流、增加平均次數。', dir: '相位方向（不論實際往哪動）' },
+  motion: { n: '移動鬼影（ghosting）', l: '移動幅度', a: 0, b: 8, s: .5, v: 3, d1: 1, u: '格', fx: '閉氣或呼吸觸發', d: '每條相位編碼線在不同時間收集。週期性移動讓各線相位不一致，影像出現等距鬼影。', r: '閉氣、呼吸或心電觸發、navigator echo、PROPELLER／BLADE、放射狀取樣、飽和前腹壁脂肪或血流、增加平均次數。', dir: '相位方向（不論實際往哪動）' },
   gibbs: { n: '截斷（Gibbs）', l: '相位編碼數', a: 24, b: 256, s: 4, v: 56, u: '條', fx: '收集完整 256 條', d: 'k 空間外圍沒收集，用有限的波無法拼出銳利邊緣，邊緣旁出現平行的亮暗紋。', r: '提高矩陣（主要是相位方向）、縮小像素、使用濾波（會略糊）。脊髓中央的假性空洞是典型例子。', dir: '兩個方向都有，解析度低的相位方向較明顯' },
   chem: { n: '化學位移（第一型）', l: '接收頻寬', a: 40, b: 600, s: 10, v: 60, u: 'Hz/像素', fx: '脂肪抑制成功（不位移）', d: '脂肪頻率比水低約 3.4 ppm，系統用頻率判斷位置，因此把脂肪放錯位置，水脂交界一側出現黑邊、另一側亮邊。', r: '提高接收頻寬、脂肪抑制、對調頻率方向。磁場愈高位移愈大。EPI 則發生在相位方向。', dir: '頻率方向（EPI 為相位方向）' },
   metal: { n: '金屬／磁化率', l: '金屬影響強度', a: 0, b: 4, s: .1, v: 1.8, d1: 1, fx: '改用 spin echo＋高頻寬', d: '金屬讓局部磁場扭曲：位置算錯造成變形與堆疊亮邊，像素內散相造成訊號空洞。', r: '用 TSE 取代 GRE／EPI、提高頻寬、縮短 TE、縮小像素、改用 1.5T、VAT／SEMAC／MAVRIC；fat suppression 改用 STIR 或 Dixon。', dir: '頻率方向變形；GRE 另有訊號空洞' },
@@ -302,7 +302,7 @@ LAB.tradeoff = (S, C, st) => {
     const T = Math.round(r.t), m = Math.floor(T / 60), s = T % 60; im.cap(`訊雜比 ${f0(q * 100)}%　${m} 分 ${s} 秒　${f0(px, 2)}×${f0(py, 2)} mm`); facts(F, [['相對訊雜比（預設＝100%）', `<span class="${q < .5 ? 'bad' : ''}">${f0(q * 100)}%</span>`], ['掃描時間', m ? `${m} 分 ${s} 秒` : s + ' 秒'], ['體素體積', f0(r.vox, 2) + ' mm³']]);
   };
   const mt = [128, 192, 256, 384, 512].map(v => [v, v]); const D = { fov: 240, nx: 256, ny: 256, th: 5, nex: 1, bw: 130, TR: 4000, etl: 12, R: 1, b0: 1.5 };
-  const sync = controls(C, st, [{ k: 'fov', n: 'FOV', a: 200, b: 400, s: 10, u: 'mm' }, { k: 'nx', type: 'seg', n: '頻率矩陣', num: 1, o: mt }, { k: 'ny', type: 'seg', n: '相位矩陣', num: 1, o: mt }, { k: 'th', n: '切片厚度', a: 1, b: 10, s: .5, d: 1, u: 'mm' }, { k: 'nex', n: '平均次數（NEX）', a: 1, b: 8, s: 1, u: '次' }, { k: 'bw', n: '接收頻寬', a: 40, b: 800, s: 10, u: 'Hz/像素' }, { k: 'TR', n: 'TR', a: 400, b: 8000, s: 100, u: 'ms' }, { k: 'etl', n: '回波列長度（ETL）', a: 1, b: 32, s: 1 }, { k: 'R', n: '平行造影加速 R', a: 1, b: 4, s: 1 }, { k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[.55, '0.55T'], [1.5, '1.5T'], [3, '3T']] }, { k: 'rst', type: 'btn', alt: 1, n: '回到預設值', go: () => Object.assign(st, D) }], () => draw()); draw();
+  const sync = controls(C, st, [{ k: 'fov', n: 'FOV', a: 200, b: 400, s: 10, u: 'mm' }, { k: 'nx', type: 'seg', n: '頻率矩陣', num: 1, o: mt }, { k: 'ny', type: 'seg', n: '相位矩陣', num: 1, o: mt }, { k: 'th', n: '切片厚度', a: 1, b: 10, s: .5, d: 1, u: 'mm' }, { k: 'nex', n: '平均次數（NEX）', a: 1, b: 8, s: 1, u: '次' }, { k: 'bw', n: '接收頻寬', a: 40, b: 800, s: 10, u: 'Hz/像素' }, { k: 'TR', n: 'TR', a: 400, b: 8000, s: 100, u: 'ms' }, { k: 'etl', n: 'Echo train length（ETL）', a: 1, b: 32, s: 1 }, { k: 'R', n: '平行造影加速 R', a: 1, b: 4, s: 1 }, { k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[.55, '0.55T'], [1.5, '1.5T'], [3, '3T']] }, { k: 'rst', type: 'btn', alt: 1, n: '回到預設值', go: () => Object.assign(st, D) }], () => draw()); draw();
 };
 
 /* ================= 13 安全 ================= */

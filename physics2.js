@@ -20,7 +20,7 @@ const neck = () => make('neck', (x, y) => {
   if (ell(m, y, 172, 113, 8, 8) < 1) v = 13; if (ell(m, y, 191, 108, 10, 8, .5) < 1) v = 14; if (ell(m, y, 164, 147, 4.5, 4.5) < 1) v = 15;
   return v;
 });
-/* 經過 k 次激發後的 Mz（起點 m0），mm = 位移 */
+/* 經過 k 次 excitation 後的 Mz（起點 m0），mm = 位移 */
 function satCurve(m0, T1, TR, FA, n) { const E = Math.exp(-TR / T1), c = Math.cos(FA * D2R), o = [m0]; for (let i = 1; i <= n; i++) o.push(1 - (1 - o[i - 1] * c) * E); return o; }
 /* p={seq,v(cm/s),TR,TE,th(mm),FA,b0,sat} 回傳切片內血液的平均訊號 */
 function blood(p) {
