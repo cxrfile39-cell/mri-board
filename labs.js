@@ -140,12 +140,12 @@ LAB.echo = (S, C, st) => {
 /* ================= 5 影像對比（首頁也用） ================= */
 const PRE = { T1: { seq: 'SE', TR: 500, TE: 12, gd: 0 }, T1C: { seq: 'SE', TR: 500, TE: 12, gd: .5 }, T2: { seq: 'SE', TR: 4000, TE: 100, gd: 0 }, PD: { seq: 'SE', TR: 4000, TE: 15, gd: 0 }, FLAIR: { seq: 'IR', TR: 9000, TE: 120, TI: 2480, gd: 0 }, STIR: { seq: 'IR', TR: 4000, TE: 40, TI: 200, gd: 0 }, T2s: { seq: 'GRE', TR: 700, TE: 25, FA: 20, gd: 0 }, SPGR: { seq: 'GRE', TR: 150, TE: 4, FA: 70, gd: 0 } };
 const PN = { T1: 'T1', T1C: 'T1＋顯影劑', T2: 'T2', PD: 'PD', FLAIR: 'FLAIR', STIR: 'STIR', T2s: 'T2*', SPGR: 'T1 GRE' };
-function weight(s) { const e = s.TE, r = s.TR; if (s.seq == 'IR') { const cs = PH.signal(3, s), fa = PH.signal(1, s), x = PH.signal(4, s) + .02; if (fa < x * .15) return '抑制脂肪（STIR 類）'; if (cs < x * .25 && e > 60) return '抑制腦脊髓液（FLAIR 類）'; return '反轉回復'; } if (s.seq == 'GRE') return e > 14 ? 'T2* 加權' : s.FA > 35 ? 'T1 加權 GRE' : '偏質子密度 GRE'; if (r < 900 && e < 35) return 'T1 加權'; if (r > 1800 && e > 65) return 'T2 加權'; if (r > 1800 && e < 40) return '質子密度加權'; if (r < 900 && e > 60) return '兩種加權互相抵銷、訊號低（不實用）'; return '混合加權'; }
+function weight(s) { const e = s.TE, r = s.TR; if (s.seq == 'IR') { const cs = PH.signal(3, s), fa = PH.signal(1, s), x = PH.signal(4, s) + .02; if (fa < x * .15) return '抑制脂肪（STIR 類）'; if (cs < x * .25 && e > 60) return '抑制腦脊髓液（FLAIR 類）'; return 'Inversion recovery'; } if (s.seq == 'GRE') return e > 14 ? 'T2* 加權' : s.FA > 35 ? 'T1 加權 GRE' : '偏質子密度 GRE'; if (r < 900 && e < 35) return 'T1 加權'; if (r > 1800 && e > 65) return 'T2 加權'; if (r > 1800 && e < 40) return '質子密度加權'; if (r < 900 && e > 60) return '兩種加權互相抵銷、訊號低（不實用）'; return '混合加權'; }
 const MIS = [
   { q: '讓白質比灰質亮，腦脊髓液最暗。', ok: (s, v) => v(5) > v(4) * 1.12 && v(3) < v(4) * .75 && v(5) > .12, h: '縮短 TR 突顯 T1 差異，TE 也要短。' },
   { q: '讓腦脊髓液最亮，灰質比白質亮。', ok: (s, v) => v(3) > v(4) * 1.6 && v(4) > v(5) * 1.15, h: '長 TR 消除 T1 影響，長 TE 拉開 T2 差異。' },
-  { q: '讓腦脊髓液變黑，但水腫仍然亮。', ok: (s, v) => v(3) < v(4) * .2 && v(6) > v(4) * 1.2, h: '改用反轉回復，TI 約等於腦脊髓液 T1 的 0.6 倍左右（受 TR 影響），TE 要長。' },
-  { q: '讓皮下脂肪變黑，但水腫亮。', ok: (s, v) => v(1) < v(4) * .15 && v(6) > v(4) * 1.05, h: '反轉回復，TI 約為脂肪 T1 × 0.69。' },
+  { q: '讓腦脊髓液變黑，但水腫仍然亮。', ok: (s, v) => v(3) < v(4) * .2 && v(6) > v(4) * 1.2, h: '改用 inversion recovery，TI 約等於腦脊髓液 T1 的 0.6 倍左右（受 TR 影響），TE 要長。' },
+  { q: '讓皮下脂肪變黑，但水腫亮。', ok: (s, v) => v(1) < v(4) * .15 && v(6) > v(4) * 1.05, h: 'Inversion recovery，TI 約為脂肪 T1 × 0.69。' },
   { q: '讓腫瘤明顯比周圍水腫和白質亮。', ok: (s, v) => v(7) > v(5) * 1.2 && v(7) > v(6) * 1.5, h: '用 T1 加權，再打開顯影劑。' }
 ];
 LAB.contrast = (S, C, st, home) => {
@@ -155,7 +155,7 @@ LAB.contrast = (S, C, st, home) => {
   const v = i => PH.signal(i, st), draw = () => { const a = PH.render(L, v), mx = Math.max(...[1, 3, 4, 5, 6, 7, 9].map(v)); im.put(a, 0, Math.max(mx * 1.02, .04)); im.cap(weight(st) + (home ? '' : `（TR ${f0(st.TR)}／TE ${f0(st.TE)}${st.seq == 'IR' ? '／TI ' + f0(st.TI) : ''}${st.seq == 'GRE' ? '／' + st.FA + '°' : ''}）`)); tbar(side, ids, v, Math.max(mx, .04)); if (!home) mis(); };
   im.c.onpointerdown = e => { const r = im.c.getBoundingClientRect(), t = L[(Math.floor((e.clientY - r.top) / r.height * N)) * N + Math.floor((e.clientX - r.left) / r.width * N)]; if (t) im.cap(`${TIS[t].n}：訊號 ${f0(v(t) * 100)}，T1 ${f0(PH.relax(t, st.b0, st.gd).T1)} ms，T2 ${f0(PH.relax(t, st.b0, st.gd).T2)} ms`); };
   const pre = home ? ['T1', 'T2', 'PD', 'FLAIR'] : Object.keys(PRE);
-  const defs = [{ k: 'pre', type: 'seg', n: '快速設定', o: pre.map(p => [p, PN[p]]) }, { k: 'seq', type: 'seg', n: '序列', o: [['SE', '自旋回波'], ['IR', '反轉回復'], ['GRE', '梯度回波']] }, { k: 'TR', n: 'TR', a: 20, b: 10000, log: 1, u: 'ms' }, { k: 'TE', n: 'TE', a: 2, b: 250, log: 1, u: 'ms' }, { k: 'TI', n: 'TI', a: 50, b: 4000, log: 1, u: 'ms', show: s => s.seq == 'IR' }, { k: 'FA', n: '翻轉角', a: 2, b: 90, s: 1, f: v => v + '°', show: s => s.seq == 'GRE' }, { k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[1.5, '1.5T'], [3, '3T']] }, { k: 'gd', type: 'tog', n: '注射含釓顯影劑' }, { k: 'mbox', type: 'html', h: '<div class="mis"></div>' }];
+  const defs = [{ k: 'pre', type: 'seg', n: '快速設定', o: pre.map(p => [p, PN[p]]) }, { k: 'seq', type: 'seg', n: '序列', o: [['SE', 'Spin echo'], ['IR', 'Inversion recovery'], ['GRE', 'Gradient echo']] }, { k: 'TR', n: 'TR', a: 20, b: 10000, log: 1, u: 'ms' }, { k: 'TE', n: 'TE', a: 2, b: 250, log: 1, u: 'ms' }, { k: 'TI', n: 'TI', a: 50, b: 4000, log: 1, u: 'ms', show: s => s.seq == 'IR' }, { k: 'FA', n: '翻轉角', a: 2, b: 90, s: 1, f: v => v + '°', show: s => s.seq == 'GRE' }, { k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[1.5, '1.5T'], [3, '3T']] }, { k: 'gd', type: 'tog', n: '注射含釓顯影劑' }, { k: 'mbox', type: 'html', h: '<div class="mis"></div>' }];
   const sync = controls(C, st, home ? defs.filter(d => ['pre', 'TR', 'TE', 'TI'].includes(d.k)) : defs, k => {
     if (k == 'pre') { Object.assign(st, PRE[st.pre]); if (st.pre == 'STIR') st.TI = Math.round(PH.nullTI(st.TR, PH.relax(1, st.b0).T1) / 5) * 5; } else if (k != 'b0') st.pre = ''; if (k == 'gd') st.gd = st.gd ? .5 : 0; sync(); draw();
   });
@@ -217,7 +217,7 @@ LAB.kspace = (S, C, st) => {
 };
 
 /* ================= 8 脈衝序列 ================= */
-const SN = { GRE: '梯度回波 GRE', SE: '自旋回波 SE', TSE: '快速自旋回波 TSE', IR: '反轉回復 IR', EPI: '平面回波 EPI', DWI: '擴散 DWI' };
+const SN = { GRE: 'Gradient echo (GRE)', SE: 'Spin echo (SE)', TSE: 'Turbo spin echo (TSE)', IR: 'Inversion recovery (IR)', EPI: 'Echo-planar imaging (EPI)', DWI: 'Diffusion-weighted imaging (DWI)' };
 LAB.sequence = (S, C, st) => {
   st.s ??= 'SE'; st.n ??= 5; st.t ??= 45; let Q; const say = document.createElement('p'); say.className = 'say'; say.setAttribute('aria-live', 'off');
   const c = cv(S, w => w < 600 ? 1.25 : .62, (g, W, H) => {
@@ -276,7 +276,7 @@ const ART = {
   motion: { n: '移動鬼影（ghosting）', l: '移動幅度', a: 0, b: 8, s: .5, v: 3, d1: 1, u: '格', fx: '閉氣或呼吸觸發', d: '每條相位編碼線在不同時間收集。週期性移動讓各線相位不一致，影像出現等距鬼影。', r: '閉氣、呼吸或心電觸發、導航回波、PROPELLER／BLADE、放射狀取樣、飽和前腹壁脂肪或血流、增加平均次數。', dir: '相位方向（不論實際往哪動）' },
   gibbs: { n: '截斷（Gibbs）', l: '相位編碼數', a: 24, b: 256, s: 4, v: 56, u: '條', fx: '收集完整 256 條', d: 'k 空間外圍沒收集，用有限的波無法拼出銳利邊緣，邊緣旁出現平行的亮暗紋。', r: '提高矩陣（主要是相位方向）、縮小像素、使用濾波（會略糊）。脊髓中央的假性空洞是典型例子。', dir: '兩個方向都有，解析度低的相位方向較明顯' },
   chem: { n: '化學位移（第一型）', l: '接收頻寬', a: 40, b: 600, s: 10, v: 60, u: 'Hz/像素', fx: '脂肪抑制成功（不位移）', d: '脂肪頻率比水低約 3.4 ppm，系統用頻率判斷位置，因此把脂肪放錯位置，水脂交界一側出現黑邊、另一側亮邊。', r: '提高接收頻寬、脂肪抑制、對調頻率方向。磁場愈高位移愈大。EPI 則發生在相位方向。', dir: '頻率方向（EPI 為相位方向）' },
-  metal: { n: '金屬／磁化率', l: '金屬影響強度', a: 0, b: 4, s: .1, v: 1.8, d1: 1, fx: '改用自旋回波＋高頻寬', d: '金屬讓局部磁場扭曲：位置算錯造成變形與堆疊亮邊，像素內散相造成訊號空洞。', r: '用 TSE 取代 GRE／EPI、提高頻寬、縮短 TE、縮小像素、改用 1.5T、VAT／SEMAC／MAVRIC；抑脂改用 STIR 或 Dixon。', dir: '頻率方向變形；GRE 另有訊號空洞' },
+  metal: { n: '金屬／磁化率', l: '金屬影響強度', a: 0, b: 4, s: .1, v: 1.8, d1: 1, fx: '改用 spin echo＋高頻寬', d: '金屬讓局部磁場扭曲：位置算錯造成變形與堆疊亮邊，像素內散相造成訊號空洞。', r: '用 TSE 取代 GRE／EPI、提高頻寬、縮短 TE、縮小像素、改用 1.5T、VAT／SEMAC／MAVRIC；抑脂改用 STIR 或 Dixon。', dir: '頻率方向變形；GRE 另有訊號空洞' },
   zipper: { n: '拉鍊（zipper）', l: '雜訊強度', a: 0, b: 1.5, s: .05, v: .7, d1: 2, fx: '關好掃描室的門', d: '外來無線電波漏進掃描室，固定頻率被放在固定的頻率位置，形成一條線。', r: '關緊掃描室門、移除室內電子設備、檢查屏蔽。', dir: '沿相位方向延伸的一條亮暗點線' },
   spike: { n: '尖峰雜訊（herringbone）', l: '尖峰強度', a: 0, b: .6, s: .02, v: .22, d1: 2, fx: '移除異常的 k 空間點', d: 'k 空間某一點突然過大（如靜電放電），等於整張影像多加一組條紋。', r: '重新掃描；持續出現時通知工程師檢查線圈接頭、室內濕度與硬體。', dir: '整張影像，方向由尖峰位置決定' }
 };

@@ -1,5 +1,212 @@
 /* 內文引用。最後一欄：讀到的範圍 */
 const REFS = {
+"dathe": [
+"Dathe 等",
+"Exact algebraization of the signal equation of spoiled gradient echo MRI",
+"Phys Med Biol",
+"2010",
+"55:4231-45",
+"https://doi.org/10.1088/0031-9155/55/15/003",
+"摘要"
+],
+"newbould": [
+"Newbould 等",
+"Motion-sensitized driven equilibrium for blood-suppressed T2* mapping",
+"J Magn Reson Imaging",
+"2011",
+"34:702-9",
+"https://doi.org/10.1002/jmri.22664",
+"摘要"
+],
+"melhem": [
+"Melhem 等",
+"Comparison of 2D- and 3DFT multiple overlapping thin-slab acquisition TOF MR angiography in carotid disease",
+"J Neuroimaging",
+"1998",
+"8:3-7",
+"https://doi.org/10.1111/jon1998813",
+"摘要"
+],
+"quench": [
+"Steckner",
+"Hazards associated with superconducting magnet quench events: system requirements, application and consequences",
+"MAGMA",
+"2026",
+"",
+"https://doi.org/10.1007/s10334-026-01373-4",
+"摘要"
+],
+"sheth": [
+"Sheth 等",
+"Appearance of normal cranial nerves on steady-state free precession MR images",
+"Radiographics",
+"2009",
+"29:1045-55",
+"https://doi.org/10.1148/rg.294085743",
+"摘要"
+],
+"favaretto": [
+"Favaretto 等",
+"The Parallel Analysis of Phase Sensitive Inversion Recovery (PSIR) and Double Inversion Recovery (DIR) Images Significantly Improves the Detection of Cortical Lesions in Multiple Sclerosis (MS) since Clinical Onset",
+"PLoS One",
+"2015",
+"10:e0127805",
+"https://doi.org/10.1371/journal.pone.0127805",
+"摘要"
+],
+"chavhanm": [
+"Chavhan 等",
+"Pediatric MR cholangiopancreatography: principles, technique, and clinical applications",
+"Radiographics",
+"2008",
+"28:1951-62",
+"https://doi.org/10.1148/rg.287085031",
+"摘要"
+],
+"yokoo": [
+"Yokoo 等",
+"Linearity, Bias, and Precision of Hepatic Proton Density Fat Fraction Measurements by Using MR Imaging: A Meta-Analysis",
+"Radiology",
+"2018",
+"286:486-498",
+"https://doi.org/10.1148/radiol.2017170550",
+"摘要"
+],
+"eckstein": [
+"Eckstein 等",
+"Double echo steady state magnetic resonance imaging of knee articular cartilage at 3 Tesla: a pilot study for the Osteoarthritis Initiative",
+"Ann Rheum Dis",
+"2006",
+"65:433-41",
+"https://doi.org/10.1136/ard.2005.039370",
+"摘要"
+],
+"hu": [
+"Hu 等",
+"Advanced zoomed diffusion-weighted imaging vs. full-field-of-view diffusion-weighted imaging in prostate cancer detection: a radiomic features study",
+"Eur Radiol",
+"2021",
+"31:1760-1769",
+"https://doi.org/10.1007/s00330-020-07227-4",
+"摘要"
+],
+"song": [
+"Song 等",
+"Simultaneous Multislice Readout-Segmented Echo Planar Imaging for Diffusion-Weighted MRI in Patients With Invasive Breast Cancers",
+"J Magn Reson Imaging",
+"2021",
+"53:1108-1115",
+"https://doi.org/10.1002/jmri.27433",
+"摘要"
+],
+"toledano": [
+"Toledano-Massiah 等",
+"Whole-Body Diffusion-weighted Imaging in Hodgkin Lymphoma and Diffuse Large B-Cell Lymphoma",
+"Radiographics",
+"2015",
+"35:747-64",
+"https://doi.org/10.1148/rg.2015140145",
+"摘要"
+],
+"jang": [
+"Jang 等",
+"Comparison of diffusion-weighted imaging and MR elastography in staging liver fibrosis: a meta-analysis",
+"Abdom Radiol (NY)",
+"2021",
+"46:3889-3907",
+"https://doi.org/10.1007/s00261-021-03055-2",
+"摘要"
+],
+"zou": [
+"Zou 等",
+"Time-resolved contrast-enhanced MR angiography of intracranial lesions",
+"J Magn Reson Imaging",
+"2008",
+"27:692-9",
+"https://doi.org/10.1002/jmri.21303",
+"摘要"
+],
+"razek": [
+"Razek 等",
+"Time resolved imaging of contrast kinetics (TRICKS) MR angiography of arteriovenous malformations of head and neck",
+"Eur J Radiol",
+"2013",
+"82:1885-91",
+"https://doi.org/10.1016/j.ejrad.2013.07.007",
+"摘要"
+],
+"fujinaga": [
+"Fujinaga 等",
+"Advantages of radial volumetric breath-hold examination (VIBE) with k-space weighted image contrast reconstruction (KWIC) over Cartesian VIBE in liver imaging of volunteers simulating inadequate or no breath-holding ability",
+"Eur Radiol",
+"2016",
+"26:2790-7",
+"https://doi.org/10.1007/s00330-015-4103-7",
+"摘要"
+],
+"shin": [
+"Shin 等",
+"Comparison of image quality between conventional VIBE and radial VIBE in free-breathing paediatric abdominal MRI",
+"Clin Radiol",
+"2016",
+"71:1044-1049",
+"https://doi.org/10.1016/j.crad.2016.03.018",
+"摘要"
+],
+"asiri": [
+"Asiri 等",
+"Comparison between 2D and 3D MEDIC for human cervical spinal cord MRI at 3T",
+"J Med Radiat Sci",
+"2021",
+"68:4-12",
+"https://doi.org/10.1002/jmrs.433",
+"摘要"
+],
+"whitem": [
+"White 等",
+"Cervical spinal cord multiple sclerosis: evaluation with 2D multi-echo recombined gradient echo MR imaging",
+"J Spinal Cord Med",
+"2011",
+"34:93-8",
+"https://doi.org/10.1179/107902610X12911165975025",
+"摘要"
+],
+"mann": [
+"Mann 等",
+"Breast MRI: State of the Art",
+"Radiology",
+"2019",
+"292:520-536",
+"https://doi.org/10.1148/radiol.2019182947",
+"摘要"
+],
+"levine": [
+"Levine 等",
+"Evaluation of real-time single-shot fast spin-echo MRI for visualization of the fetal midline corpus callosum and secondary palate",
+"AJR Am J Roentgenol",
+"2006",
+"187:1505-11",
+"https://doi.org/10.2214/AJR.05.1375",
+"摘要"
+],
+"wichtmann": [
+"Wichtmann 等",
+"Rapid and motion-robust pediatric brain imaging: T2-weighted turbo-spin-echo PROPELLER acquisition with compressed sensing",
+"Pediatr Radiol",
+"2025",
+"55:183-194",
+"https://doi.org/10.1007/s00247-024-06088-z",
+"摘要"
+],
+"pipe": [
+"Pipe",
+"Motion correction with PROPELLER MRI: application to head motion and free-breathing cardiac imaging",
+"Magn Reson Med",
+"1999",
+"42:963-9",
+"https://doi.org/10.1002/(sici)1522-2594(199911)42:5<963::aid-mrm17>3.0.co;2-l",
+"摘要"
+],
 "nayak": [
 "Nayak 等",
 "Cardiovascular magnetic resonance phase contrast imaging",
@@ -647,6 +854,33 @@ const REFS = {
 "201:W495-510",
 "https://doi.org/10.2214/AJR.12.9544",
 "全文節錄"
+],
+"siemens": [
+"Siemens Healthineers",
+"MRI Acronyms: Cross-Vendor Comparisons（官方五廠牌對照表）",
+"官方 PDF",
+"",
+"",
+"https://marketing.webassets.siemens-healthineers.com/7c27289490b774c4/7494aa896362/siemens-healthineers_mri_mri-acronyms_cross-vendor-comparison_v2.pdf",
+"對照表"
+],
+"academy": [
+"Siemens Healthineers Academy",
+"MRI Acronyms: Cross-Vendor Comparisons（含 Fujifilm 的新版）",
+"官方網頁",
+"",
+"",
+"https://academy.siemens-healthineers.com/en-us/mri-acronyms-crossvendor-comparisons",
+"對照表節錄"
+],
+"mrimaster": [
+"mrimaster",
+"MRI Cross Vendor Terminology (MRI Acronyms)",
+"網頁",
+"",
+"",
+"https://mrimaster.com/mri-acronyms/",
+"對照表"
 ],
 "choi": [
 "Choi 等",
