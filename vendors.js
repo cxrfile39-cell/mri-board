@@ -21,7 +21,7 @@ const VEN = [
 ['True (real) inversion recovery', '海馬迴硬化 ^mtsir^、嬰兒髓鞘化 ^psirinf^、灰白質界線 ^x^', '保留訊號正負號 ^kellman^，T1 對比強 ^x^', 'contrast', 'True IR', '', 'Real IR', 'Real IR', 'Real IR']]],
 ['Gradient echo: T1 & anatomy', [
 ['2D spoiled GRE', '腹部同／反相位 ^merkle,adam^、快速 T1 與動態顯影 ^rapidgre^', 'T1 加權，液體黑 ^ridgway^', 'sequence', 'FLASH', 'SPGR', 'T1-FFE', 'T1-FFE', 'RF Spoiled SARGE（RSSG）'],
-['Ultrafast GRE', '心肌首次通過灌流、快速動態 ^x^', '單獨用時對比弱，常先加反轉 ^x^', 'sequence', 'TurboFLASH', 'Fast SPGR／FGRE', 'TFE', 'Fast FE', 'SARGE'],
+['Ultrafast GRE', '心肌首次通過灌流、快速動態 ^x^', '單獨用時對比弱，常先加 inversion ^x^', 'sequence', 'TurboFLASH', 'Fast SPGR／FGRE', 'TFE', 'Fast FE', 'SARGE'],
 ['Magnetization-prepared 3D T1 GRE', '腦部薄片解剖與萎縮測量 ^adni^、癲癇 ^epimri,fcddir^、顯影後腦轉移 ^kaufmann^', '灰白質對比好；血管也亮，小轉移要和血管區分 ^kaufmann^', 'contrast', 'MPRAGE', 'BRAVO', '3D TFE', 'FastFE 3D', 'MPRAGE'],
 ['3D fat-suppressed spoiled GRE', '肝動態顯影 ^vibeliv^、其他腹部器官 ^vibeabd^、乳房 ^dixonbr^、肺結節 ^vibelung^、骨盆 ^x^', '一次閉氣掃完；動脈期時機最重要 ^vibeliv^。肺結節仍以 CT 較準 ^vibelung^', 'sequence', 'VIBE', 'LAVA', 'THRIVE', 'Quick 3D', 'TIGRE'],
 ['Free-breathing radial 3D T1 GRE', '無法閉氣者 ^fujinaga^、小兒腹部 ^shin^、頸部 ^vibeneck^與眼眶 ^vibeorb^顯影', '移動變成條紋而非鬼影 ^feng^', 'artifact', 'StarVIBE', '', '3D VANE XD', '', ''],

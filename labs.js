@@ -97,10 +97,10 @@ LAB.rf = (S, C, st) => {
     if (!st.lab) { const b = P([-.55, 0, 0].map(v => -v), cx, cy, r); arrow(g, cx, cy, b[0], b[1], css('--pri'), 3); }
     arrow(g, cx, cy, q[0], q[1], css('--sp'), 3); arrow(g, cx, cy, p[0], p[1], css('--ac'), 5); txt(g, 'M', p[0] - 6, p[1] - 15, css('--ac'), 'center', 1);
     const mxy = Math.hypot(m[0], m[1]); facts(F, [['此刻翻轉角', f0(Math.acos(clamp(m[2], -1, 1)) * 180 / Math.PI) + '°'], ['Mz（縱向）', f0(m[2], 2)], ['Mxy（可量測的訊號）', f0(mxy, 2)]]);
-  }, '磁化量受 RF 脈衝翻轉的球面圖'); F.className = 'facts'; S.append(F); drag(c.c, view, c.paint);
+  }, '磁化量受 RF pulse 翻轉的球面圖'); F.className = 'facts'; S.append(F); drag(c.c, view, c.paint);
   const play = () => { st.t = 0; loop(dt => { st.t = Math.min(1, st.t + dt / 1800); sync(); c.paint(); return st.t < 1; }); };
   const set = (b, d) => () => { st.b1 = b; st.dur = d; st.df = 0; play(); };
-  const sync = controls(C, st, [{ k: 'p90', type: 'btn', n: '▶ 90°', go: set(5.9, 1) }, { k: 'p180', type: 'btn', n: '▶ 180°', go: set(5.9, 2) }, { k: 'p30', type: 'btn', n: '▶ 30°', go: set(3.9, .5) }, { k: 'b1', n: 'B₁ 強度', a: 0, b: 15, s: .1, d: 1, u: 'µT' }, { k: 'dur', n: '脈衝時間', a: .1, b: 4, s: .05, d: 2, u: 'ms' }, { k: 'df', n: '偏離共振頻率', a: -600, b: 600, s: 10, f: v => (v > 0 ? '+' : '') + v + ' Hz' }, { k: 't', n: '脈衝進行到', a: 0, b: 1, s: .01, f: v => f0(v * 100) + '%' }, { k: 'lab', type: 'tog', n: '改看實驗室座標（螺旋下降）' }], k => { if (['b1', 'dur', 'df', 't', 'lab'].includes(k)) { stopLab(); if (k == 'b1' || k == 'dur' || k == 'df') { st.t = 1; sync(); } } c.paint(); });
+  const sync = controls(C, st, [{ k: 'p90', type: 'btn', n: '▶ 90°', go: set(5.9, 1) }, { k: 'p180', type: 'btn', n: '▶ 180°', go: set(5.9, 2) }, { k: 'p30', type: 'btn', n: '▶ 30°', go: set(3.9, .5) }, { k: 'b1', n: 'B₁ 強度', a: 0, b: 15, s: .1, d: 1, u: 'µT' }, { k: 'dur', n: 'Pulse 時間', a: .1, b: 4, s: .05, d: 2, u: 'ms' }, { k: 'df', n: '偏離共振頻率', a: -600, b: 600, s: 10, f: v => (v > 0 ? '+' : '') + v + ' Hz' }, { k: 't', n: 'Pulse 進行到', a: 0, b: 1, s: .01, f: v => f0(v * 100) + '%' }, { k: 'lab', type: 'tog', n: '改看實驗室座標（螺旋下降）' }], k => { if (['b1', 'dur', 'df', 't', 'lab'].includes(k)) { stopLab(); if (k == 'b1' || k == 'dur' || k == 'df') { st.t = 1; sync(); } } c.paint(); });
 };
 
 /* ================= 3 T1 / T2 ================= */
@@ -134,7 +134,7 @@ LAB.echo = (S, C, st) => {
     facts(F, [['目前時間', f0(st.t) + ' ms'], ['訊號', f0(s * 100) + '%'], ['T2*（1/T2* = 1/T2 + 1/T2′）', f0(1 / (1 / st.T2 + 1 / st.T2i), 1) + ' ms']]);
   }, '自旋散相與回聚，以及訊號隨時間的變化'); F.className = 'facts'; S.append(F);
   const play = () => { st.t = 0; loop(dt => { st.t = Math.min(tmax, st.t + dt * .035); sync(); c.paint(); return st.t < tmax; }); };
-  const sync = controls(C, st, [{ k: 'play', type: 'btn', n: '▶ 從 90° 開始播放', go: play }, { k: 't', n: '時間', a: 0, b: tmax, s: 1, u: 'ms' }, { k: 'on180', type: 'tog', n: '加上 180° 回聚脈衝' }, { k: 'TE', n: 'TE（回波間隔）', a: 20, b: 100, s: 2, u: 'ms', show: s => s.on180 }, { k: 'ne', n: '180° 的次數', a: 1, b: 5, s: 1, u: '次', show: s => s.on180 }, { k: 'T2', n: '組織 T2', a: 30, b: 400, s: 5, u: 'ms' }, { k: 'T2i', n: '磁場不均造成的 T2′', a: 5, b: 100, s: 1, u: 'ms' }], k => { if (k == 't') stopLab(); c.paint(); });
+  const sync = controls(C, st, [{ k: 'play', type: 'btn', n: '▶ 從 90° 開始播放', go: play }, { k: 't', n: '時間', a: 0, b: tmax, s: 1, u: 'ms' }, { k: 'on180', type: 'tog', n: '加上 180° refocusing pulse' }, { k: 'TE', n: 'TE（回波間隔）', a: 20, b: 100, s: 2, u: 'ms', show: s => s.on180 }, { k: 'ne', n: '180° 的次數', a: 1, b: 5, s: 1, u: '次', show: s => s.on180 }, { k: 'T2', n: '組織 T2', a: 30, b: 400, s: 5, u: 'ms' }, { k: 'T2i', n: '磁場不均造成的 T2′', a: 5, b: 100, s: 1, u: 'ms' }], k => { if (k == 't') stopLab(); c.paint(); });
 };
 
 /* ================= 5 影像對比（首頁也用） ================= */
@@ -216,7 +216,7 @@ LAB.kspace = (S, C, st) => {
   touch(); draw();
 };
 
-/* ================= 8 脈衝序列 ================= */
+/* ================= 8 pulse sequence ================= */
 const SN = { GRE: 'Gradient echo (GRE)', SE: 'Spin echo (SE)', TSE: 'Turbo spin echo (TSE)', IR: 'Inversion recovery (IR)', EPI: 'Echo-planar imaging (EPI)', DWI: 'Diffusion-weighted imaging (DWI)' };
 LAB.sequence = (S, C, st) => {
   st.s ??= 'SE'; st.n ??= 5; st.t ??= 45; let Q; const say = document.createElement('p'); say.className = 'say'; say.setAttribute('aria-live', 'off');
@@ -236,7 +236,7 @@ LAB.sequence = (S, C, st) => {
     if (!['EPI', 'DWI'].includes(st.s)) { g.strokeStyle = css('--sp'); g.globalAlpha = .5; g.lineWidth = 2; for (let m = 0; m < st.n; m++) for (const e of st.s == 'TSE' ? [0, 1, 2, 3] : [0]) { const v = KY((((m + e * 2) % PH.NP) - 3.5) / 3.5); if (st.s == 'TSE' && m > 1) break; g.beginPath(); g.moveTo(KX(-1), v); g.lineTo(KX(1), v); g.stroke(); } g.globalAlpha = 1; }
     let pr, last; for (const p of Q.tr) { if (p[0] > T) break; if (p[0] < Q.t90) continue; if (pr) { g.strokeStyle = p[3] ? css('--ac') : css('--mu'); g.lineWidth = p[3] ? 3.5 : 1.3; const jump = Math.hypot(p[1] - pr[1], p[2] - pr[2]) > .5; g.setLineDash(jump ? [4, 4] : []); g.beginPath(); g.moveTo(KX(pr[1]), KY(pr[2])); g.lineTo(KX(p[1]), KY(p[2])); g.stroke(); } pr = last = p; } g.setLineDash([]); if (last) { g.fillStyle = css('--ac'); g.beginPath(); g.arc(KX(last[1]), KY(last[2]), 6, 0, 7); g.fill(); }
     const now = [...Q.rf.filter(r => T >= r.t - r.w && T <= r.t + r.w).map(r => r.note), ...Q.g.filter(q => T >= q.a && T <= q.b).map(q => q.note)]; say.textContent = [...new Set(now)].join('；') || (T < Q.t90 ? '等待 TI：Mz 正在恢復' : '等待：自旋持續散相或回聚');
-  }, '脈衝序列時序圖與 k 空間軌跡'); S.append(say);
+  }, 'Pulse sequence 時序圖與 k 空間軌跡'); S.append(say);
   const sync = controls(C, st, [{ k: 's', type: 'seg', n: '序列', o: Object.entries(SN) }, { k: 'play', type: 'btn', n: '▶ 播放一個 TR', go: () => { st.t = 0; loop(dt => { st.t = Math.min(100, st.t + dt * .011); sync(); c.paint(); return st.t < 100; }); } }, { k: 'next', type: 'btn', alt: 1, n: '下一個 TR', go: () => { stopLab(); st.n = (st.n + 1) % (st.s == 'TSE' ? 2 : 8); } }, { k: 't', n: '時間（拖曳逐步看）', a: 0, b: 100, s: .5, f: v => f0(v) + '%' }, { k: 'n', n: '第幾個 TR（相位編碼）', a: 0, b: 7, s: 1, f: (v, s) => s.s == 'TSE' ? `第 ${v % 2 + 1}／2 個` : `第 ${v + 1}／8 個`, show: s => !['EPI', 'DWI'].includes(s.s) }], k => { if (k == 't' || k == 's') stopLab(); if (st.s == 'TSE') st.n %= 2; sync(); c.paint(); });
   if (st.s == 'TSE') st.n %= 2;
 };
@@ -254,7 +254,7 @@ LAB.fat = (S, C, st) => {
     } else {
       const w = 26 + st.b0 * 6, sh = st.off, pk = (v, c0, a) => a / (1 + ((v - c0) / w) ** 2), lo = -700, hi = 300, sat = v => { const u = (v + df) / 90; return Math.exp(-(u ** 6)); }, wat = v => pk(v, sh, 1), ft = v => pk(v, sh - df, .75), y = [0, 1.15];
       const o = plot(g, 0, 0, W, H, { x: [lo, hi], y, xl: '頻率（Hz，0＝系統設定的水頻率）', yl: '頻譜', s: [{ c: css('--mu'), d: 1, w: 1.5, p: line(lo, hi, 300, v => wat(v) + ft(v)) }, { c: css('--sp'), p: line(lo, hi, 400, v => (wat(v) + ft(v)) * (1 - sat(v))) }] });
-      g.fillStyle = ac; g.globalAlpha = .18; g.fillRect(o.sx(-df - 90), o.t, o.sx(-df + 90) - o.sx(-df - 90), o.b - o.t); g.globalAlpha = 1; txt(g, '飽和脈衝', o.sx(-df), o.t + 4, ac, 'center', 1); txt(g, '水', o.sx(sh) + 8, o.sy(1.05), pri, 'left', 1); if (sh - df > lo) txt(g, '脂肪', o.sx(sh - df) - 8, o.sy(.83), TIS[1].c, 'right', 1);
+      g.fillStyle = ac; g.globalAlpha = .18; g.fillRect(o.sx(-df - 90), o.t, o.sx(-df + 90) - o.sx(-df - 90), o.b - o.t); g.globalAlpha = 1; txt(g, 'Saturation pulse', o.sx(-df), o.t + 4, ac, 'center', 1); txt(g, '水', o.sx(sh) + 8, o.sy(1.05), pri, 'left', 1); if (sh - df > lo) txt(g, '脂肪', o.sx(sh - df) - 8, o.sy(.83), TIS[1].c, 'right', 1);
       const left = 1 - sat(sh - df), wl = 1 - sat(sh); facts(F, [['水與脂肪的頻率差', f0(df) + ' Hz'], ['殘留脂肪訊號', f0(left * 100) + '%'], ['保留的水訊號', f0(wl * 100) + '%']]);
     }
   }, '脂肪與水的訊號'); F.className = 'facts'; S.append(F);
@@ -308,7 +308,7 @@ LAB.tradeoff = (S, C, st) => {
 /* ================= 13 安全 ================= */
 const SC = [
   ['推床要把病人送進掃描室，氧氣瓶是一般鋼瓶。', 0, '不可進入', ['不可進入', '固定好就可以', '掃描停止時可以'], '主磁場永遠開著，沒在掃描也一樣。鐵磁性鋼瓶會被吸入磁孔。只能用標示 MR Safe 或符合條件的 MR Conditional 設備。'],
-  ['病人有心律調節器，自述「醫師說可以做 MRI」。', 0, '查型號與條件', ['查型號與條件', '直接掃描', '一律不能做'], '要確認脈衝產生器與導線的型號、是否為 MR Conditional 組合、可用的磁場與 SAR 條件，並依院內流程設定與監測。'],
+  ['病人有心律調節器，自述「醫師說可以做 MRI」。', 0, '查型號與條件', ['查型號與條件', '直接掃描', '一律不能做'], '要確認 pulse generator 與導線的型號、是否為 MR Conditional 組合、可用的磁場與 SAR 條件，並依院內流程設定與監測。'],
   ['病人躺好時雙手交握放在肚子上。', 0, '分開並加墊', ['分開並加墊', '沒有關係', '改成雙腿交叉'], '皮膚接觸皮膚會形成導電迴路，RF 感應電流可能造成燒傷。手腳分開並用墊子隔開，也要避免直接碰到磁孔壁。'],
   ['病人在磁體旁心跳停止。', 0, '移出掃描室再急救', ['移出掃描室再急救', '先失超再急救', '把急救車推進來'], '立刻開始基本急救並移到掃描室外的安全區；失超需要時間，還有氦氣外洩風險。急救車與電擊器不可推進去。'],
   ['掃描中病人說手臂上的貼片很燙。', 0, '立刻停止並查看', ['立刻停止並查看', '請他忍耐', '只降低音量'], '部分藥物貼片與電極含金屬，可能發熱。立刻停止掃描、移除並檢查皮膚。']
@@ -317,10 +317,10 @@ LAB.safety = (S, C, st) => {
   Object.entries({ b0: 3, FA: 150, n: 12, TR: 4000, i: 0, ans: {} }).forEach(([k, v]) => st[k] ??= v);
   const F = sub(S, 'facts'), sc = sub(S, 'note'), zone = sub(S, 'zones'); zone.innerHTML = [['Zone I', '一般大眾可自由進出的區域'], ['Zone II', '報到、更衣、篩檢；由人員看顧'], ['Zone III', '控制室周圍；限制進入，只有通過篩檢的人員與病人'], ['Zone IV', '掃描室；必須由 MR 人員直接監督']].map((z, i) => `<div style="--z:${i + 1}"><b>${z[0]}</b><span>${z[1]}</span></div>`).join('');
   const q = s => s.b0 ** 2 * s.FA ** 2 * s.n / s.TR, B = q({ b0: 1.5, FA: 180, n: 12, TR: 4000 });
-  const draw = () => { const r = q(st) / B; facts(F, [['相對 RF 吸收（1.5T、180°、12 個脈衝、TR 4000＝100%）', `<span class="${r > 2 ? 'bad' : ''}">${f0(r * 100)}%</span>`], ['磁場的影響', '×' + f0((st.b0 / 1.5) ** 2, 1)], ['翻轉角的影響', '×' + f0((st.FA / 180) ** 2, 2)]]); };
+  const draw = () => { const r = q(st) / B; facts(F, [['相對 RF 吸收（1.5T、180°、12 個 pulse、TR 4000＝100%）', `<span class="${r > 2 ? 'bad' : ''}">${f0(r * 100)}%</span>`], ['磁場的影響', '×' + f0((st.b0 / 1.5) ** 2, 1)], ['翻轉角的影響', '×' + f0((st.FA / 180) ** 2, 2)]]); };
   const show = () => { const s = SC[st.i], a = st.ans[st.i]; const op = [...s[3]].sort((x, y) => (x.charCodeAt(0) * 7 + st.i * 13) % 11 - (y.charCodeAt(0) * 7 + st.i * 13) % 11); sc.innerHTML = `<h3>情境 ${st.i + 1}／${SC.length}</h3><p>${s[0]}</p><div class="opts">${op.map(o => `<button type="button" data-o="${o}" ${a ? 'disabled' : ''} class="${a ? (o == s[2] ? 'ok' : o == a ? 'no' : '') : ''}">${o}</button>`).join('')}</div>${a ? `<p class="${a == s[2] ? 'good' : 'bad'}">${a == s[2] ? '✓ 正確。' : '✗ 應選「' + s[2] + '」。'}</p><p>${s[4]}</p>` : ''}<div class="row"><button type="button" class="act alt" data-n="1">${st.i + 1 < SC.length ? '下一個情境' : '重新開始'}</button></div>`; };
   sc.onclick = e => { const o = e.target.dataset.o; if (o) st.ans[st.i] = o; if (e.target.dataset.n) { if (st.i + 1 < SC.length) st.i++; else { st.i = 0; st.ans = {}; } } if (o || e.target.dataset.n) { show(); saveLab(); } };
-  controls(C, st, [{ k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[.55, '0.55T'], [1.5, '1.5T'], [3, '3T'], [7, '7T']] }, { k: 'FA', n: '回聚脈衝角度', a: 60, b: 180, s: 5, f: v => v + '°' }, { k: 'n', n: '每個 TR 的 RF 脈衝數', a: 1, b: 40, s: 1, u: '個' }, { k: 'TR', n: 'TR', a: 500, b: 8000, s: 100, u: 'ms' }], draw); draw(); show();
+  controls(C, st, [{ k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[.55, '0.55T'], [1.5, '1.5T'], [3, '3T'], [7, '7T']] }, { k: 'FA', n: 'Refocusing pulse 角度', a: 60, b: 180, s: 5, f: v => v + '°' }, { k: 'n', n: '每個 TR 的 RF pulse 數', a: 1, b: 40, s: 1, u: '個' }, { k: 'TR', n: 'TR', a: 500, b: 8000, s: 100, u: 'ms' }], draw); draw(); show();
 };
 /* 給進階章節（labs2.js）共用 */
 window.LK = { $, css, f0, clamp, loop, still, controls, cv, imgcv, maxOf, arrow, txt, plot, line, facts, sub };
