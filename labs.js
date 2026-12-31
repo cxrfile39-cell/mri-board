@@ -322,4 +322,6 @@ LAB.safety = (S, C, st) => {
   sc.onclick = e => { const o = e.target.dataset.o; if (o) st.ans[st.i] = o; if (e.target.dataset.n) { if (st.i + 1 < SC.length) st.i++; else { st.i = 0; st.ans = {}; } } if (o || e.target.dataset.n) { show(); saveLab(); } };
   controls(C, st, [{ k: 'b0', type: 'seg', n: '磁場', num: 1, o: [[.55, '0.55T'], [1.5, '1.5T'], [3, '3T'], [7, '7T']] }, { k: 'FA', n: '回聚脈衝角度', a: 60, b: 180, s: 5, f: v => v + '°' }, { k: 'n', n: '每個 TR 的 RF 脈衝數', a: 1, b: 40, s: 1, u: '個' }, { k: 'TR', n: 'TR', a: 500, b: 8000, s: 100, u: 'ms' }], draw); draw(); show();
 };
+/* 給進階章節（labs2.js）共用 */
+window.LK = { $, css, f0, clamp, loop, still, controls, cv, imgcv, maxOf, arrow, txt, plot, line, facts, sub };
 }

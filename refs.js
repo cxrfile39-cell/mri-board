@@ -1,5 +1,149 @@
 /* 內文引用。最後一欄：讀到的範圍 */
 const REFS = {
+"nayak": [
+"Nayak 等",
+"Cardiovascular magnetic resonance phase contrast imaging",
+"J Cardiovasc Magn Reson",
+"2015",
+"17:71",
+"https://doi.org/10.1186/s12968-015-0172-7",
+"全文節錄"
+],
+"mandell": [
+"Mandell 等",
+"Intracranial Vessel Wall MRI: Principles and Expert Consensus Recommendations of the American Society of Neuroradiology",
+"AJNR Am J Neuroradiol",
+"2017",
+"38:218-229",
+"https://doi.org/10.3174/ajnr.A4893",
+"全文節錄"
+],
+"boxerman": [
+"Boxerman 等",
+"Consensus recommendations for a dynamic susceptibility contrast MRI protocol for use in high-grade gliomas",
+"Neuro Oncol",
+"2020",
+"22:1262-1275",
+"https://doi.org/10.1093/neuonc/noaa141",
+"摘要"
+],
+"law": [
+"Law 等",
+"Glioma grading: sensitivity, specificity, and predictive values of perfusion MR imaging and proton MR spectroscopic imaging compared with conventional MR imaging",
+"AJNR Am J Neuroradiol",
+"2003",
+"24:1989-98",
+"https://pubmed.ncbi.nlm.nih.gov/14625221/",
+"摘要"
+],
+"albers": [
+"Albers 等",
+"Thrombectomy for Stroke at 6 to 16 Hours with Selection by Perfusion Imaging",
+"N Engl J Med",
+"2018",
+"378:708-718",
+"https://doi.org/10.1056/NEJMoa1713973",
+"摘要"
+],
+"alsop": [
+"Alsop 等",
+"Recommended implementation of arterial spin-labeled perfusion MRI for clinical applications: A consensus of the ISMRM perfusion study group and the European consortium for ASL in dementia",
+"Magn Reson Med",
+"2015",
+"73:102-16",
+"https://doi.org/10.1002/mrm.25197",
+"全文節錄"
+],
+"haacke": [
+"Haacke 等",
+"Susceptibility-weighted imaging: technical aspects and clinical applications, part 1",
+"AJNR Am J Neuroradiol",
+"2009",
+"30:19-30",
+"https://doi.org/10.3174/ajnr.A1400",
+"全文節錄"
+],
+"sati": [
+"Sati 等",
+"The central vein sign and its clinical evaluation for the diagnosis of multiple sclerosis: a consensus statement from the North American Imaging in Multiple Sclerosis Cooperative",
+"Nat Rev Neurol",
+"2016",
+"12:714-722",
+"https://doi.org/10.1038/nrneurol.2016.166",
+"摘要"
+],
+"barth": [
+"Barth 等",
+"Simultaneous multislice (SMS) imaging techniques",
+"Magn Reson Med",
+"2016",
+"75:63-81",
+"https://doi.org/10.1002/mrm.25897",
+"摘要"
+],
+"oz": [
+"Oz 等",
+"Clinical proton MR spectroscopy in central nervous system disorders",
+"Radiology",
+"2014",
+"270:658-79",
+"https://doi.org/10.1148/radiol.13130531",
+"全文節錄"
+],
+"kramer": [
+"Kramer 等",
+"Standardized cardiovascular magnetic resonance imaging (CMR) protocols: 2020 update",
+"J Cardiovasc Magn Reson",
+"2020",
+"22:17",
+"https://doi.org/10.1186/s12968-020-00607-1",
+"全文節錄"
+],
+"messroghli": [
+"Messroghli 等",
+"Clinical recommendations for cardiovascular magnetic resonance mapping of T1, T2, T2* and extracellular volume: A consensus statement by the Society for Cardiovascular Magnetic Resonance (SCMR) endorsed by the European Association for Cardiovascular Imaging (EACVI)",
+"J Cardiovasc Magn Reson",
+"2017",
+"19:75",
+"https://doi.org/10.1186/s12968-017-0389-8",
+"全文節錄"
+],
+"kellman": [
+"Kellman 等",
+"Cardiac imaging techniques for physicians: late enhancement",
+"J Magn Reson Imaging",
+"2012",
+"36:529-42",
+"https://doi.org/10.1002/jmri.23605",
+"全文節錄"
+],
+"ferreira": [
+"Ferreira 等",
+"Cardiovascular Magnetic Resonance in Nonischemic Myocardial Inflammation: Expert Recommendations",
+"J Am Coll Cardiol",
+"2018",
+"72:3158-3176",
+"https://doi.org/10.1016/j.jacc.2018.09.072",
+"摘要"
+],
+"kim": [
+"Kim 等",
+"The use of contrast-enhanced magnetic resonance imaging to identify reversible myocardial dysfunction",
+"N Engl J Med",
+"2000",
+"343:1445-53",
+"https://doi.org/10.1056/NEJM200011163432003",
+"摘要"
+],
+"mahrholdt": [
+"Mahrholdt 等",
+"Delayed enhancement cardiovascular magnetic resonance assessment of non-ischaemic cardiomyopathies",
+"Eur Heart J",
+"2005",
+"26:1461-74",
+"https://doi.org/10.1093/eurheartj/ehi258",
+"摘要"
+],
 "pooley": [
 "Pooley",
 "AAPM/RSNA physics tutorial for residents: fundamental physics of MR imaging",
@@ -475,6 +619,42 @@ const REFS = {
 "2008",
 "21:121-30",
 "https://doi.org/10.1007/s10334-008-0104-8",
+"摘要"
+],
+"qsm": [
+"ISMRM 電磁組織特性研究小組",
+"Recommended implementation of quantitative susceptibility mapping for clinical research in the brain: A consensus of the ISMRM electro-magnetic tissue properties study group",
+"Magn Reson Med",
+"2024",
+"91:1834-1862",
+"https://doi.org/10.1002/mrm.30006",
+"摘要"
+],
+"essig": [
+"Essig 等",
+"Perfusion MRI: the five most frequently asked technical questions",
+"AJR Am J Roentgenol",
+"2013",
+"200:24-34",
+"https://doi.org/10.2214/AJR.12.9543",
+"全文節錄"
+],
+"essigb": [
+"Essig 等",
+"Perfusion MRI: the five most frequently asked clinical questions",
+"AJR Am J Roentgenol",
+"2013",
+"201:W495-510",
+"https://doi.org/10.2214/AJR.12.9544",
+"全文節錄"
+],
+"choi": [
+"Choi 等",
+"2-hydroxyglutarate detection by magnetic resonance spectroscopy in IDH-mutated patients with gliomas",
+"Nat Med",
+"2012",
+"18:624-9",
+"https://doi.org/10.1038/nm.2682",
 "摘要"
 ],
 "iec": [
