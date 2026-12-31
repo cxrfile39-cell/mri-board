@@ -1800,6 +1800,15 @@ const REFS = {
 "https://mrimaster.com/mri-acronyms/",
 "對照表"
 ],
+"imaios": [
+"IMAIOS",
+"MRI Sequences: acronyms（五廠牌分類表）",
+"教學網站",
+"",
+"",
+"https://www.imaios.com/en/e-mri/sequences/sequences-acronyms",
+"對照表"
+],
 "nacif": [
 "Nacif 等",
 "Cardiac magnetic resonance imaging and its electrocardiographs (ECG): tips and tricks",

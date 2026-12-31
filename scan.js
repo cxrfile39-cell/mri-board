@@ -2,6 +2,17 @@
 window.scanPage = (() => {
 /* 每種序列的一句話介紹；鍵＝VEN 的英文名稱或下面 SX 的代號 */
 const SD = {
+'Parallel imaging, image domain':'加速技術，不是獨立序列：少收一些線，再用各線圈的靈敏度把折疊的影像解開。 ^huang^',
+'Parallel imaging, k-space domain':'加速技術，不是獨立序列：少收一些線，再由鄰近的線推算補回 k 空間。 ^deshmane^',
+'Simultaneous multislice (SMS)':'加速技術，不是獨立序列：一次激發好幾片，再用線圈靈敏度分開。 ^barth^',
+'Compressed sensing':'加速技術，不是獨立序列：隨機少收資料，再用反覆運算還原。 ^feng^',
+'Multi-echo spin echo':'一次激發後加好幾個 180°，每個回波各成一張不同 TE 的影像。 ^x^',
+'Inversion recovery (IR)':'先把磁化量整個反轉，等一段 TI 再激發。等多久，決定哪一種組織剛好走到零點而沒有訊號。 ^x^',
+'Ultrafast GRE':'TR 與 TE 都壓到很短的 spoiled GRE，很快收完一張。 ^x^',
+'Steady-state GRE (FISP / GRASS)':'不打散剩下的橫向磁化，留到下一次激發繼續用。 ^x^',
+'Time-reversed SSFP (PSIF)':'只收下一次激發前重新聚起來的回波，對比偏 T2。 ^x^',
+'Spin-echo EPI':'90° 與 180° 之後，用 EPI 一次激發收完整張。 ^x^',
+'Gradient-echo EPI':'一次激發後，讀取梯度來回切換，很快收完整張 T2* 影像。 ^paschal^ 速度快，能一直重複收，看訊號隨時間變化。 ^x^',
 'Spin echo (SE)':'90° 激發後加一個 180° 回聚脈衝，每次只收一條線。慢，但對磁場不均最不敏感。 ^ridgway,chavhan^',
 'Turbo / fast spin echo (TSE / FSE)':'一次激發後用多個 180° 脈衝連續收好幾條線，比傳統 spin echo 快很多，是 T2 影像的主力。 ^ridgway^',
 'Single-shot TSE':'一次激發就收完整張影像，不怕病人動，代價是邊緣較糊。 ^chavhanm,hastechild^',
@@ -47,6 +58,18 @@ const SD = {
 };
 /* 不在廠牌對照表的類型：[名稱, 介紹, 常用來看, 注意, 章節] */
 const SX = {
+gre:['Gradient echo（GRE）','用小角度激發，再用梯度反向做出回波，沒有 180° 回聚。比 spin echo 快，但較怕磁場不均，容易顯出出血。 ^ridgway,chavhan^','名稱沒有寫是哪一種 GRE，用途要看加權與 TE ^x^','金屬、空氣旁會變黑 ^x^','echo'],
+cal:['校正掃描（Calibration / reference scan）','先量各線圈的靈敏度或磁場，給後面的平行造影與勻場使用。 ^x^','平行造影重建 ^x^','不用判讀；校正後病人移動，後面的影像會有假影，要重做。 ^huang,yanasak^','parallel'],
+bol2:['顯影劑時機（Bolus timing）','快速重複收同一個位置，看顯影劑何時到達，再啟動正式掃描。 ^x^','抓動脈期 ^x^','不是診斷用影像 ^x^','flow'],
+fa:['FA 圖（Fractional anisotropy map）','由擴散張量影像算出來的圖。愈亮，代表水愈偏向單一方向移動。彩色圖再加上走向。 ^hagmann,x^','白質纖維走向 ^hagmann^','不是另外掃的序列 ^x^','diffusion'],
+pmap:['灌流參數圖（Perfusion maps）','由灌流影像計算出來：CBV 是血量，CBF 是血流量，MTT 是平均通過時間，TTP 與 Tmax 反映血到得多晚。 ^jahng^','腦腫瘤分級 ^law^、急性中風低灌流 ^albers^','要回頭看原始影像有沒有移動或滲漏 ^x^','perfusion'],
+bb:['黑血影像（Black-blood imaging）','用額外脈衝或 spin echo 的流空，讓流動的血變黑，血管壁才看得清楚。 ^x^','血管壁 ^mandell^、心肌與心臟腫塊 ^x^','慢流的血可能沒有變黑，看起來像管壁變厚或血栓。 ^x^','flow'],
+syn:['合成影像（Synthetic MRI）','一次掃描量出 T1、T2 與質子密度，再用計算產生不同加權的影像。 ^x^','一次得到多種對比 ^x^','合成的 FLAIR 較容易有假影 ^x^','relax'],
+cest:['CEST／APT 影像','先飽和可以和水交換的質子，再看水訊號下降多少，間接反映蛋白質等物質。 ^x^','腦腫瘤 ^x^','對磁場不均與移動敏感 ^x^','mrs'],
+nm:['神經黑色素影像（Neuromelanin MRI）','利用磁化轉移與 T1 效應，讓黑質與藍斑核變亮。 ^x^','巴金森氏症 ^x^','各機構做法不同，沒有統一判讀標準 ^x^','relax'],
+phs:['強度與相位影像（Magnitude / phase）','同一次掃描分開輸出的兩種影像：一張是訊號大小，一張是相位。 ^x^','SWI 用相位分辨鈣與血 ^haller,haacke^','相位影像的正負號，各廠牌可能相反。 ^x^','swi'],
+phase:['顯影後各期（Dynamic phases）','名稱只寫出顯影後的時間點，多半是抑脂 3D T1，例如 VIBE、LAVA 或 THRIVE。 ^x^','比較病灶在動脈期、門脈期與延遲期的顯影 ^vibeliv^','實際序列要看機台參數 ^x^','sequence'],
+rep:['報告或畫面擷取','這不是序列，而是機器或工作站存下來的報告、圖表或擷取畫面。 ^x^','查閱用 ^x^','','artifact'],
 loc:['定位影像（Localizer）','快速收幾張低解析度影像，用來規劃後面的切片。 ^x^','規劃掃描位置 ^x^','不是診斷用影像，但仍要看一眼有沒有意外發現。 ^x^','gradient'],
 adc:['ADC 圖（Apparent diffusion coefficient map）','由兩個以上 b 值的 DWI 計算出來，不是另外掃的序列。愈暗代表擴散愈受限。 ^baliyan^','確認 DWI 亮是真正受限，還是 T2 shine-through ^baliyan^','一定要和 DWI 一起看；血液產物會讓數值不可靠。 ^x^','diffusion'],
 mip:['最大強度投影（MIP）','把一疊薄片沿視線取最亮的點疊成一張，是後處理影像，不是另外掃的。 ^x^','一眼看血管或膽道走向 ^x^','會蓋掉小病灶與管腔細節，判讀要回頭看原始薄片。 ^bonneville^','flow'],
@@ -79,52 +102,70 @@ const SM = [
 ];
 /* 主序列規則：由上往下，第一個符合的為準 */
 const SR = [
+[/\b(?:dose report|screen ?(?:save|shot)\w*|prog ?bar|^results?$|not diagnostic|processed images?|exam summary|phoenix\w*)\b/,'rep'],[/\bt1 ?mpr\b|\bmpr ?ns\b/,'Magnetization-prepared 3D T1 GRE'],
+[/\b(?:smart ?prep\w*|bolus ?tra[ck]k?\w*|care ?bolus|test ?bolus|bolus ?timing|fluoro ?trig\w*)\b/,'bol2'],
+[/\b(?:cal|calib\w*|ref (?:head|body|spine|neck|knee|breast|scan)|(?:sense|coronal|sagittal|axial|coil) ref|reference scan|shim\w*|b1 ?map\w*|prescan|coilsens\w*)\b/,'cal'],
+[/\b(?:symri|magic|mdme|synthetic|synt[12]\w*|qalas)\b/,'syn'],[/\b(?:cest|apt\w?|amide)\b/,'cest'],[/\b(?:neuromelanin|nm ?mri)\b/,'nm'],
+[/\b(?:r?r?(?:el)?(?:cbv|cbf|mtt)\w*|ttp|tmax|pbp|gbp)\b/,'pmap'],[/\b(?:fractional ?anisotropy|col ?fa|colou?r ?fa|cfa)\b|^(?!.*\b(?:tr|te|ti|nex|nsa|fov|thk|slice|angle)\b).*\bfa$/,'fa'],
 [/\b(?:localizer|localiser|loc|scout|survey|3 ?plane?|3 ?pl|plan scan|scanogram|aahead\w*|autoalign|smartbrain)\b/,'loc'],
-[/\bfield\b/,'fm'],[/\b(?:e?adc|apparent diffusion|dadc|adcmap)\b/,'adc'],[/\b(?:subtraction|sub|subtracted)\b/,'sub'],[/\bmip\w*\b/,'mip'],[/\b(?:mpr|reformat\w*|cpr)\b/,'mpr'],
+[/\b(?:field ?map\w*|field|b0 ?map\w*)\b/,'fm'],[/\b(?:e?adc|apparent diffusion|dadc|adcmap)\b/,'adc'],[/\b(?:subtraction|sub|subtracted)\b/,'sub'],[/\bmip\w*\b/,'mip'],[/\b(?:mpr|reformat\w*|cpr)\b/,'mpr'],
 [/\b(?:svs|csi|mrs|mrsi|press|steam|probe|spectro\w*|spectra)\b/,'mrs'],
 [/\b(?:p?c?asl|pasl|casl|arterial spin)\b/,'Arterial spin labeling (ASL)'],[/\b(?:dce|ktrans|perm)\b/,'dce'],[/\b(?:dsc|perf\w*|pwi)\b/,'dsc'],[/\b(?:bold|fmri|resting)\b/,'bold'],
 [/\b(?:dti|mddw|tensor|tracto\w*|\d\d ?dir\w*)\b/,'dti'],
 [/\b(?:tgse|haste|blade|tse|fse|ssfse)\b.*\b(?:dwi|diff\w*)\b|\b(?:dwi|diff\w*)\b.*\b(?:tgse|haste|blade|tse|fse)\b/,'Turbo gradient spin echo (TGSE / GRASE)'],
 [/\b(?:resolve|muse|rs ?epi|fase dwi|radar dwi|propeller dwi|segmented)\b/,'Segmented / low-distortion DWI'],[/\b(?:zoomit|focus|rfov|zoom diff\w*|zoom dwi)\b/,'Reduced-FOV DWI'],[/\b(?:dwibs|reveal|body vision|wb ?dwi|whole body d\w+)\b/,'Whole-body DWI'],
-[/\b(?:dwi\w*|diff\w*|ep2d|edwi|trace\w*|b ?(?:50|100|400|500|600|800|1000|1400|1500|2000))\b/,'EPI diffusion-weighted imaging (DWI)'],
+[/\bep2d ?pace\b/,'bold'],[/\b(?:(?:s|d|e|iso|ss)?dwi\w*|diff\w*|ep2d|edwi|trace\w*|b ?(?:50|100|400|500|600|800|1000|1400|1500|2000))\b/,'EPI diffusion-weighted imaging (DWI)'],
+[/\b(?:se ?epi|epi ?se)\b/,'Spin-echo EPI'],[/\b(?:(?:gre?|ffe|tfe|fe|sg) ?epi|epi ?(?:gre|ffe)|epifi)\b/,'Gradient-echo EPI'],
+[/\b(?:mag|pha|filtered phase|magnitude|phase) ?images?\b|\bfiltered ?phase\b/,'phs'],
 [/\b(?:swi\w*|swan|swip|fsbb|bsi|qsm|suscept\w*)\b/,'Susceptibility-weighted imaging (SWI)'],
-[/\b(?:lge|de ?mri|delayed?|late ?enh\w*|psir (?:sa|2ch|4ch|lax))\b/,'lge'],[/\b(?:molli\w*|shmolli|myomaps?|mapit|cartigram|t[12]\*? ?map\w*|\w*mapping)\b/,'map'],
-[/\b(?:liverlab|ideal ?iq|dixon ?quant|pdff|r2\*?|q ?dixon)\b/,'Liver fat and iron quantification'],[/\b(?:mre|elasto\w*|mr ?touch)\b/,'MR elastography'],
+[/\b(?:de ?tfl|tfl ?psir|psir ?tfl|lge|de ?mri|delayed?|late ?enh\w*|psir (?:sa|2ch|4ch|lax))\b/,'lge'],[/\b(?:molli\w*|shmolli|myomaps?|mapit|t1 ?rho|relaxometry|cartigram|t[12]\*? ?map\w*|\w*mapping)\b/,'map'],
+[/\b(?:liverlab|ideal ?iq|m?dixon ?quant|pdff|r2\*?|q ?dixon)\b/,'Liver fat and iron quantification'],[/\b(?:mre|elasto\w*|mr ?touch)\b/,'MR elastography'],
 [/\bmrcp\w*\b/,'mrcp'],
 [/\b(?:twist ?vibe|disco|4d ?thrive|grasp\w*)\b/,'High temporal resolution dynamic 3D'],[/\b(?:starvibe|star ?vibe|vane|vanexd|3d ?vane\w*|radial ?vibe)\b/,'Free-breathing radial 3D T1 GRE'],
 [/\b(?:tricks\w*|twist|4d ?trak|trak|drks|traq|treats)\b/,'Time-resolved contrast-enhanced MRA'],[/\b(?:native ?space|delta ?flow|trance|fbi)\b/,'Non-contrast MRA: gated TSE subtraction'],[/\b(?:native\w*|inflow ?ir|time ?slip|b ?trance|vasc|qiss)\b/,'Non-contrast MRA: inflow bSSFP'],
-[/\b(?:tof\w*|inhance)\b/,'Time of flight (TOF)'],[/\b(?:pc|pca|phase ?contrast|venc\w*|flow ?quant\w*|4d ?flow|pcmra|csf ?flow)\b/,'Phase contrast (PC)'],[/\b(?:ce ?mra|mra|angio\w*|care ?bolus)\b/,'cema'],
+[/\binhance ?velocity\b|\b(?:3d ?pca|phase ?shift)\b/,'Phase contrast (PC)'],[/\b(?:s?tof\w*|inhance|s?3di ?mc\w*)\b/,'Time of flight (TOF)'],[/\b(?:pc|pca|phase ?contrast|venc\w*|flow ?quant\w*|4d ?flow|pcmra|csf ?flow)\b/,'Phase contrast (PC)'],[/\b(?:fl3d ?ce|ce ?mra|mra|angio\w*|care ?bolus)\b/,'cema'],
 [/\b(?:dir|double ?ir|dual ?ir)\b/,'Double inversion recovery (DIR)'],[/\b(?:flair\w*|dark ?fluid|darkfluid|fastflair)\b/,'Fluid-attenuated inversion recovery (FLAIR)'],[/\b(?:stir\w*|tirm|faststir)\b/,'Short-tau inversion recovery (STIR)'],[/\b(?:psir|real ?ir|true ?ir|tir)\b/,'True (real) inversion recovery'],
+[/\b(?:psif|trsg)\b/,'Time-reversed SSFP (PSIF)'],[/\b(?:multi ?echo ?se|multi ?se|me ?se|msme|se ?mc)\b/,'Multi-echo spin echo'],
 [/\b(?:ciss|ci3d|fiesta ?c|pbsg)\b/,'Dual-excitation bSSFP'],[/\b(?:dess|de3d)\b/,'Double-echo steady state (DESS)'],[/\b(?:medic|merge|m ?ffe|me2d|me3d|adage|cosmic)\b/,'Multi-echo combined T2* GRE'],
 [/\b(?:trufi\w*|true ?fisp|tfi2d|tfi3d|tf2d|fiesta|s?b ?ffe|s?b ?tfe|balanced|ssfp|bssfp|basg|cine\w*)\b/,'Balanced steady-state free precession (bSSFP)'],
+[/\b(?:fisp|grass)\b/,'Steady-state GRE (FISP / GRASS)'],
 [/\b(?:vibrant\w*|views|bliss|radiance)\b/,'Dynamic 3D breast GRE'],
 [/\b(?:vibe|thrive|e ?thrive|lava|fl3d|quick ?3d|tigre)\b.*\b(?:dixon|flex)\b|\b(?:dixon|mdixon)\b.*\b(?:vibe|thrive|lava|fl3d|ffe|gre|3d)\b|\bmdixon\b(?!.*\btse\b)|\b(?:lava ?flex|wfs)\b/,'Dixon 3D GRE'],
-[/\b(?:mprage|mp2rage|bravo|3d ?t1 ?tfe|t1w? ?3d ?tfe|t1w? ?tfe|3d ?tfe|tfl3d|tfl|ir ?f?spgr|fastfe ?3d|fspgr ?3d|3d ?f?spgr)\b/,'Magnetization-prepared 3D T1 GRE'],
+[/\b(?:mprage|mp2rage|bravo|3d ?t1 ?tfe|t1w? ?3d ?tfe|t1w? ?tfe|3d ?tfe|tfl3d|tfl|ir ?f?spgr|fastfe ?3d|fspgr ?3d|ir ?tfe|3d ?f?spgr)\b/,'Magnetization-prepared 3D T1 GRE'],
 [/\b(?:vibe|e ?thrive|thrive|lava\w*|fl3d|quick ?3d|tigre)\b/,'3D fat-suppressed spoiled GRE'],
 [/\b(?:mavric\w*|semac|advanced ?warp|o ?mar ?xd)\b/,'Metal artifact reduction, through-plane'],[/\b(?:warp|vat|o ?mar)\b/,'Metal artifact reduction, in-plane'],
-[/\b(?:silenz|petra|zte|ute|mute|pianissimo)\b/,'Ultrashort / zero TE silent 3D'],
-[/\b(?:blade|propeller|multivane|mvxd|jet|radar)\b/,'Rotating-blade k-space'],
+[/\b(?:o?zteo?|silent|silenz|petra|ute|mute|pianissimo)\b/,'Ultrashort / zero TE silent 3D'],
+[/\b(?:f?blade|prop|propeller|multivane|mvxd|jet|radar)\b/,'Rotating-blade k-space'],
 [/\b(?:t2\*|t2 ?star|hemo|t2w? ?\w* ?(?:fl2d|gre|ffe))\b|t2\*/,'star'],
 [/\b(?:space|spc|cube|vista|isofse|3d ?view|brainview|spineview|fase3d|mvox|3d ?tse|3d ?fse|tse3d)\b/,'Volumetric (3D) TSE'],[/\b(?:haste|ssfse|ssh|sshtse|single ?shot|fase)\b/,'Single-shot TSE'],[/\b(?:restore|rst|frfse|drive)\b/,'Driven-equilibrium TSE'],[/\b(?:tgse|grase)\b/,'Turbo gradient spin echo (TGSE / GRASE)'],
 [/\b(?:dixon|mdixon|ideal|flex|wfop|fatsep)\b/,'Dixon TSE'],
-[/\b(?:flash|fl2d|f?spgr|t1w? ?ffe|ffe|f?gre|sarge|in ?(?:and|&)? ?opp\w*|in ?out|iop|in ?phase|out ?phase|opp\w*|dual ?echo)\b/,'2D spoiled GRE'],
-[/\b(?:tse|f?fse|fastse|tse2d)\b/,'Turbo / fast spin echo (TSE / FSE)'],[/\bse\b/,'Spin echo (SE)']
+[/\b(?:turbo ?flash|tfl2d|fgre|fast ?spgr|fmpspgr|fast ?fe|tfe)\b/,'Ultrafast GRE'],
+[/\b(?:flash|fl2d|f?spgr|t1w? ?ffe|mpspgr|rssg|rf ?spoiled\w*|spoiled|t1w? ?(?:gre|fe)|in ?(?:and|&)? ?opp\w*|in ?out|iop|in ?phase|out ?phase|opp\w*|dual ?echo)\b/,'2D spoiled GRE'],
+[/\b(?:t?ir|fir)\b/,'Inversion recovery (IR)'],
+[/\b(?:black ?blood|dark ?blood|bb|db)\b/,'bb'],[/\b(?:\w?tse|f?fse|(?:turbo|fast) ?se|fastse|tse2d)\b/,'Turbo / fast spin echo (TSE / FSE)'],[/\bse\b/,'Spin echo (SE)'],[/\b(?:gre|ffe|sarge|gradient ?echo)\b/,'gre'],
+[/\b(?:arterial|art|portal|pv|venous|late|early|delay\w*|dyn\w*|hbp|hepatobiliary|(?:10|15|20|30) ?min)\b/,'phase']
 ];
 /* 文字清理：統一分隔符號，並修正常見的辨識錯字（l/1/i、2/z、0/o…） */
 const VOC = 'localizer scout survey flair stir tirm mprage mp2rage bravo vibe starvibe thrive lava space cube vista haste ssfse restore frfse propeller blade multivane resolve zoomit focus trace diff ep2d dwi adc swi swan swip medic merge trufi fiesta ciss dess tof twist tricks disco dixon mdixon ideal spair spir fatsat asl pcasl tse fse spgr fspgr flash fl2d fl3d tfl3d tfe ffe sag cor tra axial sagittal coronal fluid dark perf silenz petra warp semac mavric grappa sense post pre t1 t2 pd t1w t2w pdw fs 2d 3d'.split(' ');
 const shape = s => s.replace(/[il1|!]/g, 'i').replace(/[z2]/g, 'z').replace(/[o0]/g, 'o').replace(/[s5$]/g, 's').replace(/[b8]/g, 'b').replace(/rn/g, 'm').replace(/[gq9]/g, 'g'), VS2 = new Map(VOC.map(v => [shape(v), v]));
 const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] == b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) == y.slice(1) || x.slice(1) == y || x == y.slice(1); };
-const word = w => { if (VOC.includes(w)) return w; const s = shape(w), v = VS2.get(s); if (v && !(/^\d+$/.test(w) && w.length > 2)) return v; if (w.length > 4 && !/\d/.test(w)) for (const c of VOC) if (c.length > 4 && c[0] == w[0] && near(s, shape(c))) return c; return w; };
+const word = w => { if (VOC.includes(w) || KNOWN.has(w)) return w; const s = shape(w), v = VS2.get(s); if (v && !(/^\d+$/.test(w) && w.length > 2)) return v; if (w.length > 4 && !/\d/.test(w)) for (const c of VOC) if (c.length > 4 && c[0] == w[0] && near(s, shape(c))) return c; return w; };
 function clean(raw) { let s = raw.toLowerCase().replace(/[‐–—−]/g, '-').replace(/t\s?2\s?[*＊°'"”]/g, 't2* ').replace(/\(?\+\s?c\b\)?|\bc\s?\+/g, ' post ').replace(/[^a-z0-9*.+&=|!$]+/g, ' ').trim(); const P = []; s = s.replace(/\b(tr|te|ti|fa)\s?[:=]?\s?(\d+(?:\.\d+)?)/g, (m, k, v) => { P.push([k.toUpperCase(), v]); return ' '; });
-  s = s.split(/\s+/).filter(Boolean).map(w => w == 't2*' ? w : word(w.replace(/^[.=|!]+|[.=|!]+$/g, ''))).join(' '); s = s.replace(/^12(?= [a-z])/, 't2').replace(/^11(?= [a-z])/, 't1').replace(/^t[1il]{2}w?\b/, 't1w'); return { s, P }; }
+  s = s.split(/\s+/).filter(Boolean).map(w => w == 't2*' ? w : word(w.replace(/^[.=|!]+|[.=|!]+$/g, ''))).join(' '); s = s.replace(/^12(?= [a-z])/, 't2').replace(/^11(?= [a-z])/, 't1').replace(/^t[1il]{2}w?\b/, 't1w').replace(/\bst([12]w)\b/g, 't$1'); return { s, P }; }
+/* 名稱字典：對照表五家廠牌的名稱、英文通名與其他寫法。整行相同時直接採用；規則都不中時，再找行內有沒有這些名稱。同名多義的（SKIP）交給規則 */
+const nk = x => x.toLowerCase().replace(/[^a-z0-9*]+/g, ' ').trim(), DIC = new Map(), SKIP = new Set(['ssfp', 'ffe', 'gre', 'sarge', 't2 ffe', 'edwi', 'epi perf', 'ps', 'pc', 'ir', 'tigre', 'fatsep', 'focus', 'distance factor', 'cs']);
+{ const add = (n, k) => { n = nk(n); if (n.length > 1 && !SKIP.has(n) && !DIC.has(n)) DIC.set(n, k); }; VEN.slice(0, 8).forEach(v => v[1].forEach(r => { add(r[0], r[0]); add(r[0].replace(/\(.*?\)/g, ''), r[0]); r.slice(4).forEach(c => c.split('／').forEach(n => n.split(/[（）]/).forEach(m => add(m, r[0])))); })); Object.entries(VALT).forEach(([k, v]) => v.replace(/（.*?）/g, '').split('、').forEach(n => add(n, k)));
+  [['super fase', 'Single-shot TSE'], ['superfase', 'Single-shot TSE'], ['fse ada', 'Single-shot TSE'], ['multi cho ms', 'Multi-echo spin echo'], ['multi echo ms', 'Multi-echo spin echo'], ['irm', 'Inversion recovery (IR)'], ['turboir', 'Inversion recovery (IR)'], ['turbo ir', 'Inversion recovery (IR)'], ['ge', 'gre'], ['fe', 'gre'], ['phase contrast', 'Phase contrast (PC)'], ['wats', 'Water excitation'], ['watsf', 'Water excitation'], ['watsc', 'Water excitation'], ['kwic', 'High temporal resolution dynamic 3D'], ['black blood', 'bb'], ['ps', 'Phase contrast (PC)']].forEach(([n, k]) => DIC.set(n, k)); }
+const DLONG = [...DIC.keys()].filter(n => n.length > 3 || n == 'wats').sort((a, b) => b.length - a.length), inDic = n => DIC.get(DLONG.find(d => (' ' + n + ' ').includes(' ' + d + ' ')));
+const KNOWN = new Set([...DIC.keys()].join(' ').split(' ').concat('track field fields images image reference dynamic arterial portal venous delay delayed phase blood black perfusion weighted mapping results screen report processed calibration head neck spine brain knee liver'.split(' ')));
 /* 一行文字 → 序列；認不出來回傳 null */
-function readLine(raw) { const { s, P } = clean(raw); if (!s) return null; const hit = SR.find(r => r[0].test(s)); let w = /\bt2\*/.test(s) ? 'T2*' : /\bt1\w?\b/.test(s) ? 'T1' : /\bt2\w?\b/.test(s) ? 'T2' : /\bpdw?\b/.test(s) ? 'PD' : ''; let k = hit?.[1];
+function readLine(raw) { const { s, P } = clean(raw); if (!s) return null; const raw1 = nk(raw), exact = DIC.get(raw1), hit = SR.find(r => r[0].test(s)); let w = /\bt2\*/.test(s) ? 'T2*' : /\bt1\w?\b/.test(s) ? 'T1' : /\bt2\w?\b/.test(s) ? 'T2' : /\bpdw?\b/.test(s) ? 'PD' : ''; let k = exact || hit?.[1]; if (!k || k == 'phase') { const d = inDic(raw1) || inDic(s); /* 只有抑脂或加速名稱、但寫了加權的，仍以加權為主 */ if (d && !(w && /fat sat|fat supp|Water exc|Parallel|multislice|Compressed/.test(d))) k = d; }
   const plane = /\b(?:tra|ax|axial|axi|trans\w*)\b/.test(s) ? '軸向' : /\b(?:sag|sagittal|sagital)\b/.test(s) ? '矢狀' : /\b(?:cor|coronal)\b/.test(s) ? '冠狀' : /\b(?:obl\w*)\b/.test(s) ? '斜切' : '';
-  if (k == 'Spin echo (SE)' && !w) k = ''; if (!k) { if (!w || !plane && !/\b(?:w|fs|post|t[12]w|pdw)\b/.test(s) && s.split(' ').length > 3) return null; k = 'w'; }
+  if (k == 'Spin echo (SE)' && !w && !exact && (/\d/.test(s) || !/\b(?:tra|ax|axial|sag\w*|cor\w*)\b/.test(s))) k = ''; if (k == 'gre' && w == 'T1') k = '2D spoiled GRE'; if (!k) { if (!w || !plane && !/\b(?:w|fs|post|t[12]w|pdw)\b/.test(s) && s.split(' ').length > 3) return null; k = 'w'; }
   if (/flair|tirm|stir/.test(s) && w == 'T2') w = ''; if (/^(loc|adc|mrs|map|fm|mip|mpr|sub|Suscept|Dual-exc|Balanced|Double-echo|EPI diff|Segmented|Reduced|Whole|Time of|Phase)/.test(k)) w = ''; if (k == 'Multi-echo combined T2* GRE') w = 'T2*';
   const post = /\b(?:post|gd|km|ce|gad\w*|contrast|enh\w*)\b/.test(s) && !/\b(?:non|no|without|wo)\b/.test(s) && !['dce', 'cema'].includes(k), pre = /\bpre\b/.test(s), b = [...s.matchAll(/\bb ?=? ?(\d{1,4})\b/g)].map(m => m[1]), mods = SM.filter(m => m[0].test(s) && m[1] != k); if (mods.filter(m => /抑/.test(m[2])).length > 1) mods.splice(mods.findIndex(m => m[2] == '脂肪抑制'), 1);
   return { raw: raw.trim(), k, w, tags: [w && SW[w][0], plane, /\b(?:3d|\w*3d)\b/.test(s) && '3D', post ? '顯影後' : pre ? '顯影前' : '', b.length && 'b = ' + b.join('、'), ...mods.map(m => m[2]), P.length && P.map(p => p.join(' ')).join('、')].filter(Boolean), mods: mods.map(m => m[1]).filter(Boolean) }; }
-const readText = t => { const out = [], miss = []; for (const l of t.split(/\n/)) { if (l.trim().length < 2) continue; const parts = l.split(/\s{3,}|\t|[;；、]/).filter(x => x.trim().length > 1), R = parts.map(readLine), ok = R.filter(Boolean); if (ok.length) out.push(...ok); else miss.push(l.trim()); } return { out, miss }; };
+const readText = t => { const out = [], miss = []; for (const l of t.split(/\n/)) { if (l.trim().length < 2) continue; const parts = l.split(/\s{3,}|\t|[;；、]/).filter(x => x.trim().length > 1), R = parts.map(readLine), ok = R.filter(Boolean); if (ok.length) out.push(...ok); else if (/[a-z]{2}/i.test(l)) miss.push(l.trim()); } return { out, miss }; };
 /* 影像前處理：放大、轉灰階，再做兩個版本，辨識後合併。[0] 整張統一調整，適合照片；[1] 逐區去底色，抓得到反白的選取列 */
 async function prep(file) { const b = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null); if (!b) throw Error('open'); const k = Math.min(b.width < 1400 ? 2.4 : b.width < 2200 ? 1.6 : 1, 4200 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * k; c.height = b.height * k; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); b.close?.();
   const d = x.getImageData(0, 0, c.width, c.height), a = d.data, W = c.width, H = c.height, tw = 48, th = 16, tx = Math.ceil(W / tw), ty = Math.ceil(H / th), g = new Uint8Array(W * H), h = new Uint16Array(tx * ty * 16), B = new Float32Array(tx * ty); /* 每個小區塊取最常見的灰階當底色，只留下和底色的差距；深底、淺底、反白的選取列都變成白底黑字 */
@@ -158,7 +199,7 @@ const sinfo = k => SX[k] ? [...SX[k], ''] : [k, SD[k], VROW[k][1], VROW[k][2], V
 function scanOut(box, L, miss, pic) {
   const seen = new Set(); L = L.filter(x => { const k = x.raw.toLowerCase().replace(/\s+/g, ' '); return !seen.has(k) && seen.add(k); }); const G = new Map(); L.forEach(x => G.set(x.k, [...G.get(x.k) || [], x])); newRefs();
   const strip = s => s.replace(/\s?\^[a-z,]+\^/g, '').replace(/<[^>]+>/g, ''), W = [...new Set(L.map(x => x.w).filter(Boolean))];
-  const missed = miss.length ? pic ? `<p class="mu">時間、編號等其他文字已略過。若有漏掉的序列，請在上面的文字框補上，再按「解讀」。</p>` : `<p class="mu">認不出來：${miss.map(esc).join('、')}。請檢查拼字，或到<a href="#vendors">序列對照</a>搜尋。</p>` : '';
+  const missed = miss.length ? pic ? `<p class="mu">${miss.length} 行沒有認出來。</p><details class="ms"><summary>看看略過了哪些文字</summary><p class="mu">若有序列名稱被讀錯，點一下放進上面的文字框，改好再按「解讀」。</p><div class="cs">${miss.map(m => `<button type="button" class="chp" data-add="${esc(m)}">${esc(m)}</button>`).join('')}</div></details>` : `<p class="mu">認不出來：${miss.map(esc).join('、')}。請檢查拼字，或到<a href="#vendors">序列對照</a>搜尋。</p>` : '';
   if (!L.length) { box.innerHTML = `<section class="card"><h2>沒有認出序列名稱</h2><p>請確認截圖裡有序列名稱的文字，而且字夠清楚。只有影像、沒有文字的截圖無法判斷。</p>${pic ? '' : missed}</section>`; return; }
   box.innerHTML = `<section class="card"><h2>認出 ${L.length} 個序列</h2><p class="mu">名稱由程式比對，請和原圖核對；看錯的字可以在上面修改後再解讀。</p><div class="slist">${L.map(x => `<button type="button" data-s="k${[...G.keys()].indexOf(x.k)}"><code>${esc(x.raw)}</code><b>${sinfo(x.k)[0]}</b>${x.tags.length ? `<small>${x.tags.join('・')}</small>` : ''}</button>`).join('')}</div>${missed}<button type="button" class="ghost" id="scp">複製結果</button></section>
   ${[...G].map(([k, xs], i) => { const [n, d, u, c, ch, src] = sinfo(k); return `<section class="card sq" id="k${i}"><h2>${n}${src ? cite(' ^' + src + '^') : ''}</h2><p class="snm">${xs.map(x => `<code>${esc(x.raw)}</code>`).join('')}</p><p>${cite(d)}</p><p><b>常用來看</b>${cite(u)}</p>${c ? `<p><b>注意</b>${cite(c)}</p>` : ''}${[...new Set(xs.map(x => x.w).filter(Boolean))].map(w => `<p><b>${SW[w][0]}</b>${cite(SW[w][1])}</p>`).join('')}<a class="more" href="#${ch}">詳見：${byId(ch).t} ›</a></section>`; }).join('')}
@@ -166,5 +207,6 @@ function scanOut(box, L, miss, pic) {
   box.querySelectorAll('.sq').forEach(s => { terms([s]); const u = new Set(), q = new Set(); s.querySelectorAll('p:not(.snm)').forEach(p => english(p, u, q)); });
   $('#scp').onclick = async e => { const t = L.map(x => { const [n, d, u] = sinfo(x.k); return `${x.raw}\n${n}${x.tags.length ? '（' + x.tags.join('、') + '）' : ''}\n${strip(d)}\n常用來看：${strip(u)}`; }).join('\n\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = '已複製'; } catch { e.target.textContent = '無法複製'; } setTimeout(() => e.target.isConnected && (e.target.textContent = '複製結果'), 2000); };
 }
-return Object.assign(scanPage, { readLine, readText });
+addEventListener('click', e => { const b = e.target.closest('[data-add]'), t = document.querySelector('#st'); if (!b || !t) return; t.value = (t.value.trim() + '\n' + b.dataset.add).trim(); b.remove(); t.focus(); t.scrollTop = t.scrollHeight; });
+return Object.assign(scanPage, { readLine, readText, sinfo });
 })();
