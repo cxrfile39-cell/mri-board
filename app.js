@@ -131,10 +131,13 @@ dark(!!D.dark); db.onclick = () => { D.dark = !D.dark; dark(D.dark); save(); con
 /* 上一步：主畫面 App 沒有返回鍵。換頁或頁內跳轉前記下位置，返回時回到原處；瀏覽器的返回鍵也走同一套。
    對照表、關係圖、名詞表、截圖解讀連內容一起留著（搜尋字、辨識結果、展開的項目），其他頁重畫即可 */
 const KEEP = /^#(?:vendors|tree|scan|glossary)/, pos = new Map(), bk = $('#back'); let at = location.hash, ci = history.state?.i || 0, ly = 0, tap = null;
-history.scrollRestoration = 'manual'; history.replaceState({ i: ci }, ''); bk.hidden = !ci;
+history.scrollRestoration = 'manual'; history.replaceState({ i: ci }, '');
+/* 從本帳號其他網站（重點筆記、面板）同一分頁點進來：第一頁也顯示返回鍵，按了回到原本的網站與位置 */
+const ext = (() => { try { const u = new URL(document.referrer); return history.length > 1 && u.origin == location.origin && u.pathname.split('/')[1] != location.pathname.split('/')[1] ? (u.pathname.includes('/handbook/') ? '回重點筆記' : '回上一個網站') : ''; } catch (e) { return ''; } })();
+const bkShow = () => { bk.hidden = !ci && !ext; bk.lastChild.textContent = ci ? '上一步' : ext || '上一步'; }; bkShow();
 addEventListener('scroll', () => { ly = scrollY; }, { passive: true });
 const mark = keep => { const q = { y: tap ?? ly, n: main.dataset.n || '', f: fb.getAttribute('aria-expanded') }; if (keep) { q.els = [...main.childNodes]; q.cls = main.className; q.on = main.onclick; q.t = document.title; const old = [...pos].filter(p => p[1].els); if (old.length > 7) delete old[0][1].els; } pos.set(ci, q); tap = null; };
-const goto = i => { ci = i; bk.hidden = !ci; };
+const goto = i => { ci = i; bkShow(); };
 const back = q => { if (!q) return; fb.setAttribute('aria-expanded', q.f); scrollTo(0, q.y); };
 addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), j = e.target.closest('[data-s],[data-go]'); if (a) tap = scrollY; else if (j) { tap = scrollY; mark(); goto(ci + 1); history.pushState({ i: ci }, ''); } }, true);
 addEventListener('hashchange', () => { const i = history.state?.i, old = i != null; mark(KEEP.test(at)); at = location.hash; if (!old) { goto(ci + 1); for (const k of pos.keys()) if (k >= ci) pos.delete(k); history.replaceState({ i: ci }, ''); route(); return; }
