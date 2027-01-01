@@ -130,3 +130,6 @@ footer{background:var(--card);border-top:1px solid var(--ln);padding-block:18px;
 .ms summary{cursor:pointer;color:var(--sp);padding:6px 0}.ms{margin-bottom:12px}.ms p{margin:0 0 8px}.ms .chp{text-align:left;overflow-wrap:anywhere}
 #back{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 18px 6px 12px;border:1px solid var(--ln2);border-radius:23px;background:var(--card);color:var(--pri);font-weight:700;box-shadow:0 3px 14px rgb(0 0 0/.2)}#back[hidden]{display:none}#back span{font-size:26px;line-height:1;margin-top:-4px}@media(max-width:999px){footer{padding-bottom:78px}}
 #back:not([hidden])~#upd,#back:not([hidden])~#toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+
+/* 從乳房教學進來時的返回列 */
+#from{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 20px;background:#a8285c;color:#fff;font-weight:700;text-decoration:none}#from[hidden]{display:none}#from span:first-child{font-size:26px;line-height:1;margin-top:-4px}#from:hover span:last-child{text-decoration:underline}
