@@ -115,11 +115,16 @@ const BASE = 'https://cxrfile39-cell.github.io/mri-board/';
 function makeLink() { const q = new URLSearchParams(); $('.ctrl').querySelectorAll('[data-w]').forEach(w => { const k = w.dataset.w; if (w.hidden || k == 'pre' || k == 'pb' || k == 'run') return; const p = w.querySelector('.seg [aria-pressed=true]'), i = w.querySelector('input'); if (p) q.set(k, p.dataset.v); else if (i) q.set(k, i.type == 'checkbox' ? +i.checked : i.value); }); return BASE + '?' + q + location.hash; }
 function applyLink(q) { const C = $('.ctrl'), ks = [...q.keys()].filter(k => /^[A-Za-z0-9]{1,8}$/.test(k)); for (const k of ks) [...C.querySelectorAll(`button[data-k="${k}"]`)].find(b => b.dataset.v == q.get(k))?.click(); for (const type of ['checkbox', 'range']) for (const k of ks) { const i = C.querySelector('#c-' + k), v = Number(q.get(k)); if (i?.type != type || !Number.isFinite(v)) continue; if (type == 'checkbox') { if (i.checked != !!v) i.click(); } else { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); } } }
 addEventListener('click', async e => { if (e.target.id != 'copy') return; const u = makeLink(); try { await navigator.clipboard.writeText(u); $('#cmsg').textContent = '已複製，貼給別人就會看到同樣的設定。'; } catch (x) { $('#cmsg').textContent = '請長按下方網址複製。'; const i = $('#curl'); i.hidden = false; i.value = u; i.select(); } });
-/* 從其他網站點進來（?from=代號_章節）：頂端顯示回去的按鈕，換章節或重新整理後仍保留；只接受表內的網站 */
-const FROM = { breastmri: ['回乳房 MRI 教學', '../breast-board/teach/mri.html'] };
-{ const q = new URLSearchParams(location.search); let f = q.get('from'); try { f ? sessionStorage.setItem('mri_from', f) : f = sessionStorage.getItem('mri_from'); } catch (e) {} const [, k, c] = /^([a-z]+)(?:_([a-z0-9]+))?$/.exec(f || '') || [], o = Object.hasOwn(FROM, k || '') && FROM[k], b = $('#from');
-  if (o) { b.href = o[1] + (c ? '#' + c : ''); b.lastElementChild.textContent = o[0]; b.hidden = false; }
-  if (q.has('from')) { q.delete('from'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); } }
+/* 跳回鍵：從本帳號其他網站點進來時，左下角固定顯示「回○○」，換幾章都在，按一次就回到原本的頁面與位置。
+   來源看 document.referrer；連結另帶 ?from=代號_章節 時可指定回到哪一章。同一分頁進來用瀏覽紀錄退回（保留捲動位置），另開分頁進來則直接開原頁 */
+const SITE = { 'breast-board': ['乳房', { 'teach/mri': '乳房 MRI 教學', 'teach/us': '乳房超音波教學' }], 'heart-lung-board': ['心肺', { 'handbook/heart': '心臟筆記', 'handbook/lung': '肺臟筆記' }], 'neuro-hn-msk-board': ['神經頭頸骨肌', { 'handbook/neuro': '神經筆記', 'handbook/hn': '頭頸筆記', 'handbook/msk': '骨肌筆記' }], 'radiology-board': ['放射', {}], 'pulseq-manual': ['Pulseq 手冊', {}] };
+const FROM = { breastmri: '/breast-board/teach/mri.html' };
+const src = (() => { const q = new URLSearchParams(location.search), f = /^([a-z]+)(?:_([a-z0-9]+))?$/.exec(q.get('from') || ''); let o = null;
+  if (q.has('from')) { q.delete('from'); history.replaceState(history.state, '', location.pathname + (q.size ? '?' + q : '') + location.hash); }
+  try { if (history.state?.i != null) return JSON.parse(sessionStorage.getItem('mri_src')); } catch (e) {}
+  try { const r = document.referrer && new URL(document.referrer), me = location.pathname.split('/')[1], p = f && Object.hasOwn(FROM, f[1]) ? FROM[f[1]] : r && r.origin == location.origin && r.pathname.split('/')[1] != me ? r.pathname + r.search : '';
+    if (p) { const [, k, rest] = /^\/([^/]+)\/?([^?]*)/.exec(p) || [], S = Object.hasOwn(SITE, k) && SITE[k], page = rest.replace(/\.html$/, ''); o = { u: p + (f?.[2] ? '#' + f[2] : ''), n: S ? S[1][page] || S[0] + (page.startsWith('handbook') ? '重點筆記' : '') : '上一個網站', h: !!r && history.length > 1 }; } } catch (e) {}
+  try { sessionStorage.setItem('mri_src', JSON.stringify(o)); } catch (e) {} return o; })();
 let link = location.search.length > 1 ? new URLSearchParams(location.search) : null; if (link) history.replaceState(null, '', location.pathname + location.hash);
 let first = true;
 function route() { stopLab(); delete main.dataset.n; main.className = ''; main.onclick = null; pop.hidden = true; const id = location.hash.slice(1), c = byId(id); nav(c ? id : ''); c ? chapter(c) : id == 'quiz' ? quiz() : id == 'vendors' ? vendors() : id == 'tree' ? treePage({ $, main, cite, srefs, terms, english, byId, newRefs: () => RL = [] }) : id == 'scan' ? scanPage({ $, main, cite, srefs, terms, english, byId, newRefs: () => RL = [] }) : id.startsWith('glossary-') ? glossary(id.slice(9)) : id == 'glossary' ? glossary() : home(); save(); document.title = (c ? c.t + '｜' : '') + 'MRI 原理互動教室'; if (!first) { if (innerWidth < 1000) fold(!!c || id == 'quiz' || id == 'vendors' || id == 'scan' || id == 'tree' || id.startsWith('glossary'), 1); scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false; }
@@ -132,9 +137,8 @@ dark(!!D.dark); db.onclick = () => { D.dark = !D.dark; dark(D.dark); save(); con
    對照表、關係圖、名詞表、截圖解讀連內容一起留著（搜尋字、辨識結果、展開的項目），其他頁重畫即可 */
 const KEEP = /^#(?:vendors|tree|scan|glossary)/, pos = new Map(), bk = $('#back'); let at = location.hash, ci = history.state?.i || 0, ly = 0, tap = null;
 history.scrollRestoration = 'manual'; history.replaceState({ i: ci }, '');
-/* 從本帳號其他網站（重點筆記、面板）同一分頁點進來：第一頁也顯示返回鍵，按了回到原本的網站與位置 */
-const ext = (() => { try { const u = new URL(document.referrer); return history.length > 1 && u.origin == location.origin && u.pathname.split('/')[1] != location.pathname.split('/')[1] ? (u.pathname.includes('/handbook/') ? '回重點筆記' : '回上一個網站') : ''; } catch (e) { return ''; } })();
-const bkShow = () => { bk.hidden = !ci && !ext; bk.lastChild.textContent = ci ? '上一步' : ext || '上一步'; }; bkShow();
+const bkShow = () => { bk.hidden = !ci; }; bkShow();
+if (src) { const b = $('#from'); b.href = src.u; b.lastElementChild.textContent = '回' + (/^\w/.test(src.n) ? ' ' : '') + src.n; b.hidden = false; b.onclick = e => { if (!src.h || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const t = setTimeout(() => location.href = src.u, 900); addEventListener('pagehide', () => clearTimeout(t), { once: true }); history.go(-ci - 1); }; }
 addEventListener('scroll', () => { ly = scrollY; }, { passive: true });
 const mark = keep => { const q = { y: tap ?? ly, n: main.dataset.n || '', f: fb.getAttribute('aria-expanded') }; if (keep) { q.els = [...main.childNodes]; q.cls = main.className; q.on = main.onclick; q.t = document.title; const old = [...pos].filter(p => p[1].els); if (old.length > 7) delete old[0][1].els; } pos.set(ci, q); tap = null; };
 const goto = i => { ci = i; bkShow(); };
