@@ -7,6 +7,7 @@
 - `gloss.js`：名詞表內文（定義、白話、用在哪裡）與入門基本詞
 - `scan.js`：截圖解讀（瀏覽器內文字辨識＋序列名稱規則）；`ocr/`：Tesseract.js 7.0.0 與英文字型資料（Apache-2.0）
 - `tree.js`：序列關係圖（家族樹、組合表、附加 pulse 或 gradient）
+- `find.js`：全站搜尋（索引由現有資料自動產生）
 - `terms.js`：名詞英文（新增名詞時，GL 與 GEN 都要加）
 - `labs2.js`、`physics2.js`：進階檢查與平行造影
 - `vendors.js`：各廠牌序列名稱對照
